@@ -1,11 +1,11 @@
-# Node.js y gestores de paquetes
+# Node.js and package managers
 node_modules/
 .pnpm-store/
 .npm/
 .yarn/cache/
 .yarn/unplugged/
 
-# Builds y cachés
+# Builds and caches
 dist/
 build/
 .next/
@@ -14,7 +14,7 @@ build/
 .cache/
 *.tsbuildinfo
 
-# Cobertura y resultados
+# Coverage and test results
 coverage/
 .nyc_output/
 playwright-report/
@@ -24,12 +24,12 @@ test-results/
 *.log
 logs/
 
-# Variables de entorno y secretos locales
+# Environment variables and local secrets
 .env
 .env.*
 !.env.example
 
-# Archivos del sistema y editor
+# System and editor files
 .DS_Store
 Thumbs.db
 .idea/

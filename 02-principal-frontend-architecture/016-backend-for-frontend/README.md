@@ -1,15 +1,15 @@
 # 016. Backend for frontend
 
-- **Área:** Principal Frontend Platform, Contratos, Design Systems & Rendimiento
-- **Número dentro del área:** 016
-- **Nivel:** Principal Engineer
+- **Area:** Principal Frontend Platform, Contracts, Design Systems & Performance
+- **Number within the area:** 016
+- **Level:** Principal Engineer
 
-## Qué hacer
+## What to do
 
-Diseñar frontera de agregación, autenticación y presupuestos de latencia para clientes como capacidad reutilizable entre al menos dos equipos o servicios. Definir responsables, contratos, guardrails y estrategia de adopción y migración sin downtime.
+Design an aggregation and authentication boundary with latency budgets for clients as a reusable capability for at least two teams or services. Define ownership, contracts, guardrails, and a strategy for adoption and zero-downtime migration.
 
-## Verificación
+## Verification
 
-En un entorno reproducible, simular que una de tres dependencias del agregador responde lentamente; devolver datos parciales según contrato y medir latencia y errores por dependencia. Comparar los resultados con los SLI/SLO y presupuestos de latencia, error y costo acordados, y demostrar la contingencia o rollback.
+In a reproducible environment, simulate a situation in which one of the aggregator's three dependencies responds slowly; return partial data according to the contract and measure latency and errors per dependency. Compare the results against the agreed SLIs/SLOs and latency, error, and cost budgets, and demonstrate the contingency plan or rollback.
 
-Consultar [SPEC.md](SPEC.md) para alcance, criterios y bitácora.
+See [SPEC.md](SPEC.md) for scope, criteria, and the execution and decision log.

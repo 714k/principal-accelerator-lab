@@ -1,22 +1,22 @@
 # Principal Accelerator Lab
 
-150 ejercicios prácticos para desarrollar criterio de **Principal Engineer** en plataformas y sistemas compartidos. Cada área contiene exactamente 50 ejercicios y reinicia su numeración de `001` a `050`; el identificador completo es la combinación de área y número.
+150 practical exercises to develop **Principal Engineer** judgment in shared platforms and systems. Each area contains exactly 50 exercises and restarts its numbering from `001` to `050`; the full identifier combines the area and exercise number.
 
-## Áreas
+## Areas
 
-1. [Principal Systems, Cloud Platform, Contenedores & CI/CD](01-principal-devops-platform-cicd/) — `001`–`050`.
-2. [Principal Frontend Platform, Contratos, Design Systems & Rendimiento](02-principal-frontend-architecture/) — `001`–`050`.
-3. [Principal AI Systems, MCP, Orquestación, RAG & UX Probabilística](03-principal-ai-systems-llmops/) — `001`–`050`.
+1. [Principal Systems, Cloud Platform, Containers & CI/CD](01-principal-devops-platform-cicd/) — `001`–`050`.
+2. [Principal Frontend Platform, Contracts, Design Systems & Performance](02-principal-frontend-architecture/) — `001`–`050`.
+3. [Principal AI Systems, MCP, Orchestration, RAG & Probabilistic UX](03-principal-ai-systems-llmops/) — `001`–`050`.
 
-## Enfoque
+## Approach
 
-Cada ejercicio exige diseñar para varios equipos o servicios: contratos y estándares versionados, guardrails, seguridad y gobernanza; SLI/SLO y presupuestos de error, latencia y costo; migraciones sin downtime y contingencia o rollback. Se analizan deriva, fallos en cascada y trade-offs explícitos. El objetivo es producir evidencia reproducible y decisiones fundamentadas, no aplicaciones completas.
+Each exercise requires designing for multiple teams or services: versioned contracts and standards, guardrails, security, and governance; SLIs/SLOs and error, latency, and cost budgets; zero-downtime migrations and contingency plans or rollback. Exercises examine drift, cascading failures, and explicit trade-offs. The goal is to produce reproducible evidence and well-founded decisions, rather than complete applications.
 
-## Flujo de trabajo
+## Workflow
 
-1. Elegir un área y ejercicio; leer su `README.md` y `SPEC.md`.
-2. Definir el alcance, las métricas y los umbrales antes de construir una simulación, prototipo o prueba de contrato proporcional al riesgo.
-3. Ejecutar los escenarios normales y de fallo, verificar migración y recuperación y documentar resultados y decisiones en la bitácora ADR del ejercicio.
-4. Actualizar la fila correspondiente en [TRACKER.csv](TRACKER.csv): usar `pending`, `in_progress` o `done` en `status` y una ruta o referencia verificable en `evidence`. Marcar `done` solo cuando se cumplan los criterios y exista evidencia.
+1. Choose an area and exercise; read its `README.md` and `SPEC.md`.
+2. Define the scope, metrics, and thresholds before building a simulation, prototype, or contract test proportionate to the risk.
+3. Run normal and failure scenarios, verify migration and recovery, and document results and decisions in the exercise's ADR log.
+4. Update the corresponding row in [TRACKER.csv](TRACKER.csv): use `pending`, `in_progress`, or `done` in `status` and a verifiable path or reference in `evidence`. Mark an exercise as `done` only when its criteria are met and evidence is available.
 
-Las filas se identifican por `area` y `number`; `path` apunta al directorio real del ejercicio. Los campos de evidencia empiezan vacíos.
+Rows are identified by `area` and `number`; `path` points to the exercise's actual directory. Evidence fields start empty.
