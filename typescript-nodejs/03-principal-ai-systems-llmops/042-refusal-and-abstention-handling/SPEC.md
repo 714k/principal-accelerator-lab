@@ -1,0 +1,49 @@
+# 042. Refusal and abstention handling — Specification
+
+## 1. Scope and ownership
+
+**ID:** `typescript-nodejs/03-principal-ai-systems-llmops/042`
+
+**Initial status:** pending
+
+Separate policy refusal, missing-evidence abstention and unnecessary model refusal using trusted policy and evidence metadata.
+
+Assign platform and consumer owners, identify trusted inputs and describe the failure boundary. Consult the [original design specification](../../../python/03-principal-ai-systems-llmops/042-refusal-and-abstention-handling/SPEC.md) for the wider architecture questions. The TypeScript implementation tasks below are required for this variant.
+
+## 2. Required implementation work
+
+1. Define a consumer-visible response schema with distinct safe recovery actions and accessible copy.
+2. Evaluate labeled refusal/abstention cases by cohort; do not weaken authorization to reduce an unnecessary-refusal metric.
+
+Document contract compatibility, drift detection and a guarded migration or policy change. Record any exception with owner, approver, reason and expiry; no model response, request payload or unavailable policy service may silently grant an exception.
+
+## 3. Verification and acceptance
+
+| Criterion | Command / implementation | Observed result / evidence | Status |
+| --- | --- | --- | --- |
+| Every named fixture in `fixtures.ts` produces its documented output or rejection; input objects remain unchanged. | `npm test -- 042` | pending | open |
+| Define a consumer-visible response schema with distinct safe recovery actions and accessible copy. | pending | pending | open |
+| Evaluate labeled refusal/abstention cases by cohort; do not weaken authorization to reduce an unnecessary-refusal metric. | pending | pending | open |
+| Both consumers have baseline, fault and recovery evidence; thresholds and windows are declared before execution. | pending | pending | open |
+| Version compatibility, trust boundaries, drift/exception handling and rollback triggers are documented with tests where executable. | pending | pending | open |
+| Type checking and all exercise tests pass; remaining production concerns are identified without claiming them solved. | `npm run check` | pending | open |
+
+## 4. Limits and trade-offs
+
+This offline lab uses synthetic records and deterministic provider/tool behavior. It does not contact an AI provider or execute model-proposed external actions. Scores and costs are fixtures, not vendor benchmarks.
+
+Compare at least two implementable designs for this scenario using your observations. Explain correctness versus latency, isolation versus reuse and operating cost. A local model result is not evidence of a browser, distributed transaction, cloud deployment or model quality unless that system was actually exercised.
+
+## 5. Execution and decision log (ADR)
+
+- **Date, participants, owners and versions:** pending.
+- **Contracts, trust boundaries and assumptions:** pending.
+- **Budgets, units and observation windows:** pending.
+- **Baseline commands, results and evidence:** pending.
+- **Fault, blast radius and recovery evidence:** pending.
+- **Migration/coexistence and rollback trigger:** pending.
+- **Drift, exceptions and expiration:** pending.
+- **Alternatives, decision and measured trade-offs:** pending.
+- **Residual risks and follow-up owners:** pending.
+
+Mark this variant `done` in the [category tracker](../TRACKER.csv) only when every required row has verifiable evidence.
