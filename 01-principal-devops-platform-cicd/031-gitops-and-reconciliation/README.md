@@ -8,33 +8,149 @@
 
 Design a declarative workflow with promotion, reconciliation, and drift control as a reusable capability for at least two teams or services. Define ownership, contracts, guardrails, and a strategy for adoption and zero-downtime migration.
 
-## Tools
+## Scenario and scope
 
-- [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/), kind, and kubectl: reconcile desired and live state.
-- Kustomize: separate shared bases from team/environment overlays.
-- A local Git repository and timestamped curl probes: model approved revisions and monitor service continuity.
+A human changes Checkout replicas outside the approved configuration, then the controller cannot read its source. You will preserve the manual diff, stop reconciliation while the source is unavailable, and recover from an explicit desired-state file. This models GitOps authority without creating commits or connecting to a hosted repository.
 
-## Preparation
+## Tools and prerequisites
 
-Work from this exercise directory. Create `lab/` for the prototype and `evidence/` for results; these are artifacts to build during the exercise, not supplied implementations. Install only the tools needed for the chosen approach and record their versions. Use disposable local resources.
+Python 3.11+ and Bash (Linux, macOS, or WSL2). The program uses only the Python standard library; no pip packages, cloud account, or container runtime are required. Use your text editor to inspect the files created below. [Python downloads](https://www.python.org/downloads/).
 
-Create a disposable local configuration repository reachable by the controller. Lab commits belong in that repository; no push or change to this training repository history is required.
+The shell examples use Bash. If your terminal uses another shell, run `bash` first. On Windows run them inside WSL2. Open a terminal at the repository root before step 1; do not run the commands from another exercise directory. Keep the repository documentation in English when recording your results.
 
-Before building, read [SPEC.md](SPEC.md), assign owners, and set numeric SLOs, measurement windows, latency/error/cost budgets, and recovery thresholds. Record a healthy baseline for at least two consumers.
+If Python is missing on Ubuntu/WSL, install it once, then reopen the terminal:
 
-## Steps
+```bash
+sudo apt-get update
+sudo apt-get install -y python3 python3-venv
+```
 
-1. Define the authoritative configuration, ownership, promotion gates, drift policy, and break-glass procedure. Deploy two services from pinned revisions with explicit reconciliation settings.
-2. Capture desired and live manifests, revision IDs, availability, and normal reconciliation delay. Verify both supported overlays and reject an invalid overlay before syncing.
-3. Change one deployment directly with kubectl, then interrupt controller connectivity to its source repository. Preserve the manual diff, actor, timestamp, and observed service impact.
-4. Confirm existing traffic continues and record why reconciliation cannot proceed. Restore connectivity and either revert unauthorized drift or adopt an explicitly reviewed emergency change according to policy.
-5. Migrate one overlay to a new revision, exercise a time-limited emergency exception, and verify expiry. Restore prior desired manifests through the lab workflow and confirm both applications converge without residual drift.
+## Guided lab
 
-## Evidence to collect
+### 1. Create the workspace and check tools
 
-Desired/live snapshots, out-of-band diff, connectivity outage timeline, reconciliation result, and continuous-probe measurements.
+Run this block once **from the repository root**. Every later command runs from the resulting exercise directory. `lab/` contains the inputs and prototype; `evidence/` contains observed outputs. For a fresh rerun, move an existing `lab/` aside first; several examples deliberately keep state between commands.
 
-Save inputs, commands, versions, timestamps, baseline/failure/recovery measurements, and pass/fail results under `evidence/`. Test supported and incompatible contract versions. In the [SPEC.md](SPEC.md) ADR log, compare at least two alternatives and record the chosen trade-off, residual risks, and follow-up owners. Update this exercise's row in [TRACKER.csv](../../TRACKER.csv) only after its acceptance criteria are verified.
+```bash
+cd 01-principal-devops-platform-cicd/031-gitops-and-reconciliation
+set -euo pipefail
+mkdir -p lab evidence
+python3 --version | tee evidence/python-version.txt
+python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+```
+
+Expected: all checks succeed. If a command is missing or its service is unavailable, finish the corresponding installation before running the lab. No files below are assumed to exist in the repository: the next step creates them.
+
+### 2. Create the inputs and implementation
+
+Copy each whole block, including its `cat` line and final `LABFILE` delimiter, into the terminal. Alternatively create the named file in your editor and paste only the content between those lines. The single-quoted delimiter keeps JSON strings and Python code literal. Paths are relative to this exercise directory.
+
+**`lab/desired.json`**
+
+```bash
+mkdir -p lab
+cat > lab/desired.json <<'LABFILE'
+{
+  "revision": "approved-r1",
+  "services": {
+    "checkout": 2,
+    "billing": 2
+  }
+}
+LABFILE
+```
+
+**`lab/live.json`**
+
+```bash
+mkdir -p lab
+cat > lab/live.json <<'LABFILE'
+{
+  "checkout": 2,
+  "billing": 2
+}
+LABFILE
+```
+
+**`lab/reconcile.py`**
+
+```bash
+mkdir -p lab
+cat > lab/reconcile.py <<'LABFILE'
+import json,sys
+from pathlib import Path
+source=Path('lab/desired.json'); live=Path('lab/live.json')
+actual=json.loads(live.read_text())
+if not source.exists():
+    print(json.dumps({'status':'source-unavailable','retained_live':actual})); sys.exit(2)
+desired=json.loads(source.read_text()); diff={k:{'wanted':v,'live':actual.get(k)} for k,v in desired['services'].items() if actual.get(k)!=v}
+if sys.argv[1]=='sync': live.write_text(json.dumps(desired['services'],indent=2))
+print(json.dumps({'source_revision':desired['revision'],'diff':diff,'mode':sys.argv[1]},indent=2))
+LABFILE
+```
+
+The program uses only the files shown above. Read its input loading, validation, and state-writing sections before execution so you can trace each decision to a concrete input. Do not replace failed checks with hardcoded passing output.
+
+### 3. Capture the approved baseline
+
+The desired file represents reviewed source; live state is a separate deployment snapshot.
+
+```bash
+python3 lab/reconcile.py inspect | tee evidence/baseline.json
+```
+
+**Expected result:** The drift diff is empty.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 4. Change live state and lose source connectivity
+
+Preserve the drift report before simulating source unavailability by renaming its file.
+
+```bash
+python3 - <<'PYCODE'
+import json
+from pathlib import Path
+p=Path("lab/live.json"); x=json.loads(p.read_text()); x["checkout"]=9; p.write_text(json.dumps(x))
+PYCODE
+python3 lab/reconcile.py inspect | tee evidence/manual-drift.json
+mv lab/desired.json lab/desired-unavailable.json
+if python3 lab/reconcile.py sync > evidence/offline.json; then exit 1; fi
+```
+
+**Expected result:** Checkout drift is visible, and source-unavailable mode retains the existing live state rather than inventing a new desired state.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 5. Restore authority and reconcile
+
+The policy for this drill rejects the unauthorized override and returns to approved-r1.
+
+```bash
+mv lab/desired-unavailable.json lab/desired.json
+python3 lab/reconcile.py sync | tee evidence/reconciled.json
+python3 lab/reconcile.py inspect | tee evidence/final.json
+```
+
+**Expected result:** Checkout returns to two replicas; the final diff is empty and Billing never changes.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 6. Interpret results and complete the design
+
+Compare automatic self-heal with approved adoption of an emergency change. In Argo CD, capture git revision, live manifests, actor, and event time before restoring controller connectivity; do not use this file model as proof of Git audit history or running workload continuity.
+
+Use your editor to complete **section 5 of [SPEC.md](SPEC.md)**. Include the exact commands and tool versions, the observed baseline/failure/recovery outputs, two design alternatives, the selected trade-off, and limitations of the prototype. Refer to the actual evidence filenames from the steps above. Do not copy the expected result into the log as if it were an observation.
+
+For the remaining acceptance criteria, create `lab/acceptance.md` with one row per criterion in SPEC section 4: **criterion, implementation/configuration path, command, expected threshold, observed result, evidence path, pass/fail**. Define numeric measurement windows, latency/error/cost budgets, and recovery thresholds appropriate to this prototype; label synthetic units and model time explicitly. Record ownership, supported/rejected contract versions, drift detection, an approved exception with expiry, coexistence, and rollback. Any unimplemented control remains a failing/open row, never an assumed pass.
+
+Update this exercise’s row in [TRACKER.csv](../../TRACKER.csv) to `in_progress` while working. Set `done` only when every required criterion has verifiable evidence, including the additional checks called out above. The guided lab is a starting implementation; it does not automatically satisfy every production concern in the SPEC.
+
+## Troubleshooting and reruns
+
+- **File not found:** run `pwd`; it must end with this exercise directory. Run the file-creation blocks before the execution blocks and preserve the `lab/` prefix.
+- **Unexpected state on a rerun:** preserve the old `lab/` and `evidence/` directories under different names, create fresh ones, and start again at step 2. State-dependent migrations and database seeding are intended to start once from clean inputs.
+- **Expected rejection stops a pipeline:** keep the illustrated `if` wrapper; with `pipefail`, a rejected gate correctly has a nonzero exit. Read stderr captured by `2>&1`.
 
 ## Verification
 

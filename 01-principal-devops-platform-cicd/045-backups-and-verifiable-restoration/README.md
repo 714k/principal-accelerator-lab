@@ -8,33 +8,137 @@
 
 Design a policy for immutable backups and periodic restoration exercises as a reusable capability for at least two teams or services. Define ownership, contracts, guardrails, and a strategy for adoption and zero-downtime migration.
 
-## Tools
+## Scenario and scope
 
-- [restic](https://restic.readthedocs.io/en/stable/) and PostgreSQL backup tools: encrypt and verify database-consistent backup data.
-- A versioned object store with enforced Object Lock, or a clearly labeled permission-based local model: protect backup history.
-- Python/SQL assertions and isolated recovery credentials: verify restored data and recovery objectives.
+The latest backup is corrupt and normal primary access is unavailable. You will create two consistent SQLite backups with manifests, corrupt only the newer copy, select the newest verified recovery point, and measure actual recovered IDs. A local directory represents recovery storage; it does not establish immutable backup protection.
 
-## Preparation
+## Tools and prerequisites
 
-Work from this exercise directory. Create `lab/` for the prototype and `evidence/` for results; these are artifacts to build during the exercise, not supplied implementations. Install only the tools needed for the chosen approach and record their versions. Use disposable local resources.
+Python 3.11+ and Bash (Linux, macOS, or WSL2). The program uses only the Python standard library; no pip packages, cloud account, or container runtime are required. Use your text editor to inspect the files created below. [Python downloads](https://www.python.org/downloads/).
 
-Create two services with a known transaction ledger and at least two recovery points. Separate backup-writer, retention-administrator, and recovery-reader credentials.
+The shell examples use Bash. If your terminal uses another shell, run `bash` first. On Windows run them inside WSL2. Open a terminal at the repository root before step 1; do not run the commands from another exercise directory. Keep the repository documentation in English when recording your results.
 
-Before building, read [SPEC.md](SPEC.md), assign owners, and set numeric SLOs, measurement windows, latency/error/cost budgets, and recovery thresholds. Record a healthy baseline for at least two consumers.
+If Python is missing on Ubuntu/WSL, install it once, then reopen the terminal:
 
-## Steps
+```bash
+sudo apt-get update
+sudo apt-get install -y python3 python3-venv
+```
 
-1. Define backup consistency, frequency, retention, immutability threat model, encryption-key recovery, RPO/RTO, and restore ownership. Verify the recovery path does not use primary credentials.
-2. Create database-consistent exports or physical backups, store checksums, and run repository verification. Test that the primary/backup-writer identity cannot delete protected historical objects.
-3. Corrupt a disposable copy of the newest recovery point and simulate compromise of the primary credentials. Keep the protected backup repository unchanged.
-4. Detect corruption and restore the older verified point into an isolated environment using recovery-only access. Replay available logs if included in the design, then check business invariants and latest recovered transaction.
-5. Measure actual RPO/RTO and document whether the older point meets the target. Detect backup-policy drift, test expiring recovery access, and rehearse service cutover/return without overwriting the only good copy; record if local permissions fall short of real immutability.
+## Guided lab
 
-## Evidence to collect
+### 1. Create the workspace and check tools
 
-Backup manifest, retention/delete-denial proof, corruption check, isolated restore transcript, integrity results, and actual RPO/RTO.
+Run this block once **from the repository root**. Every later command runs from the resulting exercise directory. `lab/` contains the inputs and prototype; `evidence/` contains observed outputs. For a fresh rerun, move an existing `lab/` aside first; several examples deliberately keep state between commands.
 
-Save inputs, commands, versions, timestamps, baseline/failure/recovery measurements, and pass/fail results under `evidence/`. Test supported and incompatible contract versions. In the [SPEC.md](SPEC.md) ADR log, compare at least two alternatives and record the chosen trade-off, residual risks, and follow-up owners. Update this exercise's row in [TRACKER.csv](../../TRACKER.csv) only after its acceptance criteria are verified.
+```bash
+cd 01-principal-devops-platform-cicd/045-backups-and-verifiable-restoration
+set -euo pipefail
+mkdir -p lab evidence
+python3 --version | tee evidence/python-version.txt
+python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+```
+
+Expected: all checks succeed. If a command is missing or its service is unavailable, finish the corresponding installation before running the lab. No files below are assumed to exist in the repository: the next step creates them.
+
+### 2. Create the inputs and implementation
+
+Copy each whole block, including its `cat` line and final `LABFILE` delimiter, into the terminal. Alternatively create the named file in your editor and paste only the content between those lines. The single-quoted delimiter keeps JSON strings and Python code literal. Paths are relative to this exercise directory.
+
+**`lab/backup.py`**
+
+```bash
+mkdir -p lab
+cat > lab/backup.py <<'LABFILE'
+import hashlib,json,sqlite3,sys,time
+from pathlib import Path
+mode=sys.argv[1]; root=Path('lab/backups'); root.mkdir(exist_ok=True)
+if mode=='seed':
+    db=sqlite3.connect('lab/primary.db'); db.execute('CREATE TABLE orders(id INTEGER PRIMARY KEY,team TEXT)')
+    for version,rows in [('001',[(1,'checkout'),(2,'billing')]),('002',[(3,'checkout')])]:
+        db.executemany('INSERT INTO orders VALUES (?,?)',rows); db.commit()
+        p=root/(version+'.db'); dest=sqlite3.connect(p); db.backup(dest); dest.close()
+        (root/(version+'.json')).write_text(json.dumps({'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}))
+    db.close(); print('TWO BACKUPS CREATED')
+else:
+    start=time.perf_counter(); rejected=[]
+    for p in sorted(root.glob('*.db'),reverse=True):
+        manifest=json.loads(p.with_suffix('.json').read_text())
+        if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest['sha256']:
+            rejected.append(p.name); continue
+        Path('lab/restored.db').write_bytes(p.read_bytes())
+        db=sqlite3.connect('lab/restored.db'); rows=db.execute('SELECT id,team FROM orders ORDER BY id').fetchall(); db.close()
+        lost=sorted({1,2,3}-{r[0] for r in rows})
+        print(json.dumps({'selected':p.name,'rejected':rejected,'rows':rows,'lost_acknowledged_ids':lost,
+                          'restore_ms':round((time.perf_counter()-start)*1000,3),'rpo_one_write_met':len(lost)<=1},indent=2)); break
+    else: raise SystemExit('NO VERIFIED BACKUP AVAILABLE')
+LABFILE
+```
+
+The program uses only the files shown above. Read its input loading, validation, and state-writing sections before execution so you can trace each decision to a concrete input. Do not replace failed checks with hardcoded passing output.
+
+### 3. Create two consistent recovery points
+
+Each backup uses SQLite backup rather than copying a changing database file.
+
+```bash
+python3 lab/backup.py seed
+python3 lab/backup.py restore | tee evidence/latest-healthy.json
+```
+
+**Expected result:** The latest backup is 002.db and all three orders are present.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 4. Corrupt the newest copy and remove primary access
+
+Corrupt the test backup, not a real repository. The older copy and its manifest remain intact.
+
+```bash
+printf "corruption" > lab/backups/002.db
+mv lab/primary.db lab/primary-unavailable.db
+python3 lab/backup.py restore | tee evidence/fallback.json
+```
+
+**Expected result:** 002.db fails checksum, 001.db is selected, and acknowledged order 3 is missing.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 5. Verify RPO honestly and preserve the surviving copy
+
+The declared lab budget permits one lost write. A zero-loss objective would fail this recovery.
+
+```bash
+python3 - <<'PYCODE'
+import json
+from pathlib import Path
+x=json.loads(Path("evidence/fallback.json").read_text())
+assert x["lost_acknowledged_ids"]==[3]
+assert x["rpo_one_write_met"]
+print("RPO: ONE ACKNOWLEDGED WRITE LOST; NOT ZERO LOSS")
+PYCODE
+cp lab/restored.db lab/recovery-candidate.db
+```
+
+**Expected result:** The older backup recovers two records and satisfies only the explicitly stated one-write budget.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 6. Interpret results and complete the design
+
+Compare immutable Object Lock storage with separate write/delete credentials and offline backup copies. The local drill does not simulate compromise resistance: enforce deletion denial using distinct identities in the real storage backend, and keep encryption-key recovery independent of primary credentials. Record restore_ms as local restore duration, not end-to-end service RTO.
+
+Use your editor to complete **section 5 of [SPEC.md](SPEC.md)**. Include the exact commands and tool versions, the observed baseline/failure/recovery outputs, two design alternatives, the selected trade-off, and limitations of the prototype. Refer to the actual evidence filenames from the steps above. Do not copy the expected result into the log as if it were an observation.
+
+For the remaining acceptance criteria, create `lab/acceptance.md` with one row per criterion in SPEC section 4: **criterion, implementation/configuration path, command, expected threshold, observed result, evidence path, pass/fail**. Define numeric measurement windows, latency/error/cost budgets, and recovery thresholds appropriate to this prototype; label synthetic units and model time explicitly. Record ownership, supported/rejected contract versions, drift detection, an approved exception with expiry, coexistence, and rollback. Any unimplemented control remains a failing/open row, never an assumed pass.
+
+Update this exercise’s row in [TRACKER.csv](../../TRACKER.csv) to `in_progress` while working. Set `done` only when every required criterion has verifiable evidence, including the additional checks called out above. The guided lab is a starting implementation; it does not automatically satisfy every production concern in the SPEC.
+
+## Troubleshooting and reruns
+
+- **File not found:** run `pwd`; it must end with this exercise directory. Run the file-creation blocks before the execution blocks and preserve the `lab/` prefix.
+- **Unexpected state on a rerun:** preserve the old `lab/` and `evidence/` directories under different names, create fresh ones, and start again at step 2. State-dependent migrations and database seeding are intended to start once from clean inputs.
+- **Expected rejection stops a pipeline:** keep the illustrated `if` wrapper; with `pipefail`, a rejected gate correctly has a nonzero exit. Read stderr captured by `2>&1`.
 
 ## Verification
 
