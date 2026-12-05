@@ -8,33 +8,141 @@
 
 Design a registry and execution process for provider-consumer contracts as a reusable capability for at least two teams or services. Define ownership, contracts, guardrails, and a strategy for adoption and zero-downtime migration.
 
-## Tools
+## Scenario and scope
 
-- [Pact](https://docs.pact.io/): generate consumer contracts and verify providers.
-- [Pact Broker](https://docs.pact.io/pact_broker/can_i_deploy): store version relationships and evaluate deployment compatibility.
-- Docker Compose and a local CI script: run a provider, two consumers, and the broker.
+The provider is a Python function returning a provisioning response. Checkout and Billing assert different fields against that actual function output. You will store deployed-consumer expectations separately, reject a breaking provider, and migrate Billing before retiring its old field. This is a transparent local alternative to a Pact Broker exercise.
 
-## Preparation
+## Tools and prerequisites
 
-Work from this exercise directory. Create `lab/` for the prototype and `evidence/` for results; these are artifacts to build during the exercise, not supplied implementations. Install only the tools needed for the chosen approach and record their versions. Use disposable local resources.
+Python 3.11+ and Bash (Linux, macOS, or WSL2). The program uses only the Python standard library; no pip packages, cloud account, or container runtime are required. Use your text editor to inspect the files created below. [Python downloads](https://www.python.org/downloads/).
 
-Give provider and consumer builds immutable version identifiers. Publishing contracts to the disposable local broker is part of the lab, not a remote release.
+The shell examples use Bash. If your terminal uses another shell, run `bash` first. On Windows run them inside WSL2. Open a terminal at the repository root before step 1; do not run the commands from another exercise directory. Keep the repository documentation in English when recording your results.
 
-Before building, read [SPEC.md](SPEC.md), assign owners, and set numeric SLOs, measurement windows, latency/error/cost budgets, and recovery thresholds. Record a healthy baseline for at least two consumers.
+If Python is missing on Ubuntu/WSL, install it once, then reopen the terminal:
 
-## Steps
+```bash
+sudo apt-get update
+sudo apt-get install -y python3 python3-venv
+```
 
-1. Write consumer tests for the fields and behaviors each team actually uses, including errors and optional fields. Generate contracts from those interactions.
-2. Publish contracts locally with consumer version and branch metadata. Verify the provider against both contracts and publish the verification results.
-3. Remove a field still used by team B and rerun verification. Use can-i-deploy against the versions recorded as deployed in the lab and demonstrate a blocked decision.
-4. Restore compatibility with an additive field or versioned endpoint. Migrate team A first, keeping B compatible, then update B and retire the old interaction only when safe.
-5. Test missing verification results and an expired compatibility exception. Detect deployed-version drift, restore the previous provider, and check both consumers continue passing their real interactions.
+## Guided lab
 
-## Evidence to collect
+### 1. Create the workspace and check tools
 
-Consumer contracts, provider results, broker compatibility matrix, blocked deployment decision, and coexistence/rollback evidence.
+Run this block once **from the repository root**. Every later command runs from the resulting exercise directory. `lab/` contains the inputs and prototype; `evidence/` contains observed outputs. For a fresh rerun, move an existing `lab/` aside first; several examples deliberately keep state between commands.
 
-Save inputs, commands, versions, timestamps, baseline/failure/recovery measurements, and pass/fail results under `evidence/`. Test supported and incompatible contract versions. In the [SPEC.md](SPEC.md) ADR log, compare at least two alternatives and record the chosen trade-off, residual risks, and follow-up owners. Update this exercise's row in [TRACKER.csv](../../TRACKER.csv) only after its acceptance criteria are verified.
+```bash
+cd 01-principal-devops-platform-cicd/025-contract-testing-in-ci
+set -euo pipefail
+mkdir -p lab evidence
+python3 --version | tee evidence/python-version.txt
+python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+```
+
+Expected: all checks succeed. If a command is missing or its service is unavailable, finish the corresponding installation before running the lab. No files below are assumed to exist in the repository: the next step creates them.
+
+### 2. Create the inputs and implementation
+
+Copy each whole block, including its `cat` line and final `LABFILE` delimiter, into the terminal. Alternatively create the named file in your editor and paste only the content between those lines. The single-quoted delimiter keeps JSON strings and Python code literal. Paths are relative to this exercise directory.
+
+**`lab/contracts.json`**
+
+```bash
+mkdir -p lab
+cat > lab/contracts.json <<'LABFILE'
+{
+  "checkout": [
+    "quota"
+  ],
+  "billing": [
+    "queue_name"
+  ]
+}
+LABFILE
+```
+
+**`lab/verify.py`**
+
+```bash
+mkdir -p lab
+cat > lab/verify.py <<'LABFILE'
+import json,sys
+from pathlib import Path
+version=sys.argv[1]
+def provider(version):
+    if version=='v1': return {'queue_name':'orders','quota':10}
+    if version=='v2': return {'queue_id':'q-1','quota':10}
+    if version=='bridge': return {'queue_name':'orders','queue_id':'q-1','quota':10}
+    raise ValueError('unsupported provider version')
+actual=provider(version); contracts=json.loads(Path('lab/contracts.json').read_text())
+results={consumer:all(field in actual for field in fields) for consumer,fields in contracts.items()}
+print(json.dumps({'provider_version':version,'response':actual,'consumers':results,'can_deploy':all(results.values())},indent=2))
+sys.exit(0 if all(results.values()) else 2)
+LABFILE
+```
+
+The program uses only the files shown above. Read its input loading, validation, and state-writing sections before execution so you can trace each decision to a concrete input. Do not replace failed checks with hardcoded passing output.
+
+### 3. Verify the currently deployed consumers
+
+The same provider response is checked against both consumers expectations.
+
+```bash
+python3 lab/verify.py v1 | tee evidence/v1.json
+```
+
+**Expected result:** Both consumers pass and can_deploy is true.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 4. Reject the breaking provider and accept the bridge
+
+The bridge keeps both names temporarily instead of requiring synchronized releases.
+
+```bash
+if python3 lab/verify.py v2 > evidence/v2-blocked.json; then exit 1; fi
+python3 lab/verify.py bridge | tee evidence/coexistence.json
+```
+
+**Expected result:** Billing blocks v2 while the bridge passes both contracts.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 5. Migrate Billing and test the new rollback boundary
+
+Change the consumer contract only after its code is assumed migrated in this local exercise.
+
+```bash
+cp lab/contracts.json evidence/old-contracts.json
+python3 - <<'PYCODE'
+import json
+from pathlib import Path
+p=Path("lab/contracts.json"); x=json.loads(p.read_text()); x["billing"]=["queue_id"]; p.write_text(json.dumps(x))
+PYCODE
+python3 lab/verify.py v2 | tee evidence/v2-allowed.json
+python3 lab/verify.py bridge | tee evidence/rollback-compatible.json
+if python3 lab/verify.py v1 > evidence/v1-no-longer-safe.json; then exit 1; fi
+```
+
+**Expected result:** After migration v2 and bridge are safe; v1 is no longer a compatible rollback target for the new Billing contract.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 6. Interpret results and complete the design
+
+Compare this matrix with Pact can-i-deploy using recorded deployed versions. Consumer expectations must come from tests of real consumer behavior, not provider-authored guesses. Extend fixtures for types, errors, missing verification results, and versioned deployments before adopting the gate.
+
+Use your editor to complete **section 5 of [SPEC.md](SPEC.md)**. Include the exact commands and tool versions, the observed baseline/failure/recovery outputs, two design alternatives, the selected trade-off, and limitations of the prototype. Refer to the actual evidence filenames from the steps above. Do not copy the expected result into the log as if it were an observation.
+
+For the remaining acceptance criteria, create `lab/acceptance.md` with one row per criterion in SPEC section 4: **criterion, implementation/configuration path, command, expected threshold, observed result, evidence path, pass/fail**. Define numeric measurement windows, latency/error/cost budgets, and recovery thresholds appropriate to this prototype; label synthetic units and model time explicitly. Record ownership, supported/rejected contract versions, drift detection, an approved exception with expiry, coexistence, and rollback. Any unimplemented control remains a failing/open row, never an assumed pass.
+
+Update this exercise’s row in [TRACKER.csv](../../TRACKER.csv) to `in_progress` while working. Set `done` only when every required criterion has verifiable evidence, including the additional checks called out above. The guided lab is a starting implementation; it does not automatically satisfy every production concern in the SPEC.
+
+## Troubleshooting and reruns
+
+- **File not found:** run `pwd`; it must end with this exercise directory. Run the file-creation blocks before the execution blocks and preserve the `lab/` prefix.
+- **Unexpected state on a rerun:** preserve the old `lab/` and `evidence/` directories under different names, create fresh ones, and start again at step 2. State-dependent migrations and database seeding are intended to start once from clean inputs.
+- **Expected rejection stops a pipeline:** keep the illustrated `if` wrapper; with `pipefail`, a rejected gate correctly has a nonzero exit. Read stderr captured by `2>&1`.
 
 ## Verification
 

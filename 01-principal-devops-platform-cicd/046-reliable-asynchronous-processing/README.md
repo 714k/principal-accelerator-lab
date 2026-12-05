@@ -8,33 +8,177 @@
 
 Design event contracts, idempotency, and failed-message handling as a reusable capability for at least two teams or services. Define ownership, contracts, guardrails, and a strategy for adoption and zero-downtime migration.
 
-## Tools
+## Scenario and scope
 
-- [RabbitMQ](https://www.rabbitmq.com/docs/dlx) and Docker Compose: provide acknowledgments, redelivery, and a dead-letter queue.
-- PostgreSQL: store idempotency keys, entity versions, and durable business effects.
-- Python consumers and pytest: inject duplicate, reordered, and poison messages deterministically.
+Checkout receives duplicate and out-of-order events, and Billing receives an independent event. You will use a real SQLite transaction to commit each inbox ID and business effect together, quarantine gaps/poison messages, crash after commit before acknowledgment, and replay safely. A JSON input array models broker deliveries.
 
-## Preparation
+## Tools and prerequisites
 
-Work from this exercise directory. Create `lab/` for the prototype and `evidence/` for results; these are artifacts to build during the exercise, not supplied implementations. Install only the tools needed for the chosen approach and record their versions. Use disposable local resources.
+Python 3.11+ and Bash (Linux, macOS, or WSL2). The program uses only the Python standard library; no pip packages, cloud account, or container runtime are required. Use your text editor to inspect the files created below. [Python downloads](https://www.python.org/downloads/).
 
-Create two consumers and an event schema containing event ID, entity ID, version, timestamp, and correlation ID. Seed expected final state for every entity.
+The shell examples use Bash. If your terminal uses another shell, run `bash` first. On Windows run them inside WSL2. Open a terminal at the repository root before step 1; do not run the commands from another exercise directory. Keep the repository documentation in English when recording your results.
 
-Before building, read [SPEC.md](SPEC.md), assign owners, and set numeric SLOs, measurement windows, latency/error/cost budgets, and recovery thresholds. Record a healthy baseline for at least two consumers.
+If Python is missing on Ubuntu/WSL, install it once, then reopen the terminal:
 
-## Steps
+```bash
+sudo apt-get update
+sudo apt-get install -y python3 python3-venv
+```
 
-1. Define ordering scope, delivery guarantees, deduplication retention, maximum retries, quarantine ownership, replay authorization, and processing/queue-age objectives.
-2. Implement an inbox/idempotency record and business update in one database transaction. Acknowledge only after commit and reject unsupported event contract versions.
-3. Deliver duplicate IDs and out-of-order entity versions, including a crash after commit but before acknowledgment. Verify exactly one durable effect and the declared stale/gap handling.
-4. Send a poison message, enforce bounded retries, and move it to the dead-letter path with its error history. Correct the cause and replay through an audited path preserving identity and deduplication guarantees.
-5. Migrate one consumer schema version while the other remains old, detect configuration drift, and test expiry of a replay exception. Restore prior compatible code and reconcile final state, queue depth, and trace history.
+## Guided lab
 
-## Evidence to collect
+### 1. Create the workspace and check tools
 
-Event schemas, transaction assertions, reordered/duplicate fixtures, dead-letter history, audited replay, and final-state checks.
+Run this block once **from the repository root**. Every later command runs from the resulting exercise directory. `lab/` contains the inputs and prototype; `evidence/` contains observed outputs. For a fresh rerun, move an existing `lab/` aside first; several examples deliberately keep state between commands.
 
-Save inputs, commands, versions, timestamps, baseline/failure/recovery measurements, and pass/fail results under `evidence/`. Test supported and incompatible contract versions. In the [SPEC.md](SPEC.md) ADR log, compare at least two alternatives and record the chosen trade-off, residual risks, and follow-up owners. Update this exercise's row in [TRACKER.csv](../../TRACKER.csv) only after its acceptance criteria are verified.
+```bash
+cd 01-principal-devops-platform-cicd/046-reliable-asynchronous-processing
+set -euo pipefail
+mkdir -p lab evidence
+python3 --version | tee evidence/python-version.txt
+python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+```
+
+Expected: all checks succeed. If a command is missing or its service is unavailable, finish the corresponding installation before running the lab. No files below are assumed to exist in the repository: the next step creates them.
+
+### 2. Create the inputs and implementation
+
+Copy each whole block, including its `cat` line and final `LABFILE` delimiter, into the terminal. Alternatively create the named file in your editor and paste only the content between those lines. The single-quoted delimiter keeps JSON strings and Python code literal. Paths are relative to this exercise directory.
+
+**`lab/events.json`**
+
+```bash
+mkdir -p lab
+cat > lab/events.json <<'LABFILE'
+[
+  {
+    "id": "a2",
+    "entity": "checkout",
+    "version": 2,
+    "amount": 20
+  },
+  {
+    "id": "a1",
+    "entity": "checkout",
+    "version": 1,
+    "amount": 10
+  },
+  {
+    "id": "a1",
+    "entity": "checkout",
+    "version": 1,
+    "amount": 10
+  },
+  {
+    "id": "a3",
+    "entity": "checkout",
+    "version": 3,
+    "amount": "bad"
+  },
+  {
+    "id": "b1",
+    "entity": "billing",
+    "version": 1,
+    "amount": 7
+  }
+]
+LABFILE
+```
+
+**`lab/consume.py`**
+
+```bash
+mkdir -p lab
+cat > lab/consume.py <<'LABFILE'
+import json,sqlite3,sys
+from pathlib import Path
+mode,file=sys.argv[1:]; db=sqlite3.connect('lab/consumer.db')
+db.executescript('CREATE TABLE IF NOT EXISTS inbox(id TEXT PRIMARY KEY); CREATE TABLE IF NOT EXISTS state(entity TEXT PRIMARY KEY,version INTEGER,total INTEGER);')
+results=[]; failed=[]
+for event in json.loads(Path(file).read_text()):
+    if db.execute('SELECT 1 FROM inbox WHERE id=?',(event['id'],)).fetchone():
+        results.append({'id':event['id'],'status':'duplicate'}); continue
+    old=db.execute('SELECT version,total FROM state WHERE entity=?',(event['entity'],)).fetchone() or (0,0)
+    reason='invalid amount' if not isinstance(event['amount'],int) else ('version gap' if event['version']!=old[0]+1 else None)
+    if reason:
+        failed.append({**event,'reason':reason}); continue
+    with db:
+        db.execute('INSERT INTO inbox VALUES (?)',(event['id'],))
+        db.execute('INSERT OR REPLACE INTO state VALUES (?,?,?)',(event['entity'],event['version'],old[1]+event['amount']))
+    if mode=='crash':
+        print('CRASH AFTER COMMIT BEFORE ACK: '+event['id']); db.close(); sys.exit(2)
+    results.append({'id':event['id'],'status':'committed'})
+Path('lab/dead-letter.json').write_text(json.dumps(failed,indent=2))
+state=db.execute('SELECT entity,version,total FROM state ORDER BY entity').fetchall(); db.close()
+print(json.dumps({'results':results,'quarantined':failed,'state':state},indent=2))
+LABFILE
+```
+
+The program uses only the files shown above. Read its input loading, validation, and state-writing sections before execution so you can trace each decision to a concrete input. Do not replace failed checks with hardcoded passing output.
+
+### 3. Crash after the first durable effect
+
+The version-2 event is initially a gap. Version 1 commits, then the process exits before the simulated acknowledgment.
+
+```bash
+if python3 lab/consume.py crash lab/events.json > evidence/crash.txt; then exit 1; fi
+python3 lab/consume.py deliver lab/events.json | tee evidence/redelivery.json
+```
+
+**Expected result:** Repeated a1 deliveries are duplicates; Checkout total remains 10, Billing is 7, and a2/a3 are quarantined.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 4. Repair and replay quarantined messages
+
+Sort the deferred events by entity/version and fix the poison payload. Preserve original event IDs so deduplication remains meaningful.
+
+```bash
+cp lab/dead-letter.json evidence/original-dead-letter.json
+python3 - <<'PYCODE'
+import json
+from pathlib import Path
+x=json.loads(Path("lab/dead-letter.json").read_text())
+for e in x:
+ e.pop("reason",None)
+ if e["id"]=="a3": e["amount"]=30
+x.sort(key=lambda e:(e["entity"],e["version"]))
+Path("lab/replay.json").write_text(json.dumps(x))
+PYCODE
+python3 lab/consume.py deliver lab/replay.json | tee evidence/replay.json
+```
+
+**Expected result:** Checkout reaches version 3 and total 60. Billing remains version 1 and total 7.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 5. Replay again to prove duplicate-effect prevention
+
+The repaired deliveries must also be idempotent, not just the initial message.
+
+```bash
+python3 lab/consume.py deliver lab/replay.json | tee evidence/replay-again.json
+```
+
+**Expected result:** Both replay events are duplicates and business totals do not change.
+
+If the actual result differs, inspect the captured `evidence/` file and the referenced input before continuing. A command inside `if ...; then exit 1; fi` is deliberately expected to fail; unexpected success stops the walkthrough.
+
+### 6. Interpret results and complete the design
+
+Compare an inbox transaction with producer-only deduplication. In a broker integration acknowledge after commit, persist quarantine before acknowledging a failed delivery, and bound retries. This local script writes quarantine only at normal completion; a production crash-safe dead-letter path requires durable broker/database coordination.
+
+Use your editor to complete **section 5 of [SPEC.md](SPEC.md)**. Include the exact commands and tool versions, the observed baseline/failure/recovery outputs, two design alternatives, the selected trade-off, and limitations of the prototype. Refer to the actual evidence filenames from the steps above. Do not copy the expected result into the log as if it were an observation.
+
+For the remaining acceptance criteria, create `lab/acceptance.md` with one row per criterion in SPEC section 4: **criterion, implementation/configuration path, command, expected threshold, observed result, evidence path, pass/fail**. Define numeric measurement windows, latency/error/cost budgets, and recovery thresholds appropriate to this prototype; label synthetic units and model time explicitly. Record ownership, supported/rejected contract versions, drift detection, an approved exception with expiry, coexistence, and rollback. Any unimplemented control remains a failing/open row, never an assumed pass.
+
+Update this exercise’s row in [TRACKER.csv](../../TRACKER.csv) to `in_progress` while working. Set `done` only when every required criterion has verifiable evidence, including the additional checks called out above. The guided lab is a starting implementation; it does not automatically satisfy every production concern in the SPEC.
+
+## Troubleshooting and reruns
+
+- **File not found:** run `pwd`; it must end with this exercise directory. Run the file-creation blocks before the execution blocks and preserve the `lab/` prefix.
+- **Unexpected state on a rerun:** preserve the old `lab/` and `evidence/` directories under different names, create fresh ones, and start again at step 2. State-dependent migrations and database seeding are intended to start once from clean inputs.
+- **Expected rejection stops a pipeline:** keep the illustrated `if` wrapper; with `pipefail`, a rejected gate correctly has a nonzero exit. Read stderr captured by `2>&1`.
 
 ## Verification
 
