@@ -1,0 +1,45 @@
+name: TypeScript labs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+      - run: npm run validate
+        working-directory: typescript-nodejs
+      - run: node --test shared/scenarios.test.ts
+        working-directory: typescript-nodejs
+  labs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        category:
+          - 01-principal-devops-platform-cicd
+          - 02-principal-frontend-architecture
+          - 03-principal-ai-systems-llmops
+    defaults:
+      run:
+        working-directory: typescript-nodejs/${{ matrix.category }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: typescript-nodejs/${{ matrix.category }}/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run lab
