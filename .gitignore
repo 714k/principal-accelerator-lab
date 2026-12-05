@@ -1,0 +1,36 @@
+# Node.js y gestores de paquetes
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+
+# Builds y cachés
+dist/
+build/
+.next/
+.nuxt/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Cobertura y resultados
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+logs/
+
+# Variables de entorno y secretos locales
+.env
+.env.*
+!.env.example
+
+# Archivos del sistema y editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
