@@ -3,7 +3,7 @@
 - **Track:** Principal DevOps, Platform & CI/CD
 - **Level:** Principal Engineer
 - **Language:** TypeScript, ESM; Node.js 22.18+ (native type stripping)
-- **Exercise status:** pending
+- **Exercise status:** done
 
 ## Scenario and objective
 
