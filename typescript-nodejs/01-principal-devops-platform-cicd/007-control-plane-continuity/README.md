@@ -11,6 +11,23 @@ The deployment controller crashes after updating Checkout to v2 while Billing st
 
 **TypeScript / Node.js focus:** Desired versus observed state, idempotent reconciliation, fault injection and control/data plane separation.
 
+## Purpose and rationale
+
+- **Purpose:** Keep workloads serving through a controller outage and resume idempotent reconciliation afterward.
+- **Why it matters:** A control-plane outage should leave existing workloads serving and allow reconciliation to resume without duplicate updates.
+
+## Expected output
+
+During the simulated outage, Checkout serves v2 and Billing serves v1 with modeled status 200. Resuming converges to v2 with exactly two total updates; a second reconcile changes nothing. Rollback returns both to v1.
+
+The demonstration prints these modeled results; `npm test -- 007` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 007`, `npm test -- 007`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 007 2>&1 | tee 007-control-plane-continuity/evidence/baseline.txt
 npm test -- 007 2>&1 | tee 007-control-plane-continuity/evidence/tests.txt
 ```
 
-**Expected behavior:** During the simulated outage, Checkout serves v2 and Billing serves v1 with modeled status 200. Resuming converges to v2 with exactly two total updates; a second reconcile changes nothing. Rollback returns both to v1.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

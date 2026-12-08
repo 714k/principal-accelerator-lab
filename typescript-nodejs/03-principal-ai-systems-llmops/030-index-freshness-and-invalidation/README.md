@@ -11,6 +11,30 @@ Design an update, deletion, and invalidation policy for indexes and caches as a 
 
 Apply tombstones to both retrieval entries and cached answers that depend on deleted source material.
 
+## Purpose and rationale
+
+- **Purpose:** Apply tombstones to both retrieval entries and cached answers that depend on deleted source material.
+- **Why it matters:** Deleted source material must invalidate both retrieval entries and answers derived from them.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline cascade invalidation | `{"index":["b"],"cache":["answer-b"],"invalidated":["answer-a","combined"]}` |
+| all sources revoked | `{"index":[],"cache":[],"invalidated":["answer-a","answer-b","combined"]}` |
+| recovery unaffected source | `{"index":["a","b"],"cache":["answer-a","answer-b","combined"],"invalidated":[]}` |
+| idempotent tombstone | `{"index":["b"],"cache":["answer-b"],"invalidated":["answer-a","combined"]}` |
+
+The demonstration prints these modeled results; `npm test -- 030` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 030`, `npm test -- 030`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 030
 npm test -- 030
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline cascade invalidation | `{"index":["b"],"cache":["answer-b"],"invalidated":["answer-a","combined"]}` |
-| all sources revoked | `{"index":[],"cache":[],"invalidated":["answer-a","answer-b","combined"]}` |
-| recovery unaffected source | `{"index":["a","b"],"cache":["answer-a","answer-b","combined"],"invalidated":[]}` |
-| idempotent tombstone | `{"index":["b"],"cache":["answer-b"],"invalidated":["answer-a","combined"]}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

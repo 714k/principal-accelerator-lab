@@ -11,6 +11,29 @@ Design an aggregation and authentication boundary with latency budgets for clien
 
 Aggregate real asynchronous dependency calls with a partial-data contract: offers may fail, while identity and orders remain mandatory.
 
+## Purpose and rationale
+
+- **Purpose:** Aggregate real asynchronous dependency calls with a partial-data contract: offers may fail, while identity and orders remain mandatory.
+- **Why it matters:** Optional dependency failure should degrade only optional data; identity and orders still determine whether the page is usable.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline | `{"status":200,"data":{"identity":"identity-data","orders":"orders-data","offers":"offers-data"},"degraded":[]}` |
+| required failure | `{"status":503,"data":{"identity":null},"degraded":["identity"]}` |
+| recovery optional degradation | `{"status":200,"data":{"identity":"identity-data","offers":null},"degraded":["offers"]}` |
+| no dependencies | `{"status":200,"data":{},"degraded":[]}` |
+
+The demonstration prints these modeled results; `npm test -- 016` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 016`, `npm test -- 016`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 016
 npm test -- 016
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline | `{"status":200,"data":{"identity":"identity-data","orders":"orders-data","offers":"offers-data"},"degraded":[]}` |
-| required failure | `{"status":503,"data":{"identity":null},"degraded":["identity"]}` |
-| recovery optional degradation | `{"status":200,"data":{"identity":"identity-data","offers":null},"degraded":["offers"]}` |
-| no dependencies | `{"status":200,"data":{},"degraded":[]}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

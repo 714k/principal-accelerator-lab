@@ -11,6 +11,29 @@ Design a contract for flag evaluation, expiration, and UI behavior as a reusable
 
 Freeze a serialized flag evaluation during initial binding and apply a changed provider value only at an explicit refresh boundary.
 
+## Purpose and rationale
+
+- **Purpose:** Freeze a serialized flag evaluation during initial binding and apply a changed provider value only at an explicit refresh boundary.
+- **Why it matters:** Changing a flag during initial binding can make the client disagree with its serialized server state.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline stable snapshot | `{"initial":false,"mismatch":false,"current":false}` |
+| provider causes mismatch | `{"initial":true,"mismatch":true,"current":true}` |
+| recovery explicit refresh | `{"initial":false,"mismatch":false,"current":true}` |
+| unchanged provider | `{"initial":false,"mismatch":false,"current":false}` |
+
+The demonstration prints these modeled results; `npm test -- 043` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 043`, `npm test -- 043`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 043
 npm test -- 043
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline stable snapshot | `{"initial":false,"mismatch":false,"current":false}` |
-| provider causes mismatch | `{"initial":true,"mismatch":true,"current":true}` |
-| recovery explicit refresh | `{"initial":false,"mismatch":false,"current":true}` |
-| unchanged provider | `{"initial":false,"mismatch":false,"current":false}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

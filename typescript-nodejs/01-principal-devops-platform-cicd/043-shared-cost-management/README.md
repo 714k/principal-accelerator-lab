@@ -11,6 +11,29 @@ Design an attribution model and budgets for shared resources as a reusable capab
 
 Allocate integer-cent shared costs with deterministic remainder distribution and keep untagged spend visible in the reconciled total.
 
+## Purpose and rationale
+
+- **Purpose:** Allocate integer-cent shared costs with deterministic remainder distribution and keep untagged spend visible in the reconciled total.
+- **Why it matters:** Shared spending needs deterministic attribution and visible untagged cost or team budgets become misleading.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline allocation | `{"ledger":{"billing":53,"checkout":102},"unattributed":7,"total":162}` |
+| untagged increase | `{"ledger":{"billing":53,"checkout":102},"unattributed":20,"total":175}` |
+| recovery attribution | `{"ledger":{"billing":53,"checkout":109},"unattributed":0,"total":162}` |
+| fractional cent rejected | `{"reject":"cost cents"}` |
+
+The demonstration prints these modeled results; `npm test -- 043` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 043`, `npm test -- 043`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no cloud account or external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 043
 npm test -- 043
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline allocation | `{"ledger":{"billing":53,"checkout":102},"unattributed":7,"total":162}` |
-| untagged increase | `{"ledger":{"billing":53,"checkout":102},"unattributed":20,"total":175}` |
-| recovery attribution | `{"ledger":{"billing":53,"checkout":109},"unattributed":0,"total":162}` |
-| fractional cent rejected | `{"reject":"cost cents"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

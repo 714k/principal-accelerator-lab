@@ -11,6 +11,23 @@ Two consumers share 100 operations per model second. Checkout reserves 60 units 
 
 **TypeScript / Node.js focus:** Pure allocation functions, integer resource accounting, admission control and invariant-based tests.
 
+## Purpose and rationale
+
+- **Purpose:** Allocate shared capacity with per-service reservations and fair spare-capacity distribution under a spike.
+- **Why it matters:** Correlated demand can consume shared capacity unless reservations and fair spare-capacity allocation are explicit.
+
+## Expected output
+
+Baseline demand 40/20 is fully served. At demand 120/120, grants are 70/30 and deferred work is 50/90. Recovery to baseline removes deferral. Overcommitted reservations are rejected.
+
+The demonstration prints these modeled results; `npm test -- 008` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 008`, `npm test -- 008`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 008 2>&1 | tee 008-capacity-and-saturation-management/evidence/ba
 npm test -- 008 2>&1 | tee 008-capacity-and-saturation-management/evidence/tests.txt
 ```
 
-**Expected behavior:** Baseline demand 40/20 is fully served. At demand 120/120, grants are 70/30 and deferred work is 50/90. Recovery to baseline removes deferral. Overcommitted reservations are rejected.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

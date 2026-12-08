@@ -11,6 +11,29 @@ Design versioned modules and policies for declarative infrastructure as a reusab
 
 Compare desired and live infrastructure, preserve the manual diff and require approval before applying the full declarative inventory.
 
+## Purpose and rationale
+
+- **Purpose:** Compare desired and live infrastructure, preserve the manual diff and require approval before applying the full declarative inventory.
+- **Why it matters:** Blindly applying desired infrastructure can erase manual changes or silently adopt unexpected resources.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| review baseline | `{"drift":["checkout"],"state":{"checkout":3,"billing":2},"action":"review"}` |
+| unexpected resource | `{"drift":["unknown"],"state":{"checkout":2,"billing":2,"unknown":1},"action":"review"}` |
+| approved recovery | `{"drift":["checkout"],"state":{"checkout":2,"billing":2},"action":"reconcile"}` |
+| invalid replicas | `{"reject":"replicas"}` |
+
+The demonstration prints these modeled results; `npm test -- 016` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 016`, `npm test -- 016`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no cloud account or external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 016
 npm test -- 016
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| review baseline | `{"drift":["checkout"],"state":{"checkout":3,"billing":2},"action":"review"}` |
-| unexpected resource | `{"drift":["unknown"],"state":{"checkout":2,"billing":2,"unknown":1},"action":"review"}` |
-| approved recovery | `{"drift":["checkout"],"state":{"checkout":2,"billing":2},"action":"reconcile"}` |
-| invalid replicas | `{"reject":"replicas"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

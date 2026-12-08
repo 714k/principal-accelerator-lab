@@ -11,6 +11,30 @@ Design a versioned contract for capabilities, schemas, and lifecycle between MCP
 
 Validate recorded JSON-RPC tool-call envelopes against two simplified search argument contracts and detect a breaking field rename.
 
+## Purpose and rationale
+
+- **Purpose:** Validate recorded JSON-RPC tool-call envelopes against two simplified search argument contracts and detect a breaking field rename.
+- **Why it matters:** A tool contract rename or malformed JSON-RPC envelope can break clients before a server implementation changes.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline contract | `"accepted"` |
+| server breaking rename | `"reject:arguments"` |
+| recovery migrated request | `"accepted"` |
+| invalid envelope | `"reject:envelope"` |
+
+The demonstration prints these modeled results; `npm test -- 018` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 018`, `npm test -- 018`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 018
 npm test -- 018
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline contract | `"accepted"` |
-| server breaking rename | `"reject:arguments"` |
-| recovery migrated request | `"accepted"` |
-| invalid envelope | `"reject:envelope"` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

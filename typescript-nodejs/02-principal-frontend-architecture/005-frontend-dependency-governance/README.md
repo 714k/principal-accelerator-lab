@@ -11,6 +11,29 @@ Design a policy for versioning, compatibility, and updates of shared dependencie
 
 Gate a shared dependency by the exports each deployed application actually uses, keeping a bridge until legacy usage disappears.
 
+## Purpose and rationale
+
+- **Purpose:** Gate a shared dependency by the exports each deployed application actually uses, keeping a bridge until legacy usage disappears.
+- **Why it matters:** Removing a dependency export while deployed consumers still use it can break an otherwise successful upgrade.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline bridge | `[]` |
+| major removal | `["billing:oldButton"]` |
+| recovery migrated | `[]` |
+| missing both exports | `["billing:oldButton","checkout:newButton"]` |
+
+The demonstration prints these modeled results; `npm test -- 005` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 005`, `npm test -- 005`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 005
 npm test -- 005
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline bridge | `[]` |
-| major removal | `["billing:oldButton"]` |
-| recovery migrated | `[]` |
-| missing both exports | `["billing:oldButton","checkout:newButton"]` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

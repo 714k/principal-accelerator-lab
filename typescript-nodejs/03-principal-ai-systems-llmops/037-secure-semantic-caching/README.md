@@ -11,6 +11,30 @@ Design cache keys and boundaries for similarity, identity, permissions, and fres
 
 Scope cached answers by team, normalized permissions and evidence revision before considering normalized query similarity.
 
+## Purpose and rationale
+
+- **Purpose:** Scope cached answers by team, normalized permissions and evidence revision before considering normalized query similarity.
+- **Why it matters:** A similar query cannot reuse an answer from another team, permission set, or evidence revision.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline tenant isolation | `[{"hit":false,"answer":"support answer"},{"hit":false,"answer":"sales answer"}]` |
+| permission downgrade miss | `[{"hit":false,"answer":"support answer"},{"hit":false,"answer":"public answer"}]` |
+| recovery safe hit | `[{"hit":false,"answer":"support answer"},{"hit":true,"answer":"support answer"}]` |
+| revision invalidation | `[{"hit":false,"answer":"sales answer"},{"hit":false,"answer":"fresh"}]` |
+
+The demonstration prints these modeled results; `npm test -- 037` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 037`, `npm test -- 037`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 037
 npm test -- 037
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline tenant isolation | `[{"hit":false,"answer":"support answer"},{"hit":false,"answer":"sales answer"}]` |
-| permission downgrade miss | `[{"hit":false,"answer":"support answer"},{"hit":false,"answer":"public answer"}]` |
-| recovery safe hit | `[{"hit":false,"answer":"support answer"},{"hit":true,"answer":"support answer"}]` |
-| revision invalidation | `[{"hit":false,"answer":"sales answer"},{"hit":false,"answer":"fresh"}]` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

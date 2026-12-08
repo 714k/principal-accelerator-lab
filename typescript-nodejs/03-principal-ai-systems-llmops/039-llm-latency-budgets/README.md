@@ -11,6 +11,30 @@ Design a breakdown of retrieval, model, and tool latency with objectives per pat
 
 Sum retrieval, time-to-first-token and tool latency budgets and select a permitted route only when the full request fits its deadline.
 
+## Purpose and rationale
+
+- **Purpose:** Sum retrieval, time-to-first-token and tool latency budgets and select a permitted route only when the full request fits its deadline.
+- **Why it matters:** A fast model choice is insufficient if retrieval and tool latency push the full request beyond its deadline.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline primary | `{"route":"primary","total":40}` |
+| primary latency spike | `{"route":"alternate","total":30}` |
+| recovery primary healthy | `{"route":"primary","total":40}` |
+| no compliant route | `{"route":null,"total":null}` |
+
+The demonstration prints these modeled results; `npm test -- 039` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 039`, `npm test -- 039`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 039
 npm test -- 039
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline primary | `{"route":"primary","total":40}` |
-| primary latency spike | `{"route":"alternate","total":30}` |
-| recovery primary healthy | `{"route":"primary","total":40}` |
-| no compliant route | `{"route":null,"total":null}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

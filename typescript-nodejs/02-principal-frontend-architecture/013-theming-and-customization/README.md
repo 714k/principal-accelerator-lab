@@ -11,6 +11,29 @@ Design a theme contract based on tokens and configuration priorities as a reusab
 
 Apply saved-theme precedence and calculate foreground/background contrast from linearized sRGB values.
 
+## Purpose and rationale
+
+- **Purpose:** Apply saved-theme precedence and calculate foreground/background contrast from linearized sRGB values.
+- **Why it matters:** Persisted theme preferences can override safe defaults, so contrast must be checked on the resolved palette.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| saved preference baseline | `{"theme":"light","contrast":21,"passes":true}` |
+| unreadable palette | `{"theme":"light","contrast":1,"passes":false}` |
+| recovery system preference | `{"theme":"dark","contrast":21,"passes":true}` |
+| invalid color | `{"reject":"Invalid color"}` |
+
+The demonstration prints these modeled results; `npm test -- 013` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 013`, `npm test -- 013`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 013
 npm test -- 013
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| saved preference baseline | `{"theme":"light","contrast":21,"passes":true}` |
-| unreadable palette | `{"theme":"light","contrast":1,"passes":false}` |
-| recovery system preference | `{"theme":"dark","contrast":21,"passes":true}` |
-| invalid color | `{"reject":"Invalid color"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

@@ -11,6 +11,30 @@ Design lineage, consent, retention, and ownership for training and evaluation da
 
 Traverse source-to-artifact lineage and invalidate every derived dataset, evaluation and report affected by authorization revocation.
 
+## Purpose and rationale
+
+- **Purpose:** Traverse source-to-artifact lineage and invalidate every derived dataset, evaluation and report affected by authorization revocation.
+- **Why it matters:** Revoking a source's authorization must cascade through every derived artifact that depends on it.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline revocation cascade | `{"invalidated":["dashboard","dataset","evaluation","source-a"],"usable":["source-b"]}` |
+| both sources revoked | `{"invalidated":["dashboard","dataset","evaluation","source-a","source-b"],"usable":[]}` |
+| recovery no revoked sources | `{"invalidated":[],"usable":["dashboard","dataset","evaluation","source-a","source-b"]}` |
+| repeated revocation | `{"invalidated":["dashboard","dataset","evaluation","source-a"],"usable":["source-b"]}` |
+
+The demonstration prints these modeled results; `npm test -- 036` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 036`, `npm test -- 036`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 036
 npm test -- 036
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline revocation cascade | `{"invalidated":["dashboard","dataset","evaluation","source-a"],"usable":["source-b"]}` |
-| both sources revoked | `{"invalidated":["dashboard","dataset","evaluation","source-a","source-b"],"usable":[]}` |
-| recovery no revoked sources | `{"invalidated":[],"usable":["dashboard","dataset","evaluation","source-a","source-b"]}` |
-| repeated revocation | `{"invalidated":["dashboard","dataset","evaluation","source-a"],"usable":["source-b"]}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 
