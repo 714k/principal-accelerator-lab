@@ -11,6 +11,30 @@ Design a review workflow with scope, expiration, and binding to the approved sta
 
 Bind a local approval fixture to canonical action bytes and an expiry so changed arguments cannot reuse consent.
 
+## Purpose and rationale
+
+- **Purpose:** Bind a local approval fixture to canonical action bytes and an expiry so changed arguments cannot reuse consent.
+- **Why it matters:** Approval for one action cannot safely authorize modified arguments or an action after expiry.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline approved action | `"execute-approved-action"` |
+| mutated amount | `"deny:changed-arguments"` |
+| recovery unchanged proposal | `"execute-approved-action"` |
+| expiry boundary | `"deny:approval"` |
+
+The demonstration prints these modeled results; `npm test -- 017` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 017`, `npm test -- 017`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:crypto`. No external account is needed for the local model.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 017
 npm test -- 017
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline approved action | `"execute-approved-action"` |
-| mutated amount | `"deny:changed-arguments"` |
-| recovery unchanged proposal | `"execute-approved-action"` |
-| expiry boundary | `"deny:approval"` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

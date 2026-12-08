@@ -11,6 +11,23 @@ Recover Checkout and Billing records from a snapshot when primary deployment cre
 
 **TypeScript / Node.js focus:** Node filesystem APIs, SHA-256 integrity checks, runtime validation, dependency graphs and topological traversal.
 
+## Purpose and rationale
+
+- **Purpose:** Restore two consumers from an integrity-checked, fresh snapshot in dependency order.
+- **Why it matters:** A restore is useful only if its data is intact, fresh enough, and started in dependency order.
+
+## Expected output
+
+Both records are restored, database appears before either consumer and backup age is 500 model milliseconds. A changed payload fails checksum validation.
+
+The demonstration prints these modeled results; `npm test -- 006` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 006`, `npm test -- 006`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:crypto`, `node:fs/promises`, `node:os`, `node:path`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 006 2>&1 | tee 006-disaster-recovery/evidence/baseline.txt
 npm test -- 006 2>&1 | tee 006-disaster-recovery/evidence/tests.txt
 ```
 
-**Expected behavior:** Both records are restored, database appears before either consumer and backup age is 500 model milliseconds. A changed payload fails checksum validation.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

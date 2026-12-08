@@ -11,6 +11,23 @@ Checkout (team-a) requires queue contract v2 while Billing (team-b) remains on v
 
 **TypeScript / Node.js focus:** Unknown inputs, runtime validation, discriminated versions, immutable records and idempotency.
 
+## Purpose and rationale
+
+- **Purpose:** Build a self-service queue provisioning contract that lets Checkout use v2 while Billing remains on v1, with ownership and idempotency checks.
+- **Why it matters:** Independent consumer upgrades need ownership checks so one team cannot change another team's queue contract.
+
+## Expected output
+
+Two inventory entries; repeating Billing returns `unchanged`; migrating Billing adds its dead-letter queue; rollback restores its v1 record without altering Checkout. v3 is rejected.
+
+The demonstration prints these modeled results; `npm test -- 001` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 001`, `npm test -- 001`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [adapter.ts](adapter.ts), [benchmark.ts](benchmark.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:crypto`, `node:fs/promises`, `node:os`, `node:path`, `node:perf_hooks`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 001 2>&1 | tee 001-internal-platform-as-a-product/evidence/baseli
 npm test -- 001 2>&1 | tee 001-internal-platform-as-a-product/evidence/tests.txt
 ```
 
-**Expected behavior:** Two inventory entries; repeating Billing returns `unchanged`; migrating Billing adds its dead-letter queue; rollback restores its v1 record without altering Checkout. v3 is rejected.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

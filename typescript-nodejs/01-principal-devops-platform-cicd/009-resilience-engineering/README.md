@@ -11,6 +11,23 @@ Inject delay into Checkout while Billing acts as the unaffected control. Increas
 
 **TypeScript / Node.js focus:** Async probes, monotonic timing, injected clocks, try/finally cleanup and experiment safety boundaries.
 
+## Purpose and rationale
+
+- **Purpose:** Run a bounded delay experiment with a control consumer, a stop threshold, and guaranteed cleanup.
+- **Why it matters:** Fault injection needs a stop boundary and reliable cleanup so the experiment does not leave a service degraded.
+
+## Expected output
+
+Normally the 40 ms Checkout stage crosses the 25 ms threshold and the 80 ms stage never runs. Cleanup sets delay to zero. On a busy machine an earlier stage can abort; record the actual stage and scheduling noise.
+
+The demonstration prints these modeled results; `npm test -- 009` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 009`, `npm test -- 009`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 009 2>&1 | tee 009-resilience-engineering/evidence/baseline.txt
 npm test -- 009 2>&1 | tee 009-resilience-engineering/evidence/tests.txt
 ```
 
-**Expected behavior:** Normally the 40 ms Checkout stage crosses the 25 ms threshold and the 80 ms stage never runs. Cleanup sets delay to zero. On a busy machine an earlier stage can abort; record the actual stage and scheduling noise.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

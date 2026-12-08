@@ -11,6 +11,30 @@ Design automated and manual accessibility checks for components and workflows as
 
 Model forward and reverse keyboard traversal and detect focus escaping a modal despite valid static ARIA attributes.
 
+## Purpose and rationale
+
+- **Purpose:** Model forward and reverse keyboard traversal and detect focus escaping a modal despite valid static ARIA attributes.
+- **Why it matters:** Valid static ARIA does not guarantee keyboard focus remains trapped inside an open modal.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline wraps | `"close"` |
+| trap regression | `"escaped"` |
+| recovery reverse wrap | `"save"` |
+| empty dialog | `{"reject":"Invalid initial"}` |
+
+The demonstration prints these modeled results; `npm test -- 040` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 040`, `npm test -- 040`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+- **Extension verification:** a browser or assistive-technology check is required where specified in step 3; the supplied Node model alone cannot establish browser behavior.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 040
 npm test -- 040
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline wraps | `"close"` |
-| trap regression | `"escaped"` |
-| recovery reverse wrap | `"save"` |
-| empty dialog | `{"reject":"Invalid initial"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

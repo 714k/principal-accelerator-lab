@@ -11,6 +11,30 @@ Design content schemas, ownership, and message validation as a reusable capabili
 
 Validate a plain-text CMS contract and retain the last valid copy when translations or markup violate the contract.
 
+## Purpose and rationale
+
+- **Purpose:** Validate a plain-text CMS contract and retain the last valid copy when translations or markup violate the contract.
+- **Why it matters:** Unvalidated CMS content or translations can introduce markup or replace the last usable copy.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline | `{"accepted":true,"invalid":[],"content":{"en":"Pay","es":"Pagar"}}` |
+| markup denied | `{"accepted":false,"invalid":["en"],"content":{"en":"Save","es":"Guardar"}}` |
+| recovery previous content | `{"accepted":true,"invalid":[],"content":{"en":"Save","es":"Guardar"}}` |
+| missing locale | `{"accepted":false,"invalid":["es"],"content":{"en":"Save","es":"Guardar"}}` |
+
+The demonstration prints these modeled results; `npm test -- 014` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 014`, `npm test -- 014`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Extension verification:** a browser or assistive-technology check is required where specified in step 3; the supplied Node model alone cannot establish browser behavior.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 014
 npm test -- 014
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline | `{"accepted":true,"invalid":[],"content":{"en":"Pay","es":"Pagar"}}` |
-| markup denied | `{"accepted":false,"invalid":["en"],"content":{"en":"Save","es":"Guardar"}}` |
-| recovery previous content | `{"accepted":true,"invalid":[],"content":{"en":"Save","es":"Guardar"}}` |
-| missing locale | `{"accepted":false,"invalid":["es"],"content":{"en":"Save","es":"Guardar"}}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

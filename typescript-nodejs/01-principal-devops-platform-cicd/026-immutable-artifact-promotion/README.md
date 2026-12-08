@@ -11,6 +11,29 @@ Design a workflow for promoting the same artifact across environments with suppo
 
 Compare real artifact digests across promotion stages and gate the approved configuration schema independently.
 
+## Purpose and rationale
+
+- **Purpose:** Compare real artifact digests across promotion stages and gate the approved configuration schema independently.
+- **Why it matters:** Rebuilding between environments changes artifact identity and makes promotion evidence unreliable.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline | `"promote"` |
+| rebuild during promotion | `"reject:rebuilt"` |
+| rollback recovery | `"promote"` |
+| schema mismatch | `"reject:config-schema"` |
+
+The demonstration prints these modeled results; `npm test -- 026` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 026`, `npm test -- 026`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:crypto`. No cloud account is required for the local model.
+- **Shared helpers:** `shared/scenarios.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 026
 npm test -- 026
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline | `"promote"` |
-| rebuild during promotion | `"reject:rebuilt"` |
-| rollback recovery | `"promote"` |
-| schema mismatch | `"reject:config-schema"` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

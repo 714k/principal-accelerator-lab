@@ -11,6 +11,30 @@ Design a policy for content, sanitization, and third-party resource loading as a
 
 Construct a restrictive CSP header and model the nonce check for controlled inline scripts. The local decision is not browser enforcement.
 
+## Purpose and rationale
+
+- **Purpose:** Construct a restrictive CSP header and model the nonce check for controlled inline scripts. The local decision is not browser enforcement.
+- **Why it matters:** A restrictive CSP and nonce check limit script injection, while header input must also be validated.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline nonce | `{"header":"default-src 'none'; script-src 'nonce-local-fixture-123'; object-src 'none'; base-uri 'none'","modeledAllowed":true}` |
+| injected untrusted script | `{"header":"default-src 'none'; script-src 'nonce-local-fixture-123'; object-src 'none'; base-uri 'none'","modeledAllowed":false}` |
+| recovery trusted script | `{"header":"default-src 'none'; script-src 'nonce-local-fixture-123'; object-src 'none'; base-uri 'none'","modeledAllowed":true}` |
+| header injection | `{"reject":"Invalid nonce"}` |
+
+The demonstration prints these modeled results; `npm test -- 022` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 022`, `npm test -- 022`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+- **Extension verification:** a browser or assistive-technology check is required where specified in step 3; the supplied Node model alone cannot establish browser behavior.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 022
 npm test -- 022
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline nonce | `{"header":"default-src 'none'; script-src 'nonce-local-fixture-123'; object-src 'none'; base-uri 'none'","modeledAllowed":true}` |
-| injected untrusted script | `{"header":"default-src 'none'; script-src 'nonce-local-fixture-123'; object-src 'none'; base-uri 'none'","modeledAllowed":false}` |
-| recovery trusted script | `{"header":"default-src 'none'; script-src 'nonce-local-fixture-123'; object-src 'none'; base-uri 'none'","modeledAllowed":true}` |
-| header injection | `{"reject":"Invalid nonce"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

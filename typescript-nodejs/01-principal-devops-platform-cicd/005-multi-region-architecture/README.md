@@ -11,6 +11,23 @@ East is the initial writer and West receives asynchronous replication. One ackno
 
 **TypeScript / Node.js focus:** Epoch fencing, idempotency keys, replication snapshots, explicit loss budgets and failback.
 
+## Purpose and rationale
+
+- **Purpose:** Promote a replica only within a stated data-loss budget and fence the previous regional writer.
+- **Why it matters:** Failover with an unreplicated acknowledged write can lose data; fencing also prevents the former writer from accepting writes.
+
+## Expected output
+
+A zero-loss promotion is rejected without changing the writer. Allowing one lost write promotes West and reports `order-b`. Old tokens fail; replay and replication allow zero-loss failback.
+
+The demonstration prints these modeled results; `npm test -- 005` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 005`, `npm test -- 005`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 005 2>&1 | tee 005-multi-region-architecture/evidence/baseline.tx
 npm test -- 005 2>&1 | tee 005-multi-region-architecture/evidence/tests.txt
 ```
 
-**Expected behavior:** A zero-loss promotion is rejected without changing the writer. Allowing one lost write promotes West and reports `order-b`. Old tokens fail; replay and replication allow zero-loss failback.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

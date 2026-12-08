@@ -11,6 +11,30 @@ Design a taxonomy of refusal, abstention, and escalation with a consistent user 
 
 Separate policy refusal, missing-evidence abstention and unnecessary model refusal using trusted policy and evidence metadata.
 
+## Purpose and rationale
+
+- **Purpose:** Separate policy refusal, missing-evidence abstention and unnecessary model refusal using trusted policy and evidence metadata.
+- **Why it matters:** Policy refusal, missing-evidence abstention, and unnecessary model refusal require different recovery decisions.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline answer | `{"state":"answer","action":"show-provenance"}` |
+| policy refusal | `{"state":"refusal","action":"explain-policy"}` |
+| recoverable model refusal | `{"state":"unnecessary-refusal","action":"review-or-retry"}` |
+| missing evidence | `{"state":"abstention","action":"request-evidence"}` |
+
+The demonstration prints these modeled results; `npm test -- 042` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 042`, `npm test -- 042`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 042
 npm test -- 042
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline answer | `{"state":"answer","action":"show-provenance"}` |
-| policy refusal | `{"state":"refusal","action":"explain-policy"}` |
-| recoverable model refusal | `{"state":"unnecessary-refusal","action":"review-or-retry"}` |
-| missing evidence | `{"state":"abstention","action":"request-evidence"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

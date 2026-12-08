@@ -11,6 +11,29 @@ Design a coordinated exercise involving regional loss and dependency degradation
 
 Evaluate a compound outage drill and refuse a recovery claim if communications, write fencing, data recovery or RTO remain unsafe.
 
+## Purpose and rationale
+
+- **Purpose:** Evaluate a compound outage drill and refuse a recovery claim if communications, write fencing, data recovery or RTO remain unsafe.
+- **Why it matters:** A compound outage is not recovered until communications, write fencing, data recovery, and time objectives all hold.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline independent recovery | `{"safe":true,"blockers":[],"missing":[]}` |
+| compound failure | `{"safe":false,"blockers":["communications","writer-fencing","data-loss"],"missing":["b"]}` |
+| recovery within objective | `{"safe":true,"blockers":[],"missing":[]}` |
+| over RTO | `{"safe":false,"blockers":["rto"],"missing":[]}` |
+
+The demonstration prints these modeled results; `npm test -- 049` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 049`, `npm test -- 049`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no cloud account or external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 049
 npm test -- 049
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline independent recovery | `{"safe":true,"blockers":[],"missing":[]}` |
-| compound failure | `{"safe":false,"blockers":["communications","writer-fencing","data-loss"],"missing":["b"]}` |
-| recovery within objective | `{"safe":true,"blockers":[],"missing":[]}` |
-| over RTO | `{"safe":false,"blockers":["rto"],"missing":[]}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

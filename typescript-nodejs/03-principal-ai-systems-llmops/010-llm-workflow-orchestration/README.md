@@ -11,6 +11,30 @@ Design a state machine with steps, limits, and input and output contracts as a r
 
 Persist an actual retrieval checkpoint in a temporary file so a failed validation can retry without repeating the expensive stage.
 
+## Purpose and rationale
+
+- **Purpose:** Persist an actual retrieval checkpoint in a temporary file so a failed validation can retry without repeating the expensive stage.
+- **Why it matters:** A workflow retry should reuse a durable retrieval checkpoint rather than repeat costly completed work.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| failure then resume | `{"retrievals":1,"attempts":2,"complete":true}` |
+| all validation attempts fail | `{"retrievals":1,"attempts":2,"complete":false}` |
+| recovery first pass | `{"retrievals":1,"attempts":1,"complete":true}` |
+| no work | `{"retrievals":0,"attempts":0,"complete":false}` |
+
+The demonstration prints these modeled results; `npm test -- 010` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 010`, `npm test -- 010`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:fs/promises`, `node:os`, `node:path`. No external account is needed for the local model.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 010
 npm test -- 010
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| failure then resume | `{"retrievals":1,"attempts":2,"complete":true}` |
-| all validation attempts fail | `{"retrievals":1,"attempts":2,"complete":false}` |
-| recovery first pass | `{"retrievals":1,"attempts":1,"complete":true}` |
-| no work | `{"retrievals":0,"attempts":0,"complete":false}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

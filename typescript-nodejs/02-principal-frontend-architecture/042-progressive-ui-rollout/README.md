@@ -11,6 +11,30 @@ Design stable cohort assignment and metrics for gradual releases as a reusable c
 
 Protect low-volume browser cohorts during a UI canary with per-cohort success thresholds and minimum samples.
 
+## Purpose and rationale
+
+- **Purpose:** Protect low-volume browser cohorts during a UI canary with per-cohort success thresholds and minimum samples.
+- **Why it matters:** A small browser cohort can regress during canary even when aggregate success looks healthy.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline | `{"decision":"promote","failed":[]}` |
+| webkit regression | `{"decision":"rollback","failed":["billing-webkit"]}` |
+| recovery cohort | `{"decision":"promote","failed":[]}` |
+| sample floor | `{"decision":"hold","failed":[]}` |
+
+The demonstration prints these modeled results; `npm test -- 042` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 042`, `npm test -- 042`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+- **Extension verification:** a browser or assistive-technology check is required where specified in step 3; the supplied Node model alone cannot establish browser behavior.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 042
 npm test -- 042
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline | `{"decision":"promote","failed":[]}` |
-| webkit regression | `{"decision":"rollback","failed":["billing-webkit"]}` |
-| recovery cohort | `{"decision":"promote","failed":[]}` |
-| sample floor | `{"decision":"hold","failed":[]}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

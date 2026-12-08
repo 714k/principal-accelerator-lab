@@ -11,6 +11,29 @@ Design event contracts, idempotency, and failed-message handling as a reusable c
 
 Deduplicate deliveries and apply ordered business effects per consumer, quarantining sequence gaps and conflicting idempotency keys.
 
+## Purpose and rationale
+
+- **Purpose:** Deduplicate deliveries and apply ordered business effects per consumer, quarantining sequence gaps and conflicting idempotency keys.
+- **Why it matters:** Duplicate and out-of-order deliveries can corrupt consumer state without idempotency and quarantine rules.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| duplicate baseline | `{"state":{"checkout":{"sequence":1,"value":5},"billing":{"sequence":1,"value":3}},"quarantine":[]}` |
+| out of order | `{"state":{},"quarantine":["c:gap"]}` |
+| recovery replay in order | `{"state":{"checkout":{"sequence":2,"value":7}},"quarantine":[]}` |
+| conflicting retry | `{"state":{"checkout":{"sequence":1,"value":5}},"quarantine":["a:conflict"]}` |
+
+The demonstration prints these modeled results; `npm test -- 046` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 046`, `npm test -- 046`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no cloud account or external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 046
 npm test -- 046
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| duplicate baseline | `{"state":{"checkout":{"sequence":1,"value":5},"billing":{"sequence":1,"value":3}},"quarantine":[]}` |
-| out of order | `{"state":{},"quarantine":["c:gap"]}` |
-| recovery replay in order | `{"state":{"checkout":{"sequence":2,"value":7}},"quarantine":[]}` |
-| conflicting retry | `{"state":{"checkout":{"sequence":1,"value":5}},"quarantine":["a:conflict"]}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

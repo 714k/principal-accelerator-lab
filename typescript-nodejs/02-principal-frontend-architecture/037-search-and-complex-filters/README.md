@@ -11,6 +11,30 @@ Design contracts for queries, URLs, and search state synchronization as a reusab
 
 Apply search responses only when both the query revision and filter snapshot match the active request.
 
+## Purpose and rationale
+
+- **Purpose:** Apply search responses only when both the query revision and filter snapshot match the active request.
+- **Why it matters:** A response for the right query but wrong filter snapshot must not replace the current search result.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| out-of-order baseline | `{"items":["new"],"ignored":1}` |
+| wrong filter same query | `{"items":[],"ignored":1}` |
+| recovery current filter | `{"items":["new"],"ignored":0}` |
+| empty results | `{"items":[],"ignored":0}` |
+
+The demonstration prints these modeled results; `npm test -- 037` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 037`, `npm test -- 037`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Extension verification:** a browser or assistive-technology check is required where specified in step 3; the supplied Node model alone cannot establish browser behavior.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 037
 npm test -- 037
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| out-of-order baseline | `{"items":["new"],"ignored":1}` |
-| wrong filter same query | `{"items":[],"ignored":1}` |
-| recovery current filter | `{"items":["new"],"ignored":0}` |
-| empty results | `{"items":[],"ignored":0}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

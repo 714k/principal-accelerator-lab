@@ -11,6 +11,30 @@ Design contracts for ephemeral identity between services and providers as a reus
 
 Sign actual local claim bytes with HMAC and validate signature, issuer, audience and expiry for a workload token.
 
+## Purpose and rationale
+
+- **Purpose:** Sign actual local claim bytes with HMAC and validate signature, issuer, audience and expiry for a workload token.
+- **Why it matters:** A valid signature alone does not make a workload token safe for the wrong audience or after expiry.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline | `"allow"` |
+| cross audience | `"deny:audience"` |
+| recovery correct audience | `"allow"` |
+| expiry boundary | `"deny:expired"` |
+| modified payload | `"deny:signature"` |
+
+The demonstration prints these modeled results; `npm test -- 019` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 019`, `npm test -- 019`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:crypto`. No cloud account is required for the local model.
+- **Shared helpers:** `shared/scenarios.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,13 +63,7 @@ npm run lab -- 019
 npm test -- 019
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline | `"allow"` |
-| cross audience | `"deny:audience"` |
-| recovery correct audience | `"allow"` |
-| expiry boundary | `"deny:expired"` |
-| modified payload | `"deny:signature"` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

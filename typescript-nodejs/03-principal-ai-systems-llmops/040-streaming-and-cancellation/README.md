@@ -11,6 +11,30 @@ Design a contract for partial events, cancellation, and final state in streaming
 
 Propagate a stream disconnect to a real asynchronous tool task and preserve an explicitly incomplete response state.
 
+## Purpose and rationale
+
+- **Purpose:** Propagate a stream disconnect to a real asynchronous tool task and preserve an explicitly incomplete response state.
+- **Why it matters:** Disconnects must cancel asynchronous work and preserve an incomplete state rather than imply a finished answer.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline completed stream | `{"text":"hello world","state":"complete","effects":1}` |
+| disconnect after first chunk | `{"text":"hello","state":"incomplete","effects":0}` |
+| recovery new stream | `{"text":"retry","state":"complete","effects":1}` |
+| disconnect before output | `{"text":"","state":"incomplete","effects":0}` |
+
+The demonstration prints these modeled results; `npm test -- 040` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 040`, `npm test -- 040`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:timers/promises`. No external account is needed for the local model.
+- **Shared helpers:** `shared/scenarios.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 040
 npm test -- 040
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline completed stream | `{"text":"hello world","state":"complete","effects":1}` |
-| disconnect after first chunk | `{"text":"hello","state":"incomplete","effects":0}` |
-| recovery new stream | `{"text":"retry","state":"complete","effects":1}` |
-| disconnect before output | `{"text":"","state":"incomplete","effects":0}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

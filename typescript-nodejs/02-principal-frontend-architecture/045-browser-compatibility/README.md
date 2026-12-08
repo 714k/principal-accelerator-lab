@@ -11,6 +11,30 @@ Design a support matrix, capability model, and retirement policy as a reusable c
 
 Exercise structuredClone and an explicitly JSON-only fallback, rejecting Date objects when native semantics cannot be preserved.
 
+## Purpose and rationale
+
+- **Purpose:** Exercise structuredClone and an explicitly JSON-only fallback, rejecting Date objects when native semantics cannot be preserved.
+- **Why it matters:** A JSON-only fallback cannot preserve Date semantics, so unsupported values must be rejected explicitly.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline native | `{"result":{"cart":[1,2]},"independent":true}` |
+| unsupported fallback value | `{"reject":"JSON data"}` |
+| recovery JSON fallback | `{"result":{"cart":[1,2]},"independent":true}` |
+| native Date semantics | `{"result":"2025-01-01T00:00:00.000Z","independent":true}` |
+
+The demonstration prints these modeled results; `npm test -- 045` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 045`, `npm test -- 045`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+- **Extension verification:** a browser or assistive-technology check is required where specified in step 3; the supplied Node model alone cannot establish browser behavior.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 045
 npm test -- 045
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline native | `{"result":{"cart":[1,2]},"independent":true}` |
-| unsupported fallback value | `{"reject":"JSON data"}` |
-| recovery JSON fallback | `{"result":{"cart":[1,2]},"independent":true}` |
-| native Date semantics | `{"result":"2025-01-01T00:00:00.000Z","independent":true}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

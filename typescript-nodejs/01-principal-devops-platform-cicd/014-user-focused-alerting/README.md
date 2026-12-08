@@ -11,6 +11,29 @@ Design an alerting policy based on symptoms, measurement windows, and owners as 
 
 Page once per service and signal only when both short and long burn windows breach their thresholds.
 
+## Purpose and rationale
+
+- **Purpose:** Page once per service and signal only when both short and long burn windows breach their thresholds.
+- **Why it matters:** Deduplicated symptom alerts with short and long windows reduce noisy pages while preserving owner accountability.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| deduplicated baseline | `[["checkout","errors"]]` |
+| both teams affected | `[["billing","latency"],["checkout","errors"]]` |
+| recovery | `[]` |
+| threshold equality | `[["billing","errors"]]` |
+
+The demonstration prints these modeled results; `npm test -- 014` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 014`, `npm test -- 014`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no cloud account or external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +62,7 @@ npm run lab -- 014
 npm test -- 014
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| deduplicated baseline | `[["checkout","errors"]]` |
-| both teams affected | `[["billing","latency"],["checkout","errors"]]` |
-| recovery | `[]` |
-| threshold equality | `[["billing","errors"]]` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 

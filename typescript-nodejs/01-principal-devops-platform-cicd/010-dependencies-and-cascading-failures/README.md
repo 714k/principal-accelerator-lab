@@ -11,6 +11,23 @@ A slow shared dependency amplifies retry traffic from Checkout and Billing. Boun
 
 **TypeScript / Node.js focus:** Async state machines, deadlines, retry amplification, half-open concurrency and injected clocks.
 
+## Purpose and rationale
+
+- **Purpose:** Limit retry amplification and isolate consumer failures with deadlines and a circuit breaker.
+- **Why it matters:** Unbounded retries against a slow dependency amplify load and can spread failure between consumers.
+
+## Expected output
+
+At 60 requests/model-second, four attempts produce 240 dependency attempts versus 120 under the 250 ms deadline. Five failed Checkout requests reach the dependency twice; Billing remains healthy. The recovery probe closes the circuit.
+
+The demonstration prints these modeled results; `npm test -- 010` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 010`, `npm test -- 010`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 010 2>&1 | tee 010-dependencies-and-cascading-failures/evidence/b
 npm test -- 010 2>&1 | tee 010-dependencies-and-cascading-failures/evidence/tests.txt
 ```
 
-**Expected behavior:** At 60 requests/model-second, four attempts produce 240 dependency attempts versus 120 under the 250 ms deadline. Five failed Checkout requests reach the dependency twice; Billing remains healthy. The recovery probe closes the circuit.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

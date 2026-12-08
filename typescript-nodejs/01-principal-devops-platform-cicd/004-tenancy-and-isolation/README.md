@@ -11,6 +11,23 @@ Checkout and Billing share a worker platform. Checkout has four reserved resourc
 
 **TypeScript / Node.js focus:** Encapsulation with Map, ownership checks, resource leases, quota accounting and idempotent release.
 
+## Purpose and rationale
+
+- **Purpose:** Enforce separate resource reservations and lease ownership for Checkout and Billing on one shared worker platform.
+- **Why it matters:** Shared workers need enforceable tenant limits so one consumer cannot exhaust or release another consumer's capacity.
+
+## Expected output
+
+A fifth Checkout unit is rejected; Billing cannot allocate in Checkout; Billing still obtains two units. Releasing both leases returns usage to zero.
+
+The demonstration prints these modeled results; `npm test -- 004` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 004`, `npm test -- 004`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 004 2>&1 | tee 004-tenancy-and-isolation/evidence/baseline.txt
 npm test -- 004 2>&1 | tee 004-tenancy-and-isolation/evidence/tests.txt
 ```
 
-**Expected behavior:** A fifth Checkout unit is rejected; Billing cannot allocate in Checkout; Billing still obtains two units. Releasing both leases returns usage to zero.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

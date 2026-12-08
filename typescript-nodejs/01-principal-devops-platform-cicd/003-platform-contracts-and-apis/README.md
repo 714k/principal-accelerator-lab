@@ -11,6 +11,23 @@ Billing needs `queueName`; Checkout needs `queueName` and numeric `quota`. A pro
 
 **TypeScript / Node.js focus:** Structural contracts, required versus optional properties, additive evolution and runtime payload checking.
 
+## Purpose and rationale
+
+- **Purpose:** Gate provider contract changes against both consumers and validate the shape of actual responses.
+- **Why it matters:** A syntactically valid provider response can still break a deployed consumer when a required field disappears or changes type.
+
+## Expected output
+
+v1 and additive v2 have no compatibility violations. Removing `queueName` reports both consumers. A string quota or missing required field fails payload validation.
+
+The demonstration prints these modeled results; `npm test -- 003` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 003`, `npm test -- 003`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 003 2>&1 | tee 003-platform-contracts-and-apis/evidence/baseline.
 npm test -- 003 2>&1 | tee 003-platform-contracts-and-apis/evidence/tests.txt
 ```
 
-**Expected behavior:** v1 and additive v2 have no compatibility violations. Removing `queueName` reports both consumers. A string quota or missing required field fails payload validation.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

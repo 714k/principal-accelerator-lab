@@ -11,6 +11,23 @@ Two teams share a service template but upgrade independently. The platform owns 
 
 **TypeScript / Node.js focus:** Typed configuration, deterministic generation, field ownership, drift comparison and reversible migrations.
 
+## Purpose and rationale
+
+- **Purpose:** Generate versioned service templates for two teams while preserving consumer labels and detecting changes to platform-owned fields.
+- **Why it matters:** A template upgrade can overwrite manual changes or consumer-owned labels unless drift and field ownership are checked first.
+
+## Expected output
+
+Billing's disabled telemetry appears in the drift list and blocks migration. Checkout upgrades to v2 and rolls back to an equal v1 configuration, retaining its labels.
+
+The demonstration prints these modeled results; `npm test -- 002` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 002`, `npm test -- 002`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
@@ -45,7 +62,7 @@ npm run lab -- 002 2>&1 | tee 002-multi-team-golden-paths/evidence/baseline.txt
 npm test -- 002 2>&1 | tee 002-multi-team-golden-paths/evidence/tests.txt
 ```
 
-**Expected behavior:** Billing's disabled telemetry appears in the drift list and blocks migration. Checkout upgrades to v2 and rolls back to an equal v1 configuration, retaining its labels.
+Compare the demonstration with the Expected output section above.
 
 Demonstrations catch expected failures so they can proceed to recovery. Tests assert the rejected behavior; an unexpected test failure exits nonzero. Read the observed output before proceeding.
 

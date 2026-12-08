@@ -11,6 +11,30 @@ Design quotas and cost allocation by request, team, and stage as a reusable capa
 
 Reserve each stage’s modeled token demand before execution and stop before a stage would exceed the request budget.
 
+## Purpose and rationale
+
+- **Purpose:** Reserve each stage’s modeled token demand before execution and stop before a stage would exceed the request budget.
+- **Why it matters:** Budget enforcement must reserve each stage before execution so context growth cannot silently overrun generation.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline within budget | `{"used":9,"executed":["retrieve","generate"],"stoppedAt":null}` |
+| context growth stops generation | `{"used":5,"executed":["retrieve"],"stoppedAt":"generate"}` |
+| recovery bounded generation | `{"used":9,"executed":["retrieve","generate"],"stoppedAt":null}` |
+| zero budget | `{"used":0,"executed":[],"stoppedAt":"retrieve"}` |
+
+The demonstration prints these modeled results; `npm test -- 038` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Tools
+
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 038`, `npm test -- 038`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+- **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
+
 ## Files and setup
 
 Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
@@ -39,12 +63,7 @@ npm run lab -- 038
 npm test -- 038
 ```
 
-| Scenario | Expected result |
-| --- | --- |
-| baseline within budget | `{"used":9,"executed":["retrieve","generate"],"stoppedAt":null}` |
-| context growth stops generation | `{"used":5,"executed":["retrieve"],"stoppedAt":"generate"}` |
-| recovery bounded generation | `{"used":9,"executed":["retrieve","generate"],"stoppedAt":null}` |
-| zero budget | `{"used":0,"executed":[],"stoppedAt":"retrieve"}` |
+Compare the demonstration with the Expected output table above.
 
 Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
 
