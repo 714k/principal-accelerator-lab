@@ -73,6 +73,17 @@ for (const area of areas) {
       "lab.test.ts",
     ])
       await exists(join(directory, name, file));
+    const exerciseReadme = await readFile(join(directory, name, "README.md"), "utf8");
+    for (const heading of ["Stack", "Tools"]) {
+      const matches = exerciseReadme.match(new RegExp(`^## ${heading}$`, "gm")) ?? [];
+      assert.equal(matches.length, 1, `${name}: expected one ${heading} section`);
+      const content = exerciseReadme.split(`## ${heading}\n`)[1]?.split("\n## ")[0] ?? "";
+      assert.ok(content.split("\n").filter(line => line.startsWith("- ")).length >= 2, `${name}: empty ${heading} section`);
+    }
+    const practice = exerciseReadme.match(/- \*\*Practice with:\*\* ([^\n]+?)\. Install any additional dependency needed for this checkpoint\./)?.[1];
+    assert.ok(practice, `${name}: missing stack mastery tool`);
+    assert.ok(exerciseReadme.includes(`- **Applied:** ${practice}.`), `${name}: Stack does not name the applied tool`);
+    assert.ok(exerciseReadme.includes(`- **Hands-on tools:** ${practice}.`), `${name}: Tools does not name the applied tool`);
     await exists(join(root, "python", area, name, "README.md"));
     if (area !== areas[0] || index >= 10) {
       const { scenarios } = await import(

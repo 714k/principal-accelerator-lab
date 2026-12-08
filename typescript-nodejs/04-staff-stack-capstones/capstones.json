@@ -1,0 +1,103 @@
+{
+  "capstones": [
+    {
+      "id": "001", "slug": "engineering-workstation-and-review", "title": "Engineering workstation and review",
+      "prerequisites": ["01/022", "01/024", "01/047"],
+      "objective": "Build one reproducible command-line service with a TypeScript API, a Python analysis script and a small Go and Rust contract reader. Review the same change through GitHub and GitLab without relying on editor-only behavior.",
+      "stack": ["Linux and Bash", "TypeScript/JavaScript on Node.js", "Python", "Go and Rust", "Git, GitHub and GitLab"],
+      "tools": ["Linux", "Bash", "Git", "GitHub", "GitLab", "VS Code", "Node.js", "TypeScript", "JavaScript", "Python", "Go", "Rust", "npm", "pnpm", "lockfiles", "ESLint", "TypeScript compiler", "static analysis", "unit testing", "code review"],
+      "build": ["Create one CLI that reads a versioned JSON contract and prints the same canonical result from TypeScript and Python; write tiny Go and Rust readers and compare their outputs.", "Make npm and pnpm installs reproducible from lockfiles, then add format, static analysis, type-check and test commands that run without the editor.", "Open a reviewable change on GitHub and a mirrored change or merge request on GitLab; explain one rejected review comment and one accepted correction in an ADR."],
+      "failure": "Change a required contract field and a locked dependency; the consumer test and clean install must fail before repair.",
+      "recovery": "Restore compatibility and pin the dependency; both package-manager installs and all four language checks must pass.",
+      "expected": "A fresh checkout produces identical canonical output in all four languages, zero unreviewed contract breaks and reproducible install/test logs."
+    },
+    {
+      "id": "002", "slug": "api-data-and-distributed-contracts", "title": "API, data and distributed contracts",
+      "prerequisites": ["01/003", "01/046", "02/017", "03/027"],
+      "objective": "Deliver one versioned API and event flow over a transactional database, cache, object store, queue and search index while preserving tenant boundaries.",
+      "stack": ["TypeScript/Node.js HTTP API and GraphQL", "PostgreSQL and SQL", "Redis cache", "MinIO/S3 object storage", "NATS/RabbitMQ messaging", "OpenSearch/Elasticsearch search"],
+      "tools": ["HTTP", "REST", "GraphQL", "JSON Schema", "event contracts", "PostgreSQL", "SQL", "Redis", "object storage", "MinIO", "S3", "queue", "NATS", "RabbitMQ", "search", "OpenSearch", "Elasticsearch", "Docker Compose", "k6", "load testing", "contract testing", "integration testing"],
+      "build": ["Expose the same owned record through REST and GraphQL with a versioned JSON Schema; persist writes and an outbox event in one PostgreSQL transaction.", "Consume events idempotently into Redis, object storage and a search index; implement ownership checks at every read boundary.", "Run a load test and record p50/p95, errors, queue depth, cache hit rate and index lag under a declared budget."],
+      "failure": "Duplicate and reorder a message, deny object-store access and remove a GraphQL field still used by a consumer.",
+      "recovery": "Replay from the outbox, rebuild the index and restore a compatible API version without losing or duplicating records.",
+      "expected": "The SQL ledger and API agree on record count; retries create one effect, unauthorized reads return no data, and a failed contract blocks release."
+    },
+    {
+      "id": "003", "slug": "frontend-application-platform", "title": "Frontend application platform",
+      "prerequisites": ["02/001", "02/008", "02/009", "02/030", "02/046"],
+      "objective": "Ship two independently deployed consumer views through a shared shell and design system with compatible server and browser rendering.",
+      "stack": ["HTML, CSS and browser DOM", "React and Next.js", "Vite-built modules", "TypeScript/Node.js", "npm and pnpm", "design tokens, localization and browser cache"],
+      "tools": ["HTML", "CSS", "DOM", "React", "Next.js", "Vite", "npm", "pnpm", "browser DevTools", "design tokens", "Intl APIs", "responsive design", "server-side rendering", "frontend caching"],
+      "build": ["Build a Next.js shell and two Vite-built React consumers using one versioned component/token package; preserve an older consumer during a component upgrade.", "Render a localized, responsive route on the server and hydrate it with the same snapshot; compare bundle digests and cache keys by route and identity.", "Measure bundle size and first render in browser DevTools for both consumers under a declared budget."],
+      "failure": "Remove a used component prop, change a token reference and hydrate with a different theme or locale.",
+      "recovery": "Restore a compatibility bridge and aligned snapshot; both consumers render and interact without hydration warnings.",
+      "expected": "Two consumer routes work independently, old and new component versions coexist, and locale, token and cache tests pass."
+    },
+    {
+      "id": "004", "slug": "frontend-quality-accessibility-and-security", "title": "Frontend quality, accessibility and security",
+      "prerequisites": ["02/011", "02/022", "02/026", "02/038", "02/040", "02/045"],
+      "objective": "Verify a real browser application across engines, devices, accessibility modes, security boundaries and performance measurements.",
+      "stack": ["React web application", "Vitest/Jest and Testing Library", "Playwright across Chromium, Firefox and WebKit", "Lighthouse, WebPageTest and Core Web Vitals", "WCAG 2.2 and assistive technology", "CSP, authorization and consent"],
+      "tools": ["Vitest", "Jest", "Testing Library", "Playwright", "visual regression testing", "Lighthouse", "WebPageTest", "Core Web Vitals", "Chrome DevTools", "Firefox DevTools", "WCAG 2.2", "axe-core", "NVDA", "VoiceOver", "screen reader", "CSP", "XSS testing", "authentication", "authorization", "privacy consent"],
+      "build": ["Create unit, component, contract, visual and browser suites; run Playwright in Chromium, Firefox and WebKit at desktop and mobile widths.", "Run keyboard and screen-reader checks for a nested dialog and test CSP, malicious markup, revoked access and revoked consent in the browser.", "Collect Lighthouse, WebPageTest and real-user Core Web Vitals observations in named windows; record route-level budgets and a reviewed visual diff."],
+      "failure": "Inject a focus escape, clipped control, XSS payload, unauthorized action and slow low-volume browser cohort.",
+      "recovery": "Fix each defect and rerun the same browser matrix without weakening assertions or budgets.",
+      "expected": "All browser engines pass, keyboard focus and screen-reader behavior are documented, denied actions stay denied and route/cohort budgets are met."
+    },
+    {
+      "id": "005", "slug": "cloud-infrastructure-and-supply-chain", "title": "Cloud infrastructure and supply chain",
+      "prerequisites": ["01/016", "01/021", "01/033", "01/035", "01/039", "01/042"],
+      "objective": "Provision, inspect and clean up one minimal service in each cloud sandbox, then reproduce its container and Kubernetes controls locally.",
+      "stack": ["Linux, DNS and TLS", "Terraform on AWS, Azure and Google Cloud", "Docker image and registry", "Kubernetes on kind", "OIDC, secrets, SBOM and signatures"],
+      "tools": ["Linux networking", "DNS", "TLS", "OpenSSL", "Docker", "Kubernetes", "kind", "kubectl", "Terraform", "AWS", "Azure", "Google Cloud", "container registry", "Syft", "Cosign", "SBOM", "OIDC", "secrets manager", "SAST"],
+      "build": ["Declare a spend cap and isolated credentials; use Terraform to plan/apply/destroy the smallest permitted resource in AWS, Azure and Google Cloud, recording redacted outputs and cleanup.", "Build a non-root image, create an SBOM and signature, push to a test registry, then deploy the pinned digest to kind with network and resource policies.", "Validate DNS/TLS and short-lived OIDC identity; show that a revoked secret or unsigned image is rejected before rollout."],
+      "failure": "Inject a mutable image tag, expired certificate, public network route and leaked long-lived credential in a test fixture.",
+      "recovery": "Pin and sign the image, restore valid TLS and least-privilege networking, rotate the test credential and destroy all sandbox resources.",
+      "expected": "Three sandbox cleanup receipts, one signed image digest, an admission denial for the unsafe image and a passing kind probe are recorded."
+    },
+    {
+      "id": "006", "slug": "delivery-observability-and-reliability", "title": "Delivery, observability and reliability",
+      "prerequisites": ["01/011", "01/012", "01/013", "01/024", "01/027", "01/031", "01/048"],
+      "objective": "Operate one release through two CI systems, progressive delivery and observable rollback with consumer-level SLOs.",
+      "stack": ["GitHub Actions and GitLab CI", "Argo CD and Argo Rollouts", "OpenTelemetry traces, metrics and logs", "Prometheus, Grafana, Alertmanager and Loki", "SLO and incident workflow"],
+      "tools": ["GitHub Actions", "GitLab CI", "CI/CD", "Argo CD", "Argo Rollouts", "GitOps", "OpenTelemetry", "Prometheus", "Grafana", "Alertmanager", "Loki", "logs", "traces", "metrics", "SLI", "SLO", "error budgets", "incident response"],
+      "build": ["Run the same locked test/build/attestation gates in GitHub Actions and GitLab CI; compare their permissions, secret handling and outputs.", "Instrument one request across two services with traces, metrics and logs; visualize per-consumer SLO and error budget in Grafana and route alerts by owner.", "Deploy canary and rollback via GitOps when a low-volume route breaches its SLO, preserving the last known good revision."],
+      "failure": "Inject a Billing-only latency regression and a telemetry outage; show the canary holds or rolls back rather than promoting from missing data.",
+      "recovery": "Restore telemetry and the healthy artifact, replay the release, and write a timestamped incident timeline with owner and decision.",
+      "expected": "Both CI systems enforce the same gate; trace, dashboard, alert, canary decision, rollback and incident evidence agree on the affected consumer."
+    },
+    {
+      "id": "007", "slug": "ai-product-and-evaluation", "title": "AI product and evaluation",
+      "prerequisites": ["03/002", "03/003", "03/006", "03/039", "03/041", "03/048"],
+      "objective": "Compare two live provider adapters and one deterministic fallback as a product experiment with user, quality, latency and cost outcomes.",
+      "stack": ["TypeScript model gateway and provider SDKs", "Python and SQL evaluation", "versioned prompts and structured outputs", "streaming, tools, cache and quotas", "A/B experiment and human review"],
+      "tools": ["OpenAI SDK", "Gemini SDK", "Python", "SQL", "user research", "prompt versioning", "structured outputs", "function calling", "streaming", "cancellation", "model caching", "token budgets", "human evaluation", "A/B testing", "product analytics", "NIST AI RMF"],
+      "build": ["Interview two representative users, state a falsifiable product hypothesis, then use isolated capped test accounts for one bounded request per provider; normalize validated output, usage, refusal and error into a versioned adapter contract.", "Create a frozen labeled eval set and a human-review rubric; compare quality by cohort plus p50/p95 latency, first-token time and cost in Python and SQL.", "Run a stable A/B assignment with consent and exposure logs; implement structured output, tool call, streaming cancellation, cache and per-team token settlement."],
+      "failure": "Return malformed JSON, an unauthorized tool proposal, a cancelled stream and a cheap model with a critical-cohort regression.",
+      "recovery": "Reject invalid output, prevent the tool effect, refund cancelled usage and route the cohort to a compatible model under the budget.",
+      "expected": "Adapter contracts, labeled evals, human judgments, experiment metrics and product/quality/cost decision are reproducible without raw private prompts."
+    },
+    {
+      "id": "008", "slug": "rag-agents-and-ai-security", "title": "RAG, agents and AI security",
+      "prerequisites": ["03/018", "03/024", "03/027", "03/029", "03/031", "03/034", "03/037"],
+      "objective": "Build retrieval and tool execution that preserve document ownership, source provenance and user authority despite untrusted text.",
+      "stack": ["PostgreSQL full-text search and pgvector", "Redis cache", "RAG ingestion, embeddings and reranking", "MCP/JSON-RPC tool server", "ACL, human approval and redacted telemetry"],
+      "tools": ["PostgreSQL full-text search", "pgvector", "Redis", "embedding models", "chunking", "reranking", "ACL", "citations", "MCP SDK", "JSON-RPC", "OWASP LLM Top 10", "prompt injection testing", "human approval", "PII redaction", "tool authorization"],
+      "build": ["Ingest versioned documents with ACLs, chunks, embeddings and lexical indexes; rerank results and verify each cited claim against an authorized source span.", "Expose a read tool through an MCP server with versioned JSON-RPC schema; derive identity from the caller and require a one-use approval for a write tool.", "Run adversarial retrieved text and tool-result fixtures, measuring attack success at the executor boundary while redacting personal fields from logs."],
+      "failure": "Revoke a source between retrieval and display, inject a forged tool permission and replay an approval with changed arguments.",
+      "recovery": "Invalidate derived cache entries, reauthorize final use and reject the forged or replayed action while preserving legitimate reads.",
+      "expected": "No unauthorized source reaches an answer, citations match claims, and untrusted content causes zero unauthorized tool effects."
+    },
+    {
+      "id": "009", "slug": "platform-product-and-staff-leadership", "title": "Platform product and staff leadership",
+      "prerequisites": ["01/001", "01/002", "01/043", "01/047", "01/050", "02/050", "03/050"],
+      "objective": "Treat the shared platform as a product with a catalog, paved paths, adoption and cost metrics, explicit owners and an evidence-based retirement plan.",
+      "stack": ["Backstage service catalog and templates", "GitHub/GitLab change workflow", "adoption, cost and developer experience data", "ADR, architecture review and migration plan"],
+      "tools": ["Backstage", "service catalog", "self-service templates", "golden paths", "developer experience survey", "ADR", "architecture review", "cost allocation", "migration planning", "mentoring", "GitHub", "GitLab"],
+      "build": ["Publish two service templates and a catalog entry with owner, contract version, on-call route and measured onboarding time for each consumer.", "Collect adoption, support load, error budget and shared cost by team; interview two users and record a before/after developer experience measure.", "Lead a documented architecture review comparing two designs, mentor another engineer through a rollback drill and publish a deprecation plan with observed legacy use."],
+      "failure": "Inject an unowned service, an expired exception and a proposed retirement while one consumer still uses the old contract.",
+      "recovery": "Assign ownership, renew only an approved scoped exception and retain coexistence until probes and usage data permit retirement.",
+      "expected": "Catalog entries, two onboarding traces, adoption/cost report, review decisions and rollback/retirement evidence are linked from the ADR."
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 # Principal Accelerator Lab
 
-Practical exercises to develop **Principal Engineer** judgment in shared platforms and systems, organized by language. The Python track contains the 150 original exercises; the TypeScript / Node.js track contains 150 variants: 50 per category.
+Practical exercises to develop **Principal Engineer** judgment in shared platforms and systems, organized by language. The Python track contains the 150 original exercises; the TypeScript / Node.js track contains 150 variants (50 per category) plus nine staff stack integration capstones.
 
 ## Language tracks
 
 | Track | Available exercises | Index and progress |
 | --- | --- | --- |
 | Python | 150: 50 per category | [Index](python/README.md) · [Tracker](python/TRACKER.csv) |
-| TypeScript / Node.js | 150: 50 per category | [Index and category trackers](typescript-nodejs/README.md) |
+| TypeScript / Node.js | 159: 50 per category plus 9 integration capstones | [Index and trackers](typescript-nodejs/README.md) |
 
 ```text
 python/
@@ -27,6 +27,7 @@ typescript-nodejs/
     050-platform-evolution-strategy/
   02-principal-frontend-architecture/
   03-principal-ai-systems-llmops/
+  04-staff-stack-capstones/
 ```
 
 ## Categories
