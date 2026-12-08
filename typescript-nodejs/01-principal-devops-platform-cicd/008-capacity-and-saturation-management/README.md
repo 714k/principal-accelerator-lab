@@ -22,17 +22,30 @@ Baseline demand 40/20 is fully served. At demand 120/120, grants are 70/30 and d
 
 The demonstration prints these modeled results; `npm test -- 008` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
 
+## Stack
+
+- **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
+- **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Applied:** queue simulation and measured counters.
+
 ## Tools
 
+- **Hands-on tools:** queue simulation and measured counters.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 008`, `npm test -- 008`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
 - **Node built-ins used by this exercise:** `node:assert/strict`, `node:test`. No cloud account is required for the local model.
+
+## Stack mastery checkpoint
+
+- **Build:** Add a ten-tick queue model with arrivals, granted work, bounded backlog and explicit dropped work. Model a three-tick correlated spike followed by recovery.
+- **Practice with:** queue simulation and measured counters. Install any additional dependency needed for this checkpoint.
+- **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
 
 ## Files and prerequisites
 
 Start with `lab.ts` (reference baseline), `demo.ts` (reproducible scenario), `lab.test.ts` (automated checks) and [SPEC.md](SPEC.md) (required extensions and evidence). This is a guided lab: run and understand the baseline, then implement the tasks below. Passing the supplied tests does not complete the exercise.
 
-Use Node.js 22.18+ and npm. No Python, Docker or cloud account is required. Runtime code uses Node built-ins; the shared development dependencies provide type checking. Run the following setup from the **repository root**, once per track:
+Use Node.js 22.18+ and npm. No Python, Docker or cloud account is required for the supplied baseline. Runtime code uses Node built-ins; the shared development dependencies provide type checking. Run the following setup from the **repository root**, once per track:
 
 ```bash
 cd typescript-nodejs/01-principal-devops-platform-cicd

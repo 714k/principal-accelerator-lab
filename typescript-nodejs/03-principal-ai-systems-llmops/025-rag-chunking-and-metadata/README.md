@@ -27,17 +27,30 @@ Create overlapping word chunks with source offsets only after source access is a
 
 The demonstration prints these modeled results; `npm test -- 025` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
 
+## Stack
+
+- **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
+- **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Applied:** persisted chunks and ACL tests.
+
 ## Tools
 
+- **Hands-on tools:** persisted chunks and ACL tests.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 025`, `npm test -- 025`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
 - **Execution model:** local TypeScript and Node.js; no external service is required for the supplied scenarios.
 - **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
 - **Provider scope:** offline fixtures and deterministic provider/tool behavior; no live AI provider or external tool action is required.
 
+## Stack mastery checkpoint
+
+- **Build:** Attach document revision, source range and per-chunk ACL to persisted chunks; reauthorize during final assembly.
+- **Practice with:** persisted chunks and ACL tests. Install any additional dependency needed for this checkpoint.
+- **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
 ## Files and setup
 
-Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. Runtime code uses Node built-ins; no Python, external account or API key is needed.
+Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. The supplied baseline uses Node built-ins and needs no Python, external account or API key; the stack mastery checkpoint may require an additional local tool.
 
 Run once from the **repository root**:
 
