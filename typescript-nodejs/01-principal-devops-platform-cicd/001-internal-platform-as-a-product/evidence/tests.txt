@@ -1,0 +1,56 @@
+
+> principal-platform-typescript-labs@0.1.0 test
+> node scripts/run.ts test 001
+
+TAP version 13
+# Subtest: coexistence, idempotency, migration and rollback preserve Checkout
+ok 1 - coexistence, idempotency, migration and rollback preserve Checkout
+  ---
+  duration_ms: 0.843317
+  type: 'test'
+  ...
+# Subtest: invalid version, quota, ownership and prototype keys leave inventory unchanged
+ok 2 - invalid version, quota, ownership and prototype keys leave inventory unchanged
+  ---
+  duration_ms: 0.436188
+  type: 'test'
+  ...
+# Subtest: file adapter rejects invalid requests without changing bytes and recovers
+ok 3 - file adapter rejects invalid requests without changing bytes and recovers
+  ---
+  duration_ms: 10.123383
+  type: 'test'
+  ...
+# Subtest: corrupt inventory is rejected without replacement
+ok 4 - corrupt inventory is rejected without replacement
+  ---
+  duration_ms: 1.411193
+  type: 'test'
+  ...
+# Subtest: quota exception expires at the boundary and ownership still applies
+ok 5 - quota exception expires at the boundary and ownership still applies
+  ---
+  duration_ms: 0.229854
+  type: 'test'
+  ...
+# Subtest: drift and migration probes preserve both consumers
+ok 6 - drift and migration probes preserve both consumers
+  ---
+  duration_ms: 0.330435
+  type: 'test'
+  ...
+# Subtest: ten repeats per consumer keep exactly two unique records
+ok 7 - ten repeats per consumer keep exactly two unique records
+  ---
+  duration_ms: 0.118679
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.187371

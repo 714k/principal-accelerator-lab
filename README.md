@@ -45,6 +45,20 @@ Each exercise requires designing for multiple teams or services: versioned contr
 
 ## Workflow
 
+### Run TypeScript from the repository root
+
+With Node.js 22.18+ and npm, run these commands from the repository root:
+
+```bash
+npm ci
+npm run check
+npm run test:devops -- 001
+npm run lab:devops -- 001
+npm run benchmark:001
+```
+
+`npm ci` installs the three TypeScript workspaces. `npm run check` checks all three categories. Run all TypeScript tests or demonstrations with `npm test` or `npm run lab`. Category projects retain their own commands and lockfiles.
+
 1. Choose a language, category and exercise; read its `README.md` and `SPEC.md`. Setup commands start from the repository root unless stated otherwise.
 2. Define the scope, metrics, and thresholds before building a simulation, prototype, or contract test proportionate to the risk.
 3. Run normal and failure scenarios, verify migration and recovery, and document results and decisions in the exercise's ADR log.

@@ -1,0 +1,70 @@
+
+> principal-platform-typescript-labs@0.1.0 lab
+> node scripts/run.ts demo 001
+
+{
+  "exercise": "001",
+  "baseline": {
+    "inventory": {
+      "checkout": {
+        "service": "checkout",
+        "team": "team-a",
+        "version": "v2",
+        "quota": 8,
+        "queueName": "checkout-queue",
+        "deadLetterQueue": "checkout-dlq"
+      },
+      "billing": {
+        "service": "billing",
+        "team": "team-b",
+        "version": "v1",
+        "quota": 4,
+        "queueName": "billing-queue"
+      }
+    },
+    "action": "provisioned"
+  },
+  "repeat": "unchanged",
+  "migrated": {
+    "inventory": {
+      "checkout": {
+        "service": "checkout",
+        "team": "team-a",
+        "version": "v2",
+        "quota": 8,
+        "queueName": "checkout-queue",
+        "deadLetterQueue": "checkout-dlq"
+      },
+      "billing": {
+        "service": "billing",
+        "team": "team-b",
+        "version": "v2",
+        "quota": 4,
+        "queueName": "billing-queue",
+        "deadLetterQueue": "billing-dlq"
+      }
+    },
+    "action": "provisioned"
+  },
+  "rollback": {
+    "inventory": {
+      "checkout": {
+        "service": "checkout",
+        "team": "team-a",
+        "version": "v2",
+        "quota": 8,
+        "queueName": "checkout-queue",
+        "deadLetterQueue": "checkout-dlq"
+      },
+      "billing": {
+        "service": "billing",
+        "team": "team-b",
+        "version": "v1",
+        "quota": 4,
+        "queueName": "billing-queue"
+      }
+    },
+    "action": "provisioned"
+  }
+}
+Expected rejection: Unsupported version

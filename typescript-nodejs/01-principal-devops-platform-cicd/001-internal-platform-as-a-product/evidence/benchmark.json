@@ -1,0 +1,29 @@
+{
+  "label": "local adapter latency; not cloud provisioning time",
+  "node": "v22.22.0",
+  "requests": 100,
+  "input": [
+    {
+      "service": "checkout",
+      "team": "team-a",
+      "version": "v2",
+      "quota": 8
+    },
+    {
+      "service": "billing",
+      "team": "team-b",
+      "version": "v1",
+      "quota": 4
+    }
+  ],
+  "budgetP95Ms": 25,
+  "startedAt": "2026-12-08T02:54:09.810Z",
+  "finishedAt": "2026-12-08T02:54:09.827Z",
+  "p50Ms": 0.13323599999999658,
+  "p95Ms": 0.26792599999999567,
+  "errors": 0,
+  "inventorySize": 2,
+  "writes": 2,
+  "writesPerRequest": 0.02,
+  "budgetMet": true
+}
