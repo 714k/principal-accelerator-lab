@@ -9,6 +9,10 @@
 | [AI Systems & LLMOps](03-principal-ai-systems-llmops/README.md) | 001–050 | [Tracker](03-principal-ai-systems-llmops/TRACKER.csv) |
 | [Staff stack integration](04-staff-stack-capstones/README.md) | 001–009 capstones | [Tracker](04-staff-stack-capstones/TRACKER.csv) |
 
+## Independent application milestones
+
+The [application area](apps/README.md) contains 15 independent TypeScript/Node.js scaffolds: five for Staff Software Engineering, five for Platform Architecture, and five for AI Product Engineering. Each app has its own package and port. Five [milestones](apps/milestones/README.md) map exercises 001–050 in each category to app deliverables, failure/recovery evidence, and an [app tracker](apps/TRACKER.csv). The scaffolds start locally; their product features remain learner work.
+
 ## Start one category
 
 Use Node.js **22.18+** and npm. From the repository root:
