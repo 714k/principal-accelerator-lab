@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 031` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** Argo CD and Kustomize; Flux.
 - **Applied:** Git versioned manifests and reconciliation.
 
 ## Tools
 
+- **Additional tools:** Argo CD and Kustomize; Flux.
 - **Hands-on tools:** Git versioned manifests and reconciliation.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 031`, `npm test -- 031`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,16 @@ The demonstration prints these modeled results; `npm test -- 031` should finish 
 - **Build:** Persist a last-known-good revision and reject source rollback without an explicit authorized rollback record.
 - **Practice with:** Git versioned manifests and reconciliation. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** Argo CD and Kustomize; Flux.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Reconcile a versioned manifest, detect manual drift, reject an invalid generation and restore the intended state after controller recovery.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
+3. Reconcile the same versioned manifest with Flux in a disposable cluster, inject drift and compare recovery with Argo CD.
 
 ## Files and setup
 

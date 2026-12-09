@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 014` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** PostgreSQL and LangGraph.js checkpoints.
 - **Applied:** PostgreSQL effect ledger.
 
 ## Tools
 
+- **Additional tools:** PostgreSQL and LangGraph.js checkpoints.
 - **Hands-on tools:** PostgreSQL effect ledger.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 014`, `npm test -- 014`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 014` should finish 
 - **Build:** Implement an effect ledger and workflow checkpoint in durable transactional storage, then crash a child process at the commit boundary.
 - **Practice with:** PostgreSQL effect ledger. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** PostgreSQL and LangGraph.js checkpoints.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Crash between workflow stages, resume from durable state and prove completed external effects are not repeated.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 002` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** Docker Compose and Backstage Scaffolder.
 - **Applied:** Node.js fs and crypto APIs.
 
 ## Tools
 
+- **Additional platform tools:** Docker Compose and Backstage Scaffolder.
 - **Hands-on tools:** Node.js fs and crypto APIs.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 002`, `npm test -- 002`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 002` should finish 
 - **Build:** Add a file-based template manifest containing version, owner and content digest. Generate configurations for both services and detect an edited manifest or managed field.
 - **Practice with:** Node.js fs and crypto APIs. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Basic.
+- **Tools to operate:** Docker Compose and Backstage Scaffolder.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Package a small service produced by each versioned template with Docker and Docker Compose. Keep platform-owned health and telemetry settings separate from team-owned labels.
+2. Create a Backstage Scaffolder template with explicit version and owner inputs. Generate Checkout and Billing examples, then alter a managed field and show that preview detects drift before apply.
+3. Rebuild the same template version, compare generated configuration and image digests, and roll one consumer back while the other remains on the newer version.
 
 ## Files and prerequisites
 

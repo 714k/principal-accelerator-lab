@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The snapshot is JSON, not a transactionally consistent live database backup. SHA-256 detects accidental changes only when the expected digest is trusted; it does not authenticate the manifest. Backup age is only a recovery-point proxy.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Intermediate. **Tools:** PostgreSQL, pg_dump/pg_restore and Docker Compose. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Recovery works with the primary unavailable; corrupted backup is rejected; both consumer records are present after a valid restore. | pending | pending | open |
 | Restore both consumers with exact IDs and values after the primary adapter becomes unavailable. | pending | pending | open |
 | Reject corruption, duplicate IDs, invalid records, future timestamps and backups older than the configured age budget; no partial replacement. | pending | pending | open |
 | Start database before both consumers; reject missing dependencies and cycles; do not start consumers after a failed database readiness check. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 006` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

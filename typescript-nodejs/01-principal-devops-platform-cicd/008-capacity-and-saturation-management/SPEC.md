@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The allocator models one interval and has no real workers or persistent backlog. The unit-by-unit loop suits small capacities; explain its scaling cost before applying it to large numbers.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Advanced. **Tools:** Prometheus and Grafana. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Dashboard and Prometheus queries distinguish tenant saturation, drops and recovery; the chosen policy meets or explicitly fails its predeclared budget. | pending | pending | open |
 | For every tick, total grants are at most 100, each grant respects demand and limit, and reservations are honored while demand exists. | pending | pending | open |
 | Conserve work: previous backlog plus arrivals equals processed plus new backlog plus dropped; every quantity is nonnegative. | pending | pending | open |
 | After a three-tick spike, recover within a declared number of ticks without starving either tenant; explicitly report any missed target. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 008` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

@@ -1,0 +1,7 @@
+{
+  "note": "Named tools and technologies from the staff, platform and AI product role list. Languages are excluded. Alternatives may be practiced through one selected option.",
+  "shared": ["Git", "GitHub", "GitLab", "VS Code", "debugger", "ESLint", "OpenAPI", "GraphQL", "gRPC", "Protocol Buffers", "AsyncAPI", "Postman", "Insomnia", "PostgreSQL", "MySQL", "Redis", "Elasticsearch", "OpenSearch", "Kafka", "RabbitMQ", "Playwright", "Cypress", "Pact", "k6", "Docker", "Compose", "Kubernetes", "Helm", "Kustomize", "Argo CD", "Flux", "registry"],
+  "observability_security_design": ["OpenTelemetry", "Prometheus", "Grafana", "Loki", "Kibana", "Jaeger", "Tempo", "Sentry", "OAuth", "OIDC", "OWASP", "Vault", "OPA", "Kyverno", "Trivy", "Cosign", "Sigstore", "SCA", "C4", "ADR"],
+  "platform": ["AWS", "Azure", "Google Cloud", "Terraform", "OpenTofu", "DNS", "IAM", "Gateway API", "Backstage", "Crossplane", "Istio", "Linkerd", "Cilium", "eBPF"],
+  "ai_product": ["OpenAI", "Anthropic", "Gemini", "pgvector", "LangChain", "LangGraph", "LlamaIndex", "MCP", "promptfoo", "OpenFeature", "NIST AI RMF"]
+}

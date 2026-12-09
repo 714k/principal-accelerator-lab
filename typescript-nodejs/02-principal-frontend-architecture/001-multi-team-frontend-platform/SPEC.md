@@ -17,10 +17,16 @@ Assign platform and consumer owners, identify trusted inputs and describe the fa
 
 Document contract compatibility, drift detection and a guarded migration or policy change. Record any exception with owner, approver, reason and expiry; no model response, request payload or unavailable policy service may silently grant an exception.
 
-## 3. Verification and acceptance
+## 3. Tool practicum
+
+**Progression:** Basic. **Tools:** Vite and npm workspaces; VS Code debugger and ESLint. Complete the [README practicum](README.md) with real commands, tool versions, success, failure and recovery evidence. This row remains open until the tool integration is exercised.
+
+## 4. Verification and acceptance
 
 | Criterion | Command / implementation | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Additional tool coverage: Set a breakpoint at manifest validation in VS Code, inspect a rejected contract without changing state, and use ESLint to fail and correct an unsafe rule violation. Record command, failure and recovery evidence. | pending | pending | open |
+| Tool practicum: Both apps build independently; invalid manifest input is rejected without altering the last healthy artifact. | pending | pending | open |
 | Every named fixture in `fixtures.ts` produces its documented output or rejection; input objects remain unchanged. | `npm test -- 001` | pending | open |
 | Generate real manifest files and validate runtime entry exports from two small Node-built modules. | pending | pending | open |
 | Measure onboarding time and reject unknown capability versions without rewriting a healthy application manifest. | pending | pending | open |
@@ -28,13 +34,13 @@ Document contract compatibility, drift detection and a guarded migration or poli
 | Version compatibility, trust boundaries, drift/exception handling and rollback triggers are documented with tests where executable. | pending | pending | open |
 | Type checking and all exercise tests pass; remaining production concerns are identified without claiming them solved. | `npm run check` | pending | open |
 
-## 4. Limits and trade-offs
+## 5. Limits and trade-offs
 
 This Node.js lab exercises frontend contracts and state without a browser. It does not measure real rendering, accessibility or Core Web Vitals; add browser evidence in the implementation tasks.
 
 Compare at least two implementable designs for this scenario using your observations. Explain correctness versus latency, isolation versus reuse and operating cost. A local model result is not evidence of a browser, distributed transaction, cloud deployment or model quality unless that system was actually exercised.
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Date, participants, owners and versions:** pending.
 - **Contracts, trust boundaries and assumptions:** pending.

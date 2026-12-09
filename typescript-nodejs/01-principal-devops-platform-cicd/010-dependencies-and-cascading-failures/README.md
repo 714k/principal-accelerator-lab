@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 010` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** OpenTelemetry Collector and Jaeger.
 - **Applied:** node:http and abortable retries.
 
 ## Tools
 
+- **Additional platform tools:** OpenTelemetry Collector and Jaeger.
 - **Hands-on tools:** node:http and abortable retries.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 010`, `npm test -- 010`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 010` should finish 
 - **Build:** Compose an actual async request wrapper with an overall deadline, abortable per-attempt timeout and bounded backoff. Retry only idempotent operations and classify retryable failures.
 - **Practice with:** node:http and abortable retries. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** OpenTelemetry Collector and Jaeger.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Instrument the real HTTP wrapper with OpenTelemetry spans and counters for attempts, retries, timeouts, admissions and circuit rejections. Export traces through an OpenTelemetry Collector to Jaeger.
+2. Run simultaneous Checkout and Billing traffic while the dependency slows. Correlate each original request with bounded attempts, deadline, bulkhead decision and final status; avoid recording request secrets.
+3. Inject a failed half-open probe, then recover. Compare trace and counter totals with the dependency attempt budget and show that open-circuit rejections produce no downstream span.
 
 ## Files and prerequisites
 

@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 038` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** Vitest, Testing Library and Playwright; Cypress and Jest.
 - **Applied:** Testing Library and Playwright suites.
 
 ## Tools
 
+- **Additional tools:** Vitest, Testing Library and Playwright; Cypress and Jest.
 - **Hands-on tools:** Testing Library and Playwright suites.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 038`, `npm test -- 038`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,16 @@ The demonstration prints these modeled results; `npm test -- 038` should finish 
 - **Build:** Create separate unit, contract and browser integration suites with risk-based ownership.
 - **Practice with:** Testing Library and Playwright suites. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** Vitest, Testing Library and Playwright; Cypress and Jest.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Split unit, component and browser tests, inject a cross-module regression and show the smallest reliable suite catches it.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
+3. Run one critical browser smoke flow in Cypress and one component assertion in Jest, inject a regression and compare their signal with the existing Playwright/Vitest suites.
 
 ## Files and setup
 

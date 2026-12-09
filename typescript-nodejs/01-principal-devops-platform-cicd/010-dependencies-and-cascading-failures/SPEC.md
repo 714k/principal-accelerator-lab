@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The starter does not execute timeouts, retries, jitter or bulkheads. A breaker does not cancel already running operations or enforce total shared capacity; separate breakers alone cannot protect a saturated shared backend.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Advanced. **Tools:** OpenTelemetry Collector and Jaeger. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Traces and counters agree on attempts and rejections; the shared budget is enforced, Billing stays within its reservation and recovery closes the circuit. | pending | pending | open |
 | Under a 250 ms model deadline, 100 ms attempts and 20 ms backoff admit exactly two attempts totaling 220 ms; a 99 ms deadline admits none. | pending | pending | open |
 | After two failures, blocked calls do not invoke the dependency. Allow at most one half-open probe; failed probes restart cooldown. | pending | pending | open |
 | A Checkout outage does not consume Billing's reserved concurrency. The shared attempt count stays within 100 per modeled second after admission control. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 010` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 003` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** promptfoo and versioned evaluation datasets.
 - **Applied:** Python statistics and frozen eval datasets.
 
 ## Tools
 
+- **Additional tools:** promptfoo and versioned evaluation datasets.
 - **Hands-on tools:** Python statistics and frozen eval datasets.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 003`, `npm test -- 003`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 003` should finish 
 - **Build:** Evaluate two frozen output datasets with confidence intervals and separate critical-cohort thresholds.
 - **Practice with:** Python statistics and frozen eval datasets. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Basic to intermediate.
+- **Tools to operate:** promptfoo and versioned evaluation datasets.
+- **Completion rule:** This is required in addition to the supplied TypeScript exercises. Record tool versions, commands, success, an injected failure and recovery under `evidence/`; link the observations and one design trade-off in [SPEC.md](SPEC.md). Keep any external account or provider use in an isolated sandbox.
+
+1. Run two recorded model-output candidates through promptfoo against one frozen dataset. Define Support and Sales thresholds before execution; capture per-cohort quality, latency and cost, and block a candidate whose aggregate gain hides Support regression.
+2. Record the actual outputs, a failing boundary and a recovery run. Add an automated assertion for the boundary and compare the result with the predeclared correctness, latency and cost budgets where applicable.
 
 ## Files and setup
 

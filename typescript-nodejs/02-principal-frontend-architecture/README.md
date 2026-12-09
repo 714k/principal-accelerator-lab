@@ -27,6 +27,25 @@ The runner resolves paths relative to its script, does not rely on shell glob ex
 
 ## Exercises
 
+### Tooling path: first ten exercises
+
+The supplied TypeScript/Node.js models remain the starting point. Each **tool practicum** below is additional required work for its exercise. Use local or disposable environments, record real commands and outputs under `evidence/`, and keep the acceptance row open until success, failure and recovery are demonstrated.
+
+| Stage | Exercise | Tools |
+| --- | --- | --- |
+| Basic | 001 | Vite and npm workspaces; VS Code debugger and ESLint. |
+| Basic | 002 | Webpack Module Federation and Playwright. |
+| Basic to intermediate | 003 | Playwright and browser developer tools. |
+| Intermediate | 004 | React server rendering and Playwright. |
+| Intermediate | 005 | npm audit and OSV-Scanner. |
+| Intermediate | 006 | Nx and TypeScript compiler API. |
+| Intermediate to advanced | 007 | Git, npm pack and GitHub Actions. |
+| Advanced | 008 | Storybook, Testing Library and axe-core. |
+| Advanced | 009 | Style Dictionary and browser contrast checks. |
+| Advanced | 010 | Changesets and Playwright. |
+
+Later exercises cover the remaining tools that fit their scenarios. A passing local fixture alone does not establish proficiency with a browser, live provider or external service.
+
 | Number | Exercise |
 | --- | --- |
 | 001 | [Multi-team frontend platform](001-multi-team-frontend-platform/README.md) |
@@ -79,6 +98,53 @@ The runner resolves paths relative to its script, does not rely on shell glob ex
 | 048 | [Extension architecture](048-extension-architecture/README.md) |
 | 049 | [Frontend developer experience](049-frontend-developer-experience/README.md) |
 | 050 | [Frontend platform evolution](050-frontend-platform-evolution/README.md) |
+
+## Tooling path: exercises 011–050
+
+Each course adds a required practicum tied to its scenario. The TypeScript/Node.js baseline remains runnable without external services; completion requires real tool output and a failure/recovery record. The full steps and acceptance criterion are in each exercise.
+
+| Stage | Exercise | Tools |
+| --- | --- | --- |
+| Intermediate | 011 | Playwright, axe-core and NVDA or VoiceOver. |
+| Intermediate | 012 | Intl APIs and Playwright. |
+| Intermediate | 013 | Storybook and Playwright. |
+| Intermediate | 014 | Playwright and DOM textContent. |
+| Intermediate | 015 | OpenAPI, JSON Schema and Playwright; Postman or Insomnia. |
+| Intermediate | 016 | node:http, OpenTelemetry and Playwright. |
+| Intermediate | 017 | GraphQL.js, Apollo Client and GraphQL Inspector. |
+| Intermediate | 018 | TanStack Query and BroadcastChannel. |
+| Intermediate | 019 | BroadcastChannel and Playwright. |
+| Intermediate | 020 | Playwright and OIDC test provider; OAuth 2.0 authorization code flow. |
+| Intermediate to advanced | 021 | node:http and OpenFGA or OPA. |
+| Intermediate to advanced | 022 | CSP, Playwright and OWASP ZAP. |
+| Intermediate to advanced | 023 | iframe sandbox and Playwright. |
+| Intermediate to advanced | 024 | Consent Management Platform test stub and Playwright. |
+| Intermediate to advanced | 025 | OpenTelemetry web instrumentation and Grafana. |
+| Intermediate to advanced | 026 | Vite bundle analyzer and Lighthouse. |
+| Intermediate to advanced | 027 | web-vitals, Lighthouse and Chrome DevTools. |
+| Intermediate to advanced | 028 | Vite and Playwright network throttling. |
+| Intermediate to advanced | 029 | Next.js and HTTP cache headers. |
+| Intermediate to advanced | 030 | React SSR, Playwright and browser console capture. |
+| Advanced | 031 | srcset, sizes and Lighthouse. |
+| Advanced | 032 | Playwright and browser storage APIs. |
+| Advanced | 033 | IndexedDB and Playwright offline mode. |
+| Advanced | 034 | React Hook Form and Playwright. |
+| Advanced | 035 | node:http, Playwright and object storage emulator. |
+| Advanced | 036 | TanStack Table, PostgreSQL and Playwright. |
+| Advanced | 037 | Playwright, AbortController and OpenSearch. |
+| Advanced | 038 | Vitest, Testing Library and Playwright; Cypress and Jest. |
+| Advanced | 039 | Playwright screenshot tests and Storybook. |
+| Advanced | 040 | axe-core, Playwright and NVDA or VoiceOver. |
+| Advanced | 041 | GitHub Actions and immutable build manifests. |
+| Advanced | 042 | OpenFeature and Playwright browser matrix. |
+| Advanced | 043 | OpenFeature, React SSR and Playwright. |
+| Advanced | 044 | Sentry and OpenTelemetry web instrumentation. |
+| Advanced | 045 | Playwright Chromium, Firefox and WebKit. |
+| Advanced | 046 | React Router and Playwright. |
+| Advanced | 047 | npm lockfiles, Changesets and OSV-Scanner. |
+| Advanced | 048 | dynamic import, Webpack Module Federation and Playwright. |
+| Advanced | 049 | Nx, Vite and developer workflow metrics. |
+| Advanced | 050 | Git usage records, Backstage and ADR. |
 
 ## Workflow and evidence
 

@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 009` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** k6 and Toxiproxy.
 - **Applied:** AbortController and timers.
 
 ## Tools
 
+- **Additional platform tools:** k6 and Toxiproxy.
 - **Hands-on tools:** AbortController and timers.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 009`, `npm test -- 009`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 009` should finish 
 - **Build:** Add a total experiment deadline and per-probe timeout with `AbortController`. Make the delay injector honor cancellation and prove a hung probe does not block cleanup.
 - **Practice with:** AbortController and timers. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** k6 and Toxiproxy.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Place Toxiproxy between a local client and dependency. Use k6 to collect a baseline of at least 100 requests per consumer, with thresholds for error rate and p95 latency.
+2. Inject only the approved delay or outage scope. Demonstrate automatic abort on threshold breach, cancellation of hung probes and preservation of Billing when Checkout is impaired.
+3. Remove the fault, rerun the same probes and capture baseline, fault and recovery results with exact time windows and tool versions.
 
 ## Files and prerequisites
 

@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The starter generates configuration objects. It does not deploy containers or prove that changing a health endpoint preserves availability. Live probes must support coexistence before rollout.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Basic. **Tools:** Docker Compose and Backstage Scaffolder. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Two consumers generate reproducibly; managed-field drift blocks apply, and rollback preserves consumer-owned labels. | pending | pending | open |
 | Render each service ten times with identical inputs: byte-identical output after canonical serialization. | pending | pending | open |
 | Change telemetry and replicas independently: report the exact managed field; changing only labels must not produce drift. | pending | pending | open |
 | Preview produces zero file writes; applying v2 to Checkout leaves Billing on v1; rollback restores all original fields. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 002` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

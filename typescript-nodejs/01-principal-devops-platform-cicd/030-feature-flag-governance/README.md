@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 030` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** OpenFeature and flagd.
 - **Applied:** local feature-flag adapter.
 
 ## Tools
 
+- **Additional tools:** OpenFeature and flagd.
 - **Hands-on tools:** local feature-flag adapter.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 030`, `npm test -- 030`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,15 @@ The demonstration prints these modeled results; `npm test -- 030` should finish 
 - **Build:** Add cached evaluations with a bounded staleness window and a kill-switch path.
 - **Practice with:** local feature-flag adapter. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** OpenFeature and flagd.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Roll out a flag by tenant, reject an expired override and show an immediate kill switch plus default behavior after flagd disruption.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

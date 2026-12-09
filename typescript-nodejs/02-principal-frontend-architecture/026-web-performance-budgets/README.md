@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 026` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** Vite bundle analyzer and Lighthouse.
 - **Applied:** Vite bundle analysis and Lighthouse.
 
 ## Tools
 
+- **Additional tools:** Vite bundle analyzer and Lighthouse.
 - **Hands-on tools:** Vite bundle analysis and Lighthouse.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 026`, `npm test -- 026`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,15 @@ The demonstration prints these modeled results; `npm test -- 026` should finish 
 - **Build:** Build and measure real compressed bundles, separating transfer bytes from parsed/executed bytes.
 - **Practice with:** Vite bundle analysis and Lighthouse. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** Vite bundle analyzer and Lighthouse.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Set a bundle budget, inject an oversized dependency and show the build or performance gate fails before release.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

@@ -3,7 +3,7 @@
 - **Track:** Principal DevOps, Platform & CI/CD
 - **Level:** Principal Engineer
 - **Language:** TypeScript, ESM; Node.js 22.18+ (native type stripping)
-- **Exercise status:** done
+- **Exercise status:** in_progress (local lab done; platform tool practicum open)
 
 ## Scenario and objective
 
@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 001` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** Git and Backstage.
 - **Applied:** Node.js fs APIs.
 
 ## Tools
 
+- **Additional platform tools:** Git and Backstage.
 - **Hands-on tools:** Node.js fs APIs.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 001`, `npm test -- 001`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [adapter.ts](adapter.ts), [benchmark.ts](benchmark.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 001` should finish 
 - **Build:** Add a JSON-file adapter around `provision()`: load an inventory, validate the request, write to a temporary file and rename it only on success. Add tests using temporary directories; do not overwrite your evidence.
 - **Practice with:** Node.js fs APIs. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Basic.
+- **Tools to operate:** Git and Backstage.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Create a Backstage `catalog-info.yaml` for the Checkout and Billing services with owners, lifecycle, system and dependency links. Keep the existing queue contract versions visible in metadata or documentation.
+2. Use Git to stage only the catalog and related configuration, inspect the diff, and validate that both entities load in a local Backstage catalog. Reject a missing owner or a reference to an unknown system.
+3. Record the catalog validation, the rejected record, the corrected record and a review note explaining which team may change each field. Preserve the already completed local adapter evidence.
 
 ## Files and prerequisites
 

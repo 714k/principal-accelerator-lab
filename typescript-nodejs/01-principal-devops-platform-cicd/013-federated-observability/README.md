@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 013` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** OpenTelemetry Collector, Jaeger and Loki; Elasticsearch and Kibana (ELK); Grafana Tempo.
 - **Applied:** AsyncLocalStorage and node:http.
 
 ## Tools
 
+- **Additional tools:** OpenTelemetry Collector, Jaeger and Loki; Elasticsearch and Kibana (ELK); Grafana Tempo.
 - **Hands-on tools:** AsyncLocalStorage and node:http.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 013`, `npm test -- 013`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,17 @@ The demonstration prints these modeled results; `npm test -- 013` should finish 
 - **Build:** Instrument a real asynchronous local call chain using AsyncLocalStorage and propagate a trace across an HTTP boundary.
 - **Practice with:** AsyncLocalStorage and node:http. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate.
+- **Tools to operate:** OpenTelemetry Collector, Jaeger and Loki; Elasticsearch and Kibana (ELK); Grafana Tempo.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Correlate one request across traces and logs, cut a downstream service, and verify missing spans and error logs identify the failed boundary.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
+3. Repeat the failing-request trace search in Elasticsearch/Kibana and compare it with Loki: confirm both identify the same broken downstream boundary.
+4. Export the same OpenTelemetry trace to Tempo and compare the failing request span with Jaeger before declaring the incident boundary.
 
 ## Files and setup
 

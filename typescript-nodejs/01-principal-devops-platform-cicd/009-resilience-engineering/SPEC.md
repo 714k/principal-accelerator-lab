@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The starter probes sequentially and cannot cancel a hung custom probe. It does not create a production fault or prove regional isolation. Timer precision depends on host scheduling.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Advanced. **Tools:** k6 and Toxiproxy. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: The scoped fault breaches its threshold and stops safely; the recovered run returns within budget without cross-consumer failure. | pending | pending | open |
 | With the deterministic clock, stop after Checkout reaches 40 ms and never execute the 80 ms stage; Billing retains zero modeled injected delay. | pending | pending | open |
 | After success, threshold abort, exception and timeout, delay is zero and no injected timer remains active. | pending | pending | open |
 | Reject invalid stages, expired approval and out-of-scope service targets before fault injection. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 009` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

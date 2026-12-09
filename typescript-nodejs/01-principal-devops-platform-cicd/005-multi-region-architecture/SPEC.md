@@ -32,12 +32,18 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** All replicas and epochs are in one process. The baseline reads the old primary to calculate loss and overwrites snapshots on replication. It does not implement consensus, durable fencing or network partitions.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Intermediate. **Tools:** Terraform or OpenTofu; load balancer and cloud network routing. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Additional tool coverage: Route test traffic between primary and standby through a disposable load balancer, fail the primary and verify the stale writer stays fenced. Record command, failure and recovery evidence. | pending | pending | open |
+| Platform tool practicum: A reviewed plan identifies both regions; an exercised failover proves the selected RTO/RPO and rejects a stale primary writer. | pending | pending | open |
 | Replicated Checkout and Billing writes survive normal failover with zero missing IDs; a zero-loss policy blocks lagging promotion. | pending | pending | open |
 | Every pre-promotion writer token is rejected after promotion and again after failback, even if the region name matches. | pending | pending | open |
 | Replay of the same ID and content is idempotent; reuse with different content is rejected. | pending | pending | open |
@@ -45,7 +51,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 005` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

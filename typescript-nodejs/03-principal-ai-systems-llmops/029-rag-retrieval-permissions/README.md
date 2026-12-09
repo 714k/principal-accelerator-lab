@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 029` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** PostgreSQL row-level security and pgvector.
 - **Applied:** SQL-backed ACL revision check.
 
 ## Tools
 
+- **Additional tools:** PostgreSQL row-level security and pgvector.
 - **Hands-on tools:** SQL-backed ACL revision check.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 029`, `npm test -- 029`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 029` should finish 
 - **Build:** Carry source/ACL revisions through retrieval and fail closed when the authoritative ACL cannot be read.
 - **Practice with:** SQL-backed ACL revision check. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** PostgreSQL row-level security and pgvector.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Run retrieval as two tenants, inject a cross-tenant match and prove ACL filtering holds before and after reranking.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

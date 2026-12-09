@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 035` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** PII redaction and allowlisted telemetry.
 - **Applied:** PII redaction and allowlisted payloads.
 
 ## Tools
 
+- **Additional tools:** PII redaction and allowlisted telemetry.
 - **Hands-on tools:** PII redaction and allowlisted payloads.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 035`, `npm test -- 035`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 035` should finish 
 - **Build:** Add data-classification rules, approved fields and a no-raw-input logging sink with negative tests.
 - **Practice with:** PII redaction and allowlisted payloads. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** PII redaction and allowlisted telemetry.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Inject personal data into a prompt and tool result, verify redaction before provider and logs, then confirm useful nonprivate diagnostics remain.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 
