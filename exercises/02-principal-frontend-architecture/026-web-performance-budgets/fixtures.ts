@@ -75,7 +75,7 @@ export const scenarios = [
       routes: [
         {
           name: "billing",
-          payload: "é",
+          payload: "£",
           budget: 1,
         },
       ],

@@ -1,8 +1,8 @@
 # AI Product Engineering
 
-Cinco aplicaciones independientes, una por hito. Cada una tiene su propio paquete ejecutable y escenarios de prueba; los ejercicios de la categoría aportan las prácticas de herramientas.
+Five independent applications, one per milestone. Each has its own runnable package and test scenarios; the category exercises provide tool practice.
 
-| Hito | App | Puerto | Objetivo |
+| Milestone | App | Port | Purpose |
 | --- | --- | --- | --- |
 | 01 | [Eval Studio](eval-studio/README.md) | 3301 | Offline model and prompt comparison for Support and Sales. |
 | 02 | [Agent Desk](agent-desk/README.md) | 3302 | Bounded task automation with authorized tools and human approval. |
@@ -10,4 +10,4 @@ Cinco aplicaciones independientes, una por hito. Cada una tiene su propio paquet
 | 04 | [Support Copilot](support-copilot/README.md) | 3304 | Grounded support answers with citations, abstention and cost controls. |
 | 05 | [AI Trust Center](ai-trust-center/README.md) | 3305 | AI policy, telemetry, drift and incident review. |
 
-[Índice de apps](../README.md) · [Hitos](../milestones/README.md)
+[App index](../README.md) · [Milestones](../milestones/README.md)

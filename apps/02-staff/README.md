@@ -1,8 +1,8 @@
 # Staff Software Engineering
 
-Cinco aplicaciones independientes, una por hito. Cada una tiene su propio paquete ejecutable y escenarios de prueba; los ejercicios de la categoría aportan las prácticas de herramientas.
+Five independent applications, one per milestone. Each has its own runnable package and test scenarios; the category exercises provide tool practice.
 
-| Hito | App | Puerto | Objetivo |
+| Milestone | App | Port | Purpose |
 | --- | --- | --- | --- |
 | 01 | [Marketplace](marketplace/README.md) | 3101 | Two-tenant product catalog, cart and order workflow. |
 | 02 | [Partner API Hub](partner-api-hub/README.md) | 3102 | Versioned partner-facing contracts and a browser integration console. |
@@ -10,4 +10,4 @@ Cinco aplicaciones independientes, una por hito. Cada una tiene su propio paquet
 | 04 | [Operations Workspace](operations-workspace/README.md) | 3104 | Searchable operations queue with forms, tables and offline drafts. |
 | 05 | [Fulfillment](fulfillment/README.md) | 3105 | Order preparation, shipment state and event-driven worker operations. |
 
-[Índice de apps](../README.md) · [Hitos](../milestones/README.md)
+[App index](../README.md) · [Milestones](../milestones/README.md)

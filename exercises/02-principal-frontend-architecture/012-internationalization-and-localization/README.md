@@ -22,7 +22,7 @@ Resolve localized copy with a visible English fallback and language-aware text d
 | --- | --- |
 | fallback RTL | `{"text":"Save","fallback":true,"direction":"rtl"}` |
 | missing required copy | `{"reject":"Missing fallback"}` |
-| recovery translation | `{"text":"حفظ","fallback":false,"direction":"rtl"}` |
+| recovery translation | `{"text":"Save for AR","fallback":false,"direction":"rtl"}` |
 | regional locale direction | `{"text":"Save","fallback":true,"direction":"rtl"}` |
 
 The demonstration prints these modeled results; `npm test -- 012` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.

@@ -1,27 +1,27 @@
-# Hito 04: Retrieval and isolation
+# Milestone 04: Retrieval and isolation
 
-**Ejercicios guía:** 031–040 de cada categoría. Se construye la app mientras se resuelven los ejercicios; el número diez marca una revisión, no el inicio de la implementación.
+**Guiding exercises:** 031–040 in each category. Build the app while working through the exercises; the tenth exercise marks a review, not the start of implementation.
 
-| Área | App independiente | Entrega mínima verificable |
+| Area | Independent app | Minimum verifiable deliverable |
 | --- | --- | --- |
 | Staff Software Engineering | [Operations Workspace](../02-staff/operations-workspace/README.md) | No stale overwrite, duplicate row or lost draft across the failure and recovery run. |
 | Platform Architecture | [Environment Broker](../01-platform/environment-broker/README.md) | Two isolated tenants, an actual policy rejection and a drift-to-recovery record. |
 | AI Product Engineering | [Support Copilot](../03-ai-product/support-copilot/README.md) | Citation and grounding checks pass with no unauthorized tool call. |
 
-## Secuencia sugerida dentro del hito
+## Suggested sequence within the milestone
 
-1. **Operations Workspace (staff).** Sigue su [guía de construcción](../02-staff/operations-workspace/BUILD.md) hasta el fallo, recuperación y evidencia. Puedes empezar la siguiente app antes de cerrar esta, pero cada una se evalúa por separado.
-2. **Environment Broker (platform).** Sigue su [guía de construcción](../01-platform/environment-broker/BUILD.md) hasta el fallo, recuperación y evidencia. Puedes empezar la siguiente app antes de cerrar esta, pero cada una se evalúa por separado.
-3. **Support Copilot (ai-product).** Sigue su [guía de construcción](../03-ai-product/support-copilot/BUILD.md) hasta el fallo, recuperación y evidencia. Puedes empezar la siguiente app antes de cerrar esta, pero cada una se evalúa por separado.
+1. **Operations Workspace (staff).** Follow its [build guide](../02-staff/operations-workspace/BUILD.md) through failure, recovery, and evidence. You can start the next app before closing this one, but each is assessed separately.
+2. **Environment Broker (platform).** Follow its [build guide](../01-platform/environment-broker/BUILD.md) through failure, recovery, and evidence. You can start the next app before closing this one, but each is assessed separately.
+3. **Support Copilot (ai-product).** Follow its [build guide](../03-ai-product/support-copilot/BUILD.md) through failure, recovery, and evidence. You can start the next app before closing this one, but each is assessed separately.
 
-Las tres apps usan fixtures propios y no se llaman entre sí como requisito. Las conexiones por API o eventos son extensiones posteriores.
+The three apps use their own fixtures and do not require calls to one another. API or event connections are later extensions.
 
-## Criterios para cerrar el hito
+## Milestone completion criteria
 
-1. Cada app inicia con sus propios comandos y datos de prueba, sin importar código ni exigir que otra app esté activa.
-2. Cada app implementa sus entregables, documenta contratos y responsables, y prueba el fallo y recuperación definidos en su README.
-3. Se declaran presupuestos medibles antes de la prueba: corrección y latencia siempre; coste, confiabilidad o calidad de IA según el caso.
-4. Los resultados reales, comandos, versiones, ventanas de observación y una decisión técnica quedan en evidence/ de cada app.
-5. El [tracker](../TRACKER.csv) conserva cada app como scaffolded o in_progress hasta que su propia evidencia cumpla estos criterios. El hito se cierra cuando las tres filas están done.
+1. Each app starts with its own commands and test data, without importing code or requiring another app to run.
+2. Each app implements its deliverables, documents contracts and owners, and tests the failure and recovery defined in its README.
+3. Declare measurable budgets before testing: correctness and latency always, plus cost, reliability, or AI quality as applicable.
+4. Save observed results, commands, versions, observation windows, and a technical decision in each app’s evidence/ directory.
+5. Keep each app as scaffolded or in_progress in the [tracker](../TRACKER.csv) until its evidence meets these criteria. Close the milestone when all three rows are done.
 
-[Todos los hitos](README.md) · [Índice de apps](../README.md)
+[All milestones](README.md) · [App index](../README.md)

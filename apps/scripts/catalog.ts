@@ -65,14 +65,14 @@ for (const app of catalog.apps) {
   const readme = await readFile(join(folder, "README.md"), "utf8");
   for (const text of [app.title, app.purpose, app.failure, app.recovery, app.proof])
     assert.ok(readme.includes(text), `${app.id}: missing README detail`);
-  assert.ok(readme.includes("[Hito global]"), `${app.id}: missing milestone link`);
-  assert.ok(readme.includes("[guía paso a paso](BUILD.md)"), `${app.id}: missing build guide link`);
+  assert.ok(readme.includes("[Global milestone]"), `${app.id}: missing milestone link`);
+  assert.ok(readme.includes("[step-by-step guide](BUILD.md)"), `${app.id}: missing build guide link`);
   const build = await readFile(join(folder, "BUILD.md"), "utf8");
-  for (const heading of ["## Preparación", "## Orden de implementación", "## Cierre"])
+  for (const heading of ["## Preparation", "## Implementation order", "## Completion"])
     assert.ok(build.includes(heading), `${app.id}: missing ${heading}`);
-  for (const step of ["Contrato y casos", "Primera función usable", "Herramientas y pruebas", "Fallo y recuperación", "Verificación final"])
+  for (const step of ["Contracts and cases", "First usable feature", "Tools and tests", "Failure and recovery", "Final verification"])
     assert.ok(build.includes(step), `${app.id}: missing build step ${step}`);
-  assert.ok(build.includes(app.proof) && build.includes("[Orden general](../../WORKFLOW.md)"));
+  assert.ok(build.includes(app.proof) && build.includes("[General sequence](../../WORKFLOW.md)"));
   const row = tracker.find(line => line.split(",")[2] === app.id);
   assert.ok(row, `${app.id}: missing tracker row`);
   const [wave, area, id, path, status, evidence] = row.split(",");

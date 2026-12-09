@@ -1,25 +1,25 @@
-# Cómo construir Marketplace
+# How to build Marketplace
 
-**Hito 01 · Estado actual: scaffolded.** Estas instrucciones describen trabajo pendiente; el servidor inicial solo expone / y /health.
+**Milestone 01 · Current status: scaffolded.** These instructions describe remaining work; the initial server exposes only / and /health.
 
-## Preparación
+## Preparation
 
-1. Lee el README de esta app y los ejercicios de apoyo en el orden listado. Ejecuta el baseline de cada ejercicio antes de llevar su mecanismo a la app.
-2. Desde esta carpeta ejecuta `npm run check` y `npm start`. En otra terminal consulta `http://localhost:3101/health`. Crea `fixtures/` y `evidence/` dentro de esta app; no importes código ni datos de otra app.
-3. Anota en `evidence/plan.md` responsables, versiones de contrato, límites de confianza y presupuestos de corrección, latencia y coste/calidad aplicables. Define la ventana de observación antes de medir.
+1. Read this app’s README and the supporting exercises in the listed order. Run each exercise baseline before applying its mechanism to the app.
+2. From this directory, run `npm run check` and `npm start`. In another terminal, request `http://localhost:3101/health`. Create `fixtures/` and `evidence/` inside this app; do not import code or data from another app.
+3. Record owners, contract versions, trust boundaries, and applicable correctness, latency, and cost/quality budgets in `evidence/plan.md`. Define the observation window before measuring.
 
-## Orden de implementación
+## Implementation order
 
-1. **Contrato y casos.** Define en src/contracts.ts Product, Cart, OrderV1 y OrderV2 con tenantId; crea fixtures para Checkout y Billing, incluidos contrato inválido y tenant ajeno.
-2. **Primera función usable.** Implementa GET /catalog y POST /orders; guarda pedidos en un adaptador local de la propia app y añade una vista mínima de catálogo y carrito.
-3. **Herramientas y pruebas.** Aplica validación en tiempo de ejecución, pruebas de contrato de ambas versiones y pruebas de navegador para la compra de cada tenant.
-4. **Fallo y recuperación.** Rechaza una orden de otro tenant sin mutar datos, restaura un contrato compatible y repite las compras de ambos tenants.
-5. **Verificación final.** Ejecuta desde un estado limpio el caso correcto, el fallo y la recuperación con la misma entrada. Guarda comandos, versiones, salidas, métricas y una decisión técnica en `evidence/`. Completa los tres entregables del README.
+1. **Contracts and cases.** Define Product, Cart, OrderV1, and OrderV2 with tenantId in src/contracts.ts; create Checkout and Billing fixtures, including an invalid contract and a foreign tenant.
+2. **First usable feature.** Implement GET /catalog and POST /orders; store orders in a local adapter owned by this app and add a minimal catalog and cart view.
+3. **Tools and tests.** Add runtime validation, contract tests for both versions, and browser tests for each tenant’s checkout flow.
+4. **Failure and recovery.** Reject a cross-tenant order without changing data, restore a compatible contract, and repeat both tenants’ purchases.
+5. **Final verification.** From a clean state, run the successful case, failure, and recovery with the same input. Save commands, versions, outputs, metrics, and a technical decision in `evidence/`. Complete all three README deliverables.
 
-## Cierre
+## Completion
 
-- **Resultado exigido:** Two independent tenants, one rejected cross-tenant write, and a successful retry after correction.
-- Actualiza `../../TRACKER.csv` a `in_progress` al iniciar. Cambia a `done` solo si los entregables y el resultado exigido están respaldados por evidencia reproducible.
-- Si una integración externa requiere credenciales o coste, ejecútala en un entorno desechable y conserva el modo local con fixtures propios.
+- **Required result:** Two independent tenants, one rejected cross-tenant write, and a successful retry after correction.
+- Set `../../TRACKER.csv` to `in_progress` when you start. Change it to `done` only when reproducible evidence supports the deliverables and required result.
+- If an external integration requires credentials or incurs cost, run it in a disposable environment and retain a local mode with the app’s own fixtures.
 
-[App](README.md) · [Orden general](../../WORKFLOW.md) · [Hito global](../../milestones/01-foundations.md)
+[App](README.md) · [General sequence](../../WORKFLOW.md) · [Global milestone](../../milestones/01-foundations.md)

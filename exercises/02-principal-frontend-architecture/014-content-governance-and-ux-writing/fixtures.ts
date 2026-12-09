@@ -7,12 +7,12 @@ export const scenarios = [
     input: {
       candidate: {
         en: "Pay",
-        es: "Pagar",
+        es: "Pay for ES",
       },
       required: ["en", "es"],
       previous: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
     expected: {
@@ -20,7 +20,7 @@ export const scenarios = [
       invalid: [],
       content: {
         en: "Pay",
-        es: "Pagar",
+        es: "Pay for ES",
       },
     },
   },
@@ -29,12 +29,12 @@ export const scenarios = [
     input: {
       candidate: {
         en: "<script>x</script>",
-        es: "Pagar",
+        es: "Pay for ES",
       },
       required: ["en", "es"],
       previous: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
     expected: {
@@ -42,7 +42,7 @@ export const scenarios = [
       invalid: ["en"],
       content: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
   },
@@ -51,12 +51,12 @@ export const scenarios = [
     input: {
       candidate: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
       required: ["en", "es"],
       previous: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
     expected: {
@@ -64,7 +64,7 @@ export const scenarios = [
       invalid: [],
       content: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
   },
@@ -77,7 +77,7 @@ export const scenarios = [
       required: ["en", "es"],
       previous: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
     expected: {
@@ -85,7 +85,7 @@ export const scenarios = [
       invalid: ["es"],
       content: {
         en: "Save",
-        es: "Guardar",
+        es: "Save for ES",
       },
     },
   },

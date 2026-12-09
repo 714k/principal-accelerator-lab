@@ -20,10 +20,10 @@ Validate a plain-text CMS contract and retain the last valid copy when translati
 
 | Scenario | Expected result |
 | --- | --- |
-| baseline | `{"accepted":true,"invalid":[],"content":{"en":"Pay","es":"Pagar"}}` |
-| markup denied | `{"accepted":false,"invalid":["en"],"content":{"en":"Save","es":"Guardar"}}` |
-| recovery previous content | `{"accepted":true,"invalid":[],"content":{"en":"Save","es":"Guardar"}}` |
-| missing locale | `{"accepted":false,"invalid":["es"],"content":{"en":"Save","es":"Guardar"}}` |
+| baseline | `{"accepted":true,"invalid":[],"content":{"en":"Pay","es":"Pay for ES"}}` |
+| markup denied | `{"accepted":false,"invalid":["en"],"content":{"en":"Save","es":"Save for ES"}}` |
+| recovery previous content | `{"accepted":true,"invalid":[],"content":{"en":"Save","es":"Save for ES"}}` |
+| missing locale | `{"accepted":false,"invalid":["es"],"content":{"en":"Save","es":"Save for ES"}}` |
 
 The demonstration prints these modeled results; `npm test -- 014` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
 

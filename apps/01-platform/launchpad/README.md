@@ -1,40 +1,40 @@
 # Launchpad
 
-**Area:** Platform Architecture · **Hito:** 01 · **Estado:** scaffolded
+**Area:** Platform Architecture · **Milestone:** 01 · **Status:** scaffolded
 
 Self-service developer portal and service catalog.
 
-## Independencia
+## Independence
 
-Este paquete tiene su propio package.json, puerto y escenarios de prueba. Se ejecuta sin iniciar otras apps y no importa código de ellas. Una integración futura puede consumir contratos HTTP versionados, pero no es requisito para completar este hito. Todo el código de aplicación y los scripts son TypeScript/Node.js.
+This package has its own package.json, port, and test scenarios. It runs without starting other apps and does not import their code. A future integration may use versioned HTTP contracts, but it is not required to complete this milestone. All application code and scripts use TypeScript/Node.js.
 
-## Inicio
+## Start
 
-Desde esta carpeta:
+From this directory:
 
 ~~~bash
 npm run check
 npm start
 ~~~
 
-Puerto por defecto: 3201 (se puede cambiar con PORT). GET /health comprueba el arranque y GET / identifica el scaffold. La funcionalidad del producto aún está pendiente.
+Default port: 3201 (override with PORT). GET /health checks startup, and GET / identifies the scaffold. Product functionality remains to be implemented.
 
-## Orden para construirla
+## Build sequence
 
-Sigue la [guía paso a paso](BUILD.md): preparación, contrato y fixtures, primera función, herramientas y pruebas, fallo, recuperación y evidencia. El [orden general de los cinco hitos](../../WORKFLOW.md) indica cuándo empezar esta app.
+Follow the [step-by-step guide](BUILD.md): preparation, contracts and fixtures, first feature, tools and tests, failure, recovery, and evidence. The [overall five-milestone sequence](../../WORKFLOW.md) shows when to start this app.
 
-## Entregables del hito
+## Milestone deliverables
 
 1. Catalog two service owners and their versioned contracts.
 2. Generate a service from a documented golden-path template.
 3. Preview managed-field drift before applying a template update.
 
-- **Fallo a inyectar:** Reject an unknown owner and a manually changed platform-owned field.
-- **Recuperación:** Correct the catalog or template and provision a valid service without affecting the other owner.
-- **Evidencia de aceptación:** Two independent service records, drift detection and a repeatable self-service command.
+- **Failure to inject:** Reject an unknown owner and a manually changed platform-owned field.
+- **Recovery:** Correct the catalog or template and provision a valid service without affecting the other owner.
+- **Acceptance evidence:** Two independent service records, drift detection and a repeatable self-service command.
 
-Guarda comandos, versiones, observaciones y decisiones en evidence/. Marca el [tracker](../../TRACKER.csv) como done solo cuando la funcionalidad, el fallo y la recuperación estén implementados y documentados.
+Save commands, versions, observations, and decisions in evidence/. Mark the [tracker](../../TRACKER.csv) as done only when the functionality, failure, and recovery are implemented and documented.
 
-**Ejercicios de apoyo:** [01/001](../../../exercises/01-principal-devops-platform-cicd/001-internal-platform-as-a-product/README.md) · [01/002](../../../exercises/01-principal-devops-platform-cicd/002-multi-team-golden-paths/README.md) · [01/003](../../../exercises/01-principal-devops-platform-cicd/003-platform-contracts-and-apis/README.md) · [01/004](../../../exercises/01-principal-devops-platform-cicd/004-tenancy-and-isolation/README.md) · [01/007](../../../exercises/01-principal-devops-platform-cicd/007-control-plane-continuity/README.md).
+**Supporting exercises:** [01/001](../../../exercises/01-principal-devops-platform-cicd/001-internal-platform-as-a-product/README.md) · [01/002](../../../exercises/01-principal-devops-platform-cicd/002-multi-team-golden-paths/README.md) · [01/003](../../../exercises/01-principal-devops-platform-cicd/003-platform-contracts-and-apis/README.md) · [01/004](../../../exercises/01-principal-devops-platform-cicd/004-tenancy-and-isolation/README.md) · [01/007](../../../exercises/01-principal-devops-platform-cicd/007-control-plane-continuity/README.md).
 
-[Hito global](../../milestones/01-foundations.md) · [Área](../README.md) · [Índice de apps](../../README.md)
+[Global milestone](../../milestones/01-foundations.md) · [Area](../README.md) · [App index](../../README.md)

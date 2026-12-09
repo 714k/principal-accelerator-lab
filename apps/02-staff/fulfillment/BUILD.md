@@ -1,25 +1,25 @@
-# Cómo construir Fulfillment
+# How to build Fulfillment
 
-**Hito 05 · Estado actual: scaffolded.** Estas instrucciones describen trabajo pendiente; el servidor inicial solo expone / y /health.
+**Milestone 05 · Current status: scaffolded.** These instructions describe remaining work; the initial server exposes only / and /health.
 
-## Preparación
+## Preparation
 
-1. Lee el README de esta app y los ejercicios de apoyo en el orden listado. Ejecuta el baseline de cada ejercicio antes de llevar su mecanismo a la app.
-2. Desde esta carpeta ejecuta `npm run check` y `npm start`. En otra terminal consulta `http://localhost:3105/health`. Crea `fixtures/` y `evidence/` dentro de esta app; no importes código ni datos de otra app.
-3. Anota en `evidence/plan.md` responsables, versiones de contrato, límites de confianza y presupuestos de corrección, latencia y coste/calidad aplicables. Define la ventana de observación antes de medir.
+1. Read this app’s README and the supporting exercises in the listed order. Run each exercise baseline before applying its mechanism to the app.
+2. From this directory, run `npm run check` and `npm start`. In another terminal, request `http://localhost:3105/health`. Create `fixtures/` and `evidence/` inside this app; do not import code or data from another app.
+3. Record owners, contract versions, trust boundaries, and applicable correctness, latency, and cost/quality budgets in `evidence/plan.md`. Define the observation window before measuring.
 
-## Orden de implementación
+## Implementation order
 
-1. **Contrato y casos.** Define OrderCreatedV1, Shipment y ProcessingRecord; prepara cien eventos con duplicados y un evento inválido.
-2. **Primera función usable.** Implementa worker, inbox y outbox transaccionales, más una vista de backlog y estado de envíos.
-3. **Herramientas y pruebas.** Añade cola y ruta de recuperación de mensajes fallidos; registra idempotencia, latencia y longitud de cola.
-4. **Fallo y recuperación.** Detén el worker después del commit y antes del acuse; reinicia, reproduce el mensaje y comprueba un solo envío por evento.
-5. **Verificación final.** Ejecuta desde un estado limpio el caso correcto, el fallo y la recuperación con la misma entrada. Guarda comandos, versiones, salidas, métricas y una decisión técnica en `evidence/`. Completa los tres entregables del README.
+1. **Contracts and cases.** Define OrderCreatedV1, Shipment, and ProcessingRecord; prepare one hundred events with duplicates and one invalid event.
+2. **First usable feature.** Implement a worker, transactional inbox and outbox, and a view of backlog and shipment status.
+3. **Tools and tests.** Add a queue and failed-message recovery path; record idempotency, latency, and queue length.
+4. **Failure and recovery.** Stop the worker after commit but before acknowledgement; restart, replay the message, and verify one shipment per event.
+5. **Final verification.** From a clean state, run the successful case, failure, and recovery with the same input. Save commands, versions, outputs, metrics, and a technical decision in `evidence/`. Complete all three README deliverables.
 
-## Cierre
+## Completion
 
-- **Resultado exigido:** At least 100 events processed with one business effect per event and a documented recovery timeline.
-- Actualiza `../../TRACKER.csv` a `in_progress` al iniciar. Cambia a `done` solo si los entregables y el resultado exigido están respaldados por evidencia reproducible.
-- Si una integración externa requiere credenciales o coste, ejecútala en un entorno desechable y conserva el modo local con fixtures propios.
+- **Required result:** At least 100 events processed with one business effect per event and a documented recovery timeline.
+- Set `../../TRACKER.csv` to `in_progress` when you start. Change it to `done` only when reproducible evidence supports the deliverables and required result.
+- If an external integration requires credentials or incurs cost, run it in a disposable environment and retain a local mode with the app’s own fixtures.
 
-[App](README.md) · [Orden general](../../WORKFLOW.md) · [Hito global](../../milestones/05-recovery-and-governance.md)
+[App](README.md) · [General sequence](../../WORKFLOW.md) · [Global milestone](../../milestones/05-recovery-and-governance.md)

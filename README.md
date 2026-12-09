@@ -1,17 +1,17 @@
 # Principal Accelerator Lab
 
-Ejercicios prácticos de TypeScript/Node.js para desarrollar criterio de Principal Engineer, junto con aplicaciones independientes para aplicar lo aprendido.
+Practical TypeScript/Node.js exercises for developing Principal Engineer judgment, with independent applications for applying what you learn.
 
-## Estructura
+## Structure
 
-- [Ejercicios](exercises/README.md): 150 laboratorios en tres categorías y nueve capstones de integración.
-- [Apps](apps/README.md): 15 aplicaciones independientes organizadas en cinco hitos.
+- [Exercises](exercises/README.md): 150 labs in three categories and nine integration capstones.
+- [Apps](apps/README.md): 15 independent applications organized into five milestones.
 
-Los ejercicios se distribuyen entre [DevOps y Platform](exercises/01-principal-devops-platform-cicd/README.md), [Frontend Architecture](exercises/02-principal-frontend-architecture/README.md) y [AI Systems y LLMOps](exercises/03-principal-ai-systems-llmops/README.md). Cada categoría tiene su propio tracker, pruebas y comandos de ejecución.
+The exercises cover [DevOps and Platform](exercises/01-principal-devops-platform-cicd/README.md), [Frontend Architecture](exercises/02-principal-frontend-architecture/README.md), and [AI Systems and LLMOps](exercises/03-principal-ai-systems-llmops/README.md). Each category has its own tracker, tests, and run commands.
 
-## Comenzar
+## Getting started
 
-Con Node.js 22.18+ y npm, desde la raíz del repositorio:
+With Node.js 22.18+ and npm, run from the repository root:
 
 ```bash
 npm ci
@@ -23,4 +23,4 @@ npm run lab:devops -- 001
 npm run benchmark:001
 ```
 
-Lee el `README.md` y el `SPEC.md` de cada ejercicio antes de comenzar. Registra los resultados y la evidencia en el tracker correspondiente. Las apps tienen sus propias guías `BUILD.md` y pueden iniciarse desde sus carpetas con `npm start`.
+Read each exercise's `README.md` and `SPEC.md` before starting. Record results and evidence in the corresponding tracker. Apps have their own `BUILD.md` guides and can be started from their directories with `npm start`.
