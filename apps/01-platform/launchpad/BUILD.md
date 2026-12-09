@@ -1,25 +1,25 @@
-# Cómo construir Launchpad
+# How to build Launchpad
 
-**Hito 01 · Estado actual: scaffolded.** Estas instrucciones describen trabajo pendiente; el servidor inicial solo expone / y /health.
+**Milestone 01 · Current status: scaffolded.** These instructions describe remaining work; the initial server exposes only / and /health.
 
-## Preparación
+## Preparation
 
-1. Lee el README de esta app y los ejercicios de apoyo en el orden listado. Ejecuta el baseline de cada ejercicio antes de llevar su mecanismo a la app.
-2. Desde esta carpeta ejecuta `npm run check` y `npm start`. En otra terminal consulta `http://localhost:3201/health`. Crea `fixtures/` y `evidence/` dentro de esta app; no importes código ni datos de otra app.
-3. Anota en `evidence/plan.md` responsables, versiones de contrato, límites de confianza y presupuestos de corrección, latencia y coste/calidad aplicables. Define la ventana de observación antes de medir.
+1. Read this app’s README and the supporting exercises in the listed order. Run each exercise baseline before applying its mechanism to the app.
+2. From this directory, run `npm run check` and `npm start`. In another terminal, request `http://localhost:3201/health`. Create `fixtures/` and `evidence/` inside this app; do not import code or data from another app.
+3. Record owners, contract versions, trust boundaries, and applicable correctness, latency, and cost/quality budgets in `evidence/plan.md`. Define the observation window before measuring.
 
-## Orden de implementación
+## Implementation order
 
-1. **Contrato y casos.** Define ServiceRequest, Owner y TemplateVersion; registra dos equipos y contratos v1/v2 en fixtures propios.
-2. **Primera función usable.** Implementa catálogo y generación de manifiestos con vista previa, apply explícito y detección de drift.
-3. **Herramientas y pruebas.** Incorpora Backstage y un template reproducible; documenta propietario de cada campo y el comando de provisión.
-4. **Fallo y recuperación.** Rechaza propietario desconocido y cambio manual de campo administrado; corrige la entrada y aprovisiona sin alterar al otro equipo.
-5. **Verificación final.** Ejecuta desde un estado limpio el caso correcto, el fallo y la recuperación con la misma entrada. Guarda comandos, versiones, salidas, métricas y una decisión técnica en `evidence/`. Completa los tres entregables del README.
+1. **Contracts and cases.** Define ServiceRequest, Owner, and TemplateVersion; register two teams and v1/v2 contracts in the app’s own fixtures.
+2. **First usable feature.** Implement a catalog and manifest generation with preview, explicit apply, and drift detection.
+3. **Tools and tests.** Add Backstage and a reproducible template; document who owns each field and the provisioning command.
+4. **Failure and recovery.** Reject an unknown owner and a manual change to a managed field; correct the input and provision without affecting the other team.
+5. **Final verification.** From a clean state, run the successful case, failure, and recovery with the same input. Save commands, versions, outputs, metrics, and a technical decision in `evidence/`. Complete all three README deliverables.
 
-## Cierre
+## Completion
 
-- **Resultado exigido:** Two independent service records, drift detection and a repeatable self-service command.
-- Actualiza `../../TRACKER.csv` a `in_progress` al iniciar. Cambia a `done` solo si los entregables y el resultado exigido están respaldados por evidencia reproducible.
-- Si una integración externa requiere credenciales o coste, ejecútala en un entorno desechable y conserva el modo local con fixtures propios.
+- **Required result:** Two independent service records, drift detection and a repeatable self-service command.
+- Set `../../TRACKER.csv` to `in_progress` when you start. Change it to `done` only when reproducible evidence supports the deliverables and required result.
+- If an external integration requires credentials or incurs cost, run it in a disposable environment and retain a local mode with the app’s own fixtures.
 
-[App](README.md) · [Orden general](../../WORKFLOW.md) · [Hito global](../../milestones/01-foundations.md)
+[App](README.md) · [General sequence](../../WORKFLOW.md) · [Global milestone](../../milestones/01-foundations.md)

@@ -1,25 +1,25 @@
-# Cómo construir Agent Desk
+# How to build Agent Desk
 
-**Hito 02 · Estado actual: scaffolded.** Estas instrucciones describen trabajo pendiente; el servidor inicial solo expone / y /health.
+**Milestone 02 · Current status: scaffolded.** These instructions describe remaining work; the initial server exposes only / and /health.
 
-## Preparación
+## Preparation
 
-1. Lee el README de esta app y los ejercicios de apoyo en el orden listado. Ejecuta el baseline de cada ejercicio antes de llevar su mecanismo a la app.
-2. Desde esta carpeta ejecuta `npm run check` y `npm start`. En otra terminal consulta `http://localhost:3302/health`. Crea `fixtures/` y `evidence/` dentro de esta app; no importes código ni datos de otra app.
-3. Anota en `evidence/plan.md` responsables, versiones de contrato, límites de confianza y presupuestos de corrección, latencia y coste/calidad aplicables. Define la ventana de observación antes de medir.
+1. Read this app’s README and the supporting exercises in the listed order. Run each exercise baseline before applying its mechanism to the app.
+2. From this directory, run `npm run check` and `npm start`. In another terminal, request `http://localhost:3302/health`. Create `fixtures/` and `evidence/` inside this app; do not import code or data from another app.
+3. Record owners, contract versions, trust boundaries, and applicable correctness, latency, and cost/quality budgets in `evidence/plan.md`. Define the observation window before measuring.
 
-## Orden de implementación
+## Implementation order
 
-1. **Contrato y casos.** Define Task, ToolCall, Approval y límites de tiempo/coste; crea actores con permisos distintos y herramientas grabadas.
-2. **Primera función usable.** Implementa un flujo acotado que expone una herramienta MCP y pausa una acción sensible hasta recibir aprobación.
-3. **Herramientas y pruebas.** Registra llamadas, identidad, argumentos, decisión y efecto; prueba cancelación, reintentos e idempotencia.
-4. **Fallo y recuperación.** Pide un privilegio extra desde el modelo y usa una aprobación caducada; deniega ambos y completa una tarea nueva autorizada.
-5. **Verificación final.** Ejecuta desde un estado limpio el caso correcto, el fallo y la recuperación con la misma entrada. Guarda comandos, versiones, salidas, métricas y una decisión técnica en `evidence/`. Completa los tres entregables del README.
+1. **Contracts and cases.** Define Task, ToolCall, Approval, and time/cost limits; create actors with different permissions and recorded tools.
+2. **First usable feature.** Implement a bounded workflow that exposes an MCP tool and pauses a sensitive action until approval arrives.
+3. **Tools and tests.** Log calls, identity, arguments, decisions, and effects; test cancellation, retries, and idempotency.
+4. **Failure and recovery.** Request an extra privilege from the model and use an expired approval; deny both and complete a new authorized task.
+5. **Final verification.** From a clean state, run the successful case, failure, and recovery with the same input. Save commands, versions, outputs, metrics, and a technical decision in `evidence/`. Complete all three README deliverables.
 
-## Cierre
+## Completion
 
-- **Resultado exigido:** Trace, approval record and tool audit show no unauthorized effect.
-- Actualiza `../../TRACKER.csv` a `in_progress` al iniciar. Cambia a `done` solo si los entregables y el resultado exigido están respaldados por evidencia reproducible.
-- Si una integración externa requiere credenciales o coste, ejecútala en un entorno desechable y conserva el modo local con fixtures propios.
+- **Required result:** Trace, approval record and tool audit show no unauthorized effect.
+- Set `../../TRACKER.csv` to `in_progress` when you start. Change it to `done` only when reproducible evidence supports the deliverables and required result.
+- If an external integration requires credentials or incurs cost, run it in a disposable environment and retain a local mode with the app’s own fixtures.
 
-[App](README.md) · [Orden general](../../WORKFLOW.md) · [Hito global](../../milestones/02-contracts-and-control.md)
+[App](README.md) · [General sequence](../../WORKFLOW.md) · [Global milestone](../../milestones/02-contracts-and-control.md)

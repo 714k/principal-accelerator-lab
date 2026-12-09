@@ -1,25 +1,25 @@
-# Cómo construir Operations Workspace
+# How to build Operations Workspace
 
-**Hito 04 · Estado actual: scaffolded.** Estas instrucciones describen trabajo pendiente; el servidor inicial solo expone / y /health.
+**Milestone 04 · Current status: scaffolded.** These instructions describe remaining work; the initial server exposes only / and /health.
 
-## Preparación
+## Preparation
 
-1. Lee el README de esta app y los ejercicios de apoyo en el orden listado. Ejecuta el baseline de cada ejercicio antes de llevar su mecanismo a la app.
-2. Desde esta carpeta ejecuta `npm run check` y `npm start`. En otra terminal consulta `http://localhost:3104/health`. Crea `fixtures/` y `evidence/` dentro de esta app; no importes código ni datos de otra app.
-3. Anota en `evidence/plan.md` responsables, versiones de contrato, límites de confianza y presupuestos de corrección, latencia y coste/calidad aplicables. Define la ventana de observación antes de medir.
+1. Read this app’s README and the supporting exercises in the listed order. Run each exercise baseline before applying its mechanism to the app.
+2. From this directory, run `npm run check` and `npm start`. In another terminal, request `http://localhost:3104/health`. Create `fixtures/` and `evidence/` inside this app; do not import code or data from another app.
+3. Record owners, contract versions, trust boundaries, and applicable correctness, latency, and cost/quality budgets in `evidence/plan.md`. Define the observation window before measuring.
 
-## Orden de implementación
+## Implementation order
 
-1. **Contrato y casos.** Define Case, SearchFilter y Draft con propietario; prepara al menos mil casos locales y dos cuentas de prueba.
-2. **Primera función usable.** Implementa tabla paginada, búsqueda con cancelación de solicitudes anteriores y formulario con borrador persistente.
-3. **Herramientas y pruebas.** Añade pruebas con Playwright de teclado, tabla, búsqueda, desconexión y conflicto entre pestañas.
-4. **Fallo y recuperación.** Haz llegar una respuesta de búsqueda vieja después de una nueva y provoca un conflicto offline; conserva la respuesta vigente y reconcilia el borrador una sola vez.
-5. **Verificación final.** Ejecuta desde un estado limpio el caso correcto, el fallo y la recuperación con la misma entrada. Guarda comandos, versiones, salidas, métricas y una decisión técnica en `evidence/`. Completa los tres entregables del README.
+1. **Contracts and cases.** Define Case, SearchFilter, and Draft with an owner; prepare at least one thousand local cases and two test accounts.
+2. **First usable feature.** Implement a paginated table, search that cancels older requests, and a form with a persistent draft.
+3. **Tools and tests.** Add Playwright tests for keyboard use, tables, search, disconnection, and conflicts between tabs.
+4. **Failure and recovery.** Deliver an old search response after a newer one and trigger an offline conflict; retain the current result and reconcile the draft exactly once.
+5. **Final verification.** From a clean state, run the successful case, failure, and recovery with the same input. Save commands, versions, outputs, metrics, and a technical decision in `evidence/`. Complete all three README deliverables.
 
-## Cierre
+## Completion
 
-- **Resultado exigido:** No stale overwrite, duplicate row or lost draft across the failure and recovery run.
-- Actualiza `../../TRACKER.csv` a `in_progress` al iniciar. Cambia a `done` solo si los entregables y el resultado exigido están respaldados por evidencia reproducible.
-- Si una integración externa requiere credenciales o coste, ejecútala en un entorno desechable y conserva el modo local con fixtures propios.
+- **Required result:** No stale overwrite, duplicate row or lost draft across the failure and recovery run.
+- Set `../../TRACKER.csv` to `in_progress` when you start. Change it to `done` only when reproducible evidence supports the deliverables and required result.
+- If an external integration requires credentials or incurs cost, run it in a disposable environment and retain a local mode with the app’s own fixtures.
 
-[App](README.md) · [Orden general](../../WORKFLOW.md) · [Hito global](../../milestones/04-retrieval-and-isolation.md)
+[App](README.md) · [General sequence](../../WORKFLOW.md) · [Global milestone](../../milestones/04-retrieval-and-isolation.md)

@@ -12,7 +12,7 @@ export const scenarios = [
           save: "Save",
         },
         es: {
-          save: "Guardar",
+          save: "Save for ES",
         },
         ar: {},
       },
@@ -33,7 +33,7 @@ export const scenarios = [
           save: "Save",
         },
         es: {
-          save: "Guardar",
+          save: "Save for ES",
         },
         ar: {},
       },
@@ -50,12 +50,12 @@ export const scenarios = [
           save: "Save",
         },
         ar: {
-          save: "حفظ",
+          save: "Save for AR",
         },
       },
     },
     expected: {
-      text: "حفظ",
+      text: "Save for AR",
       fallback: false,
       direction: "rtl",
     },
@@ -70,7 +70,7 @@ export const scenarios = [
           save: "Save",
         },
         es: {
-          save: "Guardar",
+          save: "Save for ES",
         },
         ar: {},
       },
