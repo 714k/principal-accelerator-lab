@@ -7,8 +7,8 @@
   },
   "scripts": {
     "setup": "npm --prefix 01-principal-devops-platform-cicd ci && npm --prefix 02-principal-frontend-architecture ci && npm --prefix 03-principal-ai-systems-llmops ci",
-    "validate": "node scripts/verify-catalog.mjs && node 04-staff-stack-capstones/scripts/capstones.mjs",
-    "check": "npm --prefix 01-principal-devops-platform-cicd run check && npm --prefix 02-principal-frontend-architecture run check && npm --prefix 03-principal-ai-systems-llmops run check",
+    "validate": "node scripts/verify-catalog.mjs && node 04-staff-stack-capstones/scripts/capstones.mjs && node apps/scripts/catalog.ts",
+    "check": "npm --prefix 01-principal-devops-platform-cicd run check && npm --prefix 02-principal-frontend-architecture run check && npm --prefix 03-principal-ai-systems-llmops run check && node apps/scripts/catalog.ts --check",
     "test": "node --test shared/scenarios.test.ts && npm --prefix 01-principal-devops-platform-cicd test && npm --prefix 02-principal-frontend-architecture test && npm --prefix 03-principal-ai-systems-llmops test",
     "lab": "npm --prefix 01-principal-devops-platform-cicd run lab && npm --prefix 02-principal-frontend-architecture run lab && npm --prefix 03-principal-ai-systems-llmops run lab"
   }

@@ -9,6 +9,8 @@ Practical exercises to develop **Principal Engineer** judgment in shared platfor
 | Python | 150: 50 per category | [Index](python/README.md) · [Tracker](python/TRACKER.csv) |
 | TypeScript / Node.js | 159: 50 per category plus 9 integration capstones | [Index and trackers](typescript-nodejs/README.md) |
 
+The TypeScript/Node.js track also has [15 independent app scaffolds and five milestones](typescript-nodejs/apps/README.md) for applying the exercises across Staff, Platform and AI Product Engineering.
+
 ```text
 python/
   README.md

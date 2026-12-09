@@ -1,0 +1,13 @@
+{
+  "name": "@principal-lab/staff-operations-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "check": "node --check src/server.ts"
+  }
+}
