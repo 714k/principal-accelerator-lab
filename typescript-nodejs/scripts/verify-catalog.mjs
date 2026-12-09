@@ -56,6 +56,7 @@ async function tracker(path, expected, prefix) {
 
 let exercises = 0,
   fixtures = 0;
+let practicumText = "";
 for (const area of areas) {
   const directory = join(track, area);
   const names = (await readdir(directory, { withFileTypes: true }))
@@ -74,6 +75,22 @@ for (const area of areas) {
     ])
       await exists(join(directory, name, file));
     const exerciseReadme = await readFile(join(directory, name, "README.md"), "utf8");
+    const exerciseSpec = await readFile(join(directory, name, "SPEC.md"), "utf8");
+    const practicum = area === areas[0] ? "Platform tool practicum" : "Tool practicum";
+    assert.ok(
+      exerciseReadme.includes(`## ${practicum}\n`),
+      `${name}: missing ${practicum} in README`,
+    );
+    practicumText += exerciseReadme.split(`## ${practicum}\n`)[1].split("\n## Files and")[0] + "\n";
+    assert.ok(
+      new RegExp(`^## (?:\\d+\\. )?${practicum}$`, "m").test(exerciseSpec),
+      `${name}: missing ${practicum} in SPEC`,
+    );
+    assert.equal(
+      (exerciseSpec.match(new RegExp(`^\\| ${practicum}:.*\\| (?:open|in_progress|done) \\|$`, "gm")) ?? []).length,
+      1,
+      `${name}: expected one practicum acceptance row`,
+    );
     for (const heading of ["Stack", "Tools"]) {
       const matches = exerciseReadme.match(new RegExp(`^## ${heading}$`, "gm")) ?? [];
       assert.equal(matches.length, 1, `${name}: expected one ${heading} section`);
@@ -100,6 +117,20 @@ for (const area of areas) {
     exercises++;
   }
   await tracker(join(directory, "TRACKER.csv"), 50, "typescript-nodejs");
+}
+const coverage = JSON.parse(await readFile(join(track, "tool-coverage.json"), "utf8"));
+const capstoneTools = JSON.parse(
+  await readFile(join(track, "04-staff-stack-capstones", "required-tools.json"), "utf8"),
+);
+const namedTools = Object.values(coverage).filter(Array.isArray).flat();
+assert.equal(new Set(namedTools).size, namedTools.length, "Duplicate tool coverage name");
+const catalogText = `${practicumText}\n${Object.values(capstoneTools).flat().join("\n")}`;
+for (const tool of namedTools) {
+  const escaped = tool.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.ok(
+    new RegExp(`(^|[^A-Za-z0-9])${escaped}($|[^A-Za-z0-9])`, "im").test(catalogText),
+    `Missing tool coverage: ${tool}`,
+  );
 }
 await tracker(join(root, "python", "TRACKER.csv"), 150, "python");
 
@@ -134,5 +165,5 @@ for (const file of await markdown(root)) {
   );
 }
 console.log(
-  `Validated ${exercises} TypeScript exercises, ${fixtures} new scenario fixtures, 300 tracker rows, ${links} local links and ${commands} setup paths.`,
+  `Validated ${exercises} TypeScript exercises, ${namedTools.length} named tools, ${fixtures} new scenario fixtures, 300 tracker rows, ${links} local links and ${commands} setup paths.`,
 );

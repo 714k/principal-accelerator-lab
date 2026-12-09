@@ -32,10 +32,12 @@ The demonstration prints these modeled results; `npm test -- 036` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** Kyverno or OPA Gatekeeper.
 - **Applied:** node:http admission endpoint.
 
 ## Tools
 
+- **Additional tools:** Kyverno or OPA Gatekeeper.
 - **Hands-on tools:** node:http admission endpoint.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 036`, `npm test -- 036`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 036` should finish 
 - **Build:** Implement a local HTTP admission endpoint with timeout and malformed-response tests.
 - **Practice with:** node:http admission endpoint. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** Kyverno or OPA Gatekeeper.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Apply admission policy to a valid workload, reject a privileged or unsigned one and demonstrate a corrected deployment.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

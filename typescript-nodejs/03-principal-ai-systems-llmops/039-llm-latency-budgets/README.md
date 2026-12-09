@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 039` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** OpenTelemetry and Grafana.
 - **Applied:** OpenTelemetry stage timing.
 
 ## Tools
 
+- **Additional tools:** OpenTelemetry and Grafana.
 - **Hands-on tools:** OpenTelemetry stage timing.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 039`, `npm test -- 039`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 039` should finish 
 - **Build:** Instrument actual stage latency with monotonic clocks and distinguish TTFT from completion latency.
 - **Practice with:** OpenTelemetry stage timing. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** OpenTelemetry and Grafana.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Measure retrieval, model and postprocessing latency separately, inject a slow stage and show which budget caused the request failure.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

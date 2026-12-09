@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 004` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** Kubernetes, kubectl and RBAC.
 - **Applied:** AbortController and node:test.
 
 ## Tools
 
+- **Additional platform tools:** Kubernetes, kubectl and RBAC.
 - **Hands-on tools:** AbortController and node:test.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 004`, `npm test -- 004`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 004` should finish 
 - **Build:** Wrap each acquired lease in `try/finally` around an asynchronous operation. Inject an operation failure and show that resources are released.
 - **Practice with:** AbortController and node:test. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate.
+- **Tools to operate:** Kubernetes, kubectl and RBAC.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Create two namespaces in a disposable local Kubernetes cluster such as kind, with a ServiceAccount, Role/RoleBinding, ResourceQuota and LimitRange for each tenant.
+2. Use `kubectl auth can-i` and a real create request to show that Checkout cannot modify Billing resources. Trigger an over-quota rejection and a permitted request under the quota.
+3. Delete the test resources and repeat the allowed request. Map the authenticated ServiceAccount to the tenant rather than accepting a tenant name from the request body.
 
 ## Files and prerequisites
 

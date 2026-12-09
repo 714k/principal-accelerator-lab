@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 049` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** Nx, Vite and developer workflow metrics.
 - **Applied:** Node.js/npm toolchain reports.
 
 ## Tools
 
+- **Additional tools:** Nx, Vite and developer workflow metrics.
 - **Hands-on tools:** Node.js/npm toolchain reports.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 049`, `npm test -- 049`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,15 @@ The demonstration prints these modeled results; `npm test -- 049` should finish 
 - **Build:** Check actual runtime/toolchain versions from generated environment reports and capture setup/build latency.
 - **Practice with:** Node.js/npm toolchain reports. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** Nx, Vite and developer workflow metrics.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Measure clean and incremental build times for two teams, inject a broken cache and prove the fallback build remains correct.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

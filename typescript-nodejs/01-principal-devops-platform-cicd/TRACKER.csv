@@ -1,5 +1,5 @@
 area,track,number,path,slug,title,status,evidence
-01-principal-devops-platform-cicd,typescript-nodejs,001,typescript-nodejs/01-principal-devops-platform-cicd/001-internal-platform-as-a-product,internal-platform-as-a-product,Internal platform as a product,done,
+01-principal-devops-platform-cicd,typescript-nodejs,001,typescript-nodejs/01-principal-devops-platform-cicd/001-internal-platform-as-a-product,internal-platform-as-a-product,Internal platform as a product,in_progress,
 01-principal-devops-platform-cicd,typescript-nodejs,002,typescript-nodejs/01-principal-devops-platform-cicd/002-multi-team-golden-paths,multi-team-golden-paths,Multi-team golden paths,pending,
 01-principal-devops-platform-cicd,typescript-nodejs,003,typescript-nodejs/01-principal-devops-platform-cicd/003-platform-contracts-and-apis,platform-contracts-and-apis,Platform contracts and APIs,pending,
 01-principal-devops-platform-cicd,typescript-nodejs,004,typescript-nodejs/01-principal-devops-platform-cicd/004-tenancy-and-isolation,tenancy-and-isolation,Tenancy and isolation model,pending,

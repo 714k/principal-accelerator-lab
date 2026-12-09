@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 003` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** Playwright and browser developer tools.
 - **Applied:** Playwright shell integration.
 
 ## Tools
 
+- **Additional tools:** Playwright and browser developer tools.
 - **Hands-on tools:** Playwright shell integration.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 003`, `npm test -- 003`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 003` should finish 
 - **Build:** Add a version-negotiating shell adapter and integration tests between two independently versioned modules.
 - **Practice with:** Playwright shell integration. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Basic to intermediate.
+- **Tools to operate:** Playwright and browser developer tools.
+- **Completion rule:** This is required in addition to the supplied TypeScript exercises. Record tool versions, commands, success, an injected failure and recovery under `evidence/`; link the observations and one design trade-off in [SPEC.md](SPEC.md). Keep any external account or provider use in an isolated sandbox.
+
+1. Wire the version-negotiating shell to two real browser modules. Use Playwright to test navigation, unknown events and a blocked unsafe destination; capture browser console/network evidence and recover with a compatible module version.
+2. Record the actual outputs, a failing boundary and a recovery run. Add an automated assertion for the boundary and compare the result with the predeclared correctness, latency and cost budgets where applicable.
 
 ## Files and setup
 

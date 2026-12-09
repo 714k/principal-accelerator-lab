@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 006` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** PostgreSQL and OpenFeature.
 - **Applied:** SQL exposure logs and experiment analysis.
 
 ## Tools
 
+- **Additional tools:** PostgreSQL and OpenFeature.
 - **Hands-on tools:** SQL exposure logs and experiment analysis.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 006`, `npm test -- 006`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 006` should finish 
 - **Build:** Add stable randomized assignment, exposure logging and minimum sample/confidence checks.
 - **Practice with:** SQL exposure logs and experiment analysis. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Intermediate.
+- **Tools to operate:** PostgreSQL and OpenFeature.
+- **Completion rule:** This is required in addition to the supplied TypeScript exercises. Record tool versions, commands, success, an injected failure and recovery under `evidence/`; link the observations and one design trade-off in [SPEC.md](SPEC.md). Keep any external account or provider use in an isolated sandbox.
+
+1. Assign a stable experiment variant with OpenFeature and log exposure and outcomes in PostgreSQL. Analyze repeated users and missing labels; revoke the flag when a variant harms the Support cohort.
+2. Record the actual outputs, a failing boundary and a recovery run. Add an automated assertion for the boundary and compare the result with the predeclared correctness, latency and cost budgets where applicable.
 
 ## Files and setup
 

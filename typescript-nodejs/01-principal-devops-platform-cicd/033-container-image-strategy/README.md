@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 033` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** Docker BuildKit and Trivy.
 - **Applied:** Docker multi-stage builds.
 
 ## Tools
 
+- **Additional tools:** Docker BuildKit and Trivy.
 - **Hands-on tools:** Docker multi-stage builds.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 033`, `npm test -- 033`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,15 @@ The demonstration prints these modeled results; `npm test -- 033` should finish 
 - **Build:** Build a real multi-stage Node image with a non-root runtime and an exact verified base digest.
 - **Practice with:** Docker multi-stage builds. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** Docker BuildKit and Trivy.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Build a minimal multi-stage image, scan it, reject a vulnerable or oversized variant and compare digests after correction.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** This in-process accounting model does not enforce OS, container or Kubernetes isolation. It has no authentication, network policy or distributed quota coordinator.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Intermediate. **Tools:** Kubernetes, kubectl and RBAC. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Cross-namespace and over-quota operations are denied; a valid tenant operation succeeds after cleanup, with actual API responses recorded. | pending | pending | open |
 | At capacity, reject excess work without changing either tenant's usage; Billing retains its full reservation under Checkout overload. | pending | pending | open |
 | Deny cross-tenant acquisition and release; record the rejected actor and target without modifying the lease. | pending | pending | open |
 | After exceptions, expiration and repeated release, usage is never negative and returns to zero; each lease is reclaimed once. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 004` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

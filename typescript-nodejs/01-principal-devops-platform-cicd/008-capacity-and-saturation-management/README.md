@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 008` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** Prometheus and Grafana.
 - **Applied:** queue simulation and measured counters.
 
 ## Tools
 
+- **Additional platform tools:** Prometheus and Grafana.
 - **Hands-on tools:** queue simulation and measured counters.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 008`, `npm test -- 008`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 008` should finish 
 - **Build:** Add a ten-tick queue model with arrivals, granted work, bounded backlog and explicit dropped work. Model a three-tick correlated spike followed by recovery.
 - **Practice with:** queue simulation and measured counters. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** Prometheus and Grafana.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Expose real queue depth, admitted work, dropped work and per-tenant saturation metrics from an executable wrapper around the capacity model. Scrape it with Prometheus and build a Grafana dashboard.
+2. Run steady traffic, a correlated spike and recovery. Set backlog and recovery budgets before the run and capture query results for both tenants.
+3. Compare fixed reservations with weighted allocation using the same input. Explain metric cardinality and show that a tenant with zero demand does not receive phantom work.
 
 ## Files and prerequisites
 

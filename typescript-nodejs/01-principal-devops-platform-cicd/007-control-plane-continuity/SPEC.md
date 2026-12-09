@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The starter is an in-memory model; `serve()` returns a modeled status and does not contact a running workload. A process restart loses its state until the persistence extension is implemented.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Intermediate → advanced. **Tools:** Kubernetes, Kustomize and Argo CD. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Both consumers remain available during controller loss; stale desired state is rejected and reconciliation restores the intended generation. | pending | pending | open |
 | Crash after zero and one updates; recovery converges to the desired state without duplicate applied updates. | pending | pending | open |
 | During a fixed ten-second local controller outage, collect at least 100 probes per consumer with zero failed responses from the data plane. | pending | pending | open |
 | Reject stale generations without mutation; a malformed desired revision must not partially update either service. | pending | pending | open |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 007` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

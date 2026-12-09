@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 006` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** PostgreSQL, pg_dump/pg_restore and Docker Compose.
 - **Applied:** Node.js fs and crypto APIs.
 
 ## Tools
 
+- **Additional platform tools:** PostgreSQL, pg_dump/pg_restore and Docker Compose.
 - **Hands-on tools:** Node.js fs and crypto APIs.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 006`, `npm test -- 006`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 006` should finish 
 - **Build:** Write separate primary and recovery adapters. Remove access to the primary adapter before restoration and prove recovery uses only the snapshot and independent recovery credentials.
 - **Practice with:** Node.js fs and crypto APIs. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate.
+- **Tools to operate:** PostgreSQL, pg_dump/pg_restore and Docker Compose.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Run independent primary and recovery PostgreSQL containers with Docker Compose. Seed two consumer records and make a versioned backup with `pg_dump` plus a checksum manifest.
+2. Stop or disconnect the primary before restoring into the recovery database with `pg_restore`. Prove the recovery credentials cannot read the primary and compare record counts and digests.
+3. Corrupt a copy of the backup and show that verification stops before replacement. Restore the valid backup, probe both consumers, and record measured recovery time and data loss.
 
 ## Files and prerequisites
 

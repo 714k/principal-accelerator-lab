@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 006` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** Nx and TypeScript compiler API.
 - **Applied:** TypeScript compiler API.
 
 ## Tools
 
+- **Additional tools:** Nx and TypeScript compiler API.
 - **Hands-on tools:** TypeScript compiler API.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 006`, `npm test -- 006`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,15 @@ The demonstration prints these modeled results; `npm test -- 006` should finish 
 - **Build:** Parse real TypeScript source with the compiler API and resolve aliases before enforcing ownership boundaries.
 - **Practice with:** TypeScript compiler API. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Intermediate.
+- **Tools to operate:** Nx and TypeScript compiler API.
+- **Completion rule:** This is required in addition to the supplied TypeScript exercises. Record tool versions, commands, success, an injected failure and recovery under `evidence/`; link the observations and one design trade-off in [SPEC.md](SPEC.md). Keep any external account or provider use in an isolated sandbox.
+
+1. Model the monorepo with Nx projects and ownership tags. Run affected-project and dependency-graph checks after a scoped change; add a TypeScript compiler API rule for alias and re-export imports that cross an ownership boundary.
+2. Record the actual outputs, a failing boundary and a recovery run. Add an automated assertion for the boundary and compare the result with the predeclared correctness, latency and cost budgets where applicable.
 
 ## Files and setup
 

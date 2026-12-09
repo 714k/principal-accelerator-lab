@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 023` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** iframe sandbox and Playwright.
 - **Applied:** iframe sandbox and Playwright.
 
 ## Tools
 
+- **Additional tools:** iframe sandbox and Playwright.
 - **Hands-on tools:** iframe sandbox and Playwright.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 023`, `npm test -- 023`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 023` should finish 
 - **Build:** Implement an opaque-origin iframe and verify DOM/storage separation using synthetic markers.
 - **Practice with:** iframe sandbox and Playwright. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** iframe sandbox and Playwright.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Load a third-party widget with restricted permissions, attempt top-level navigation and cross-origin access, and verify the host stays usable.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

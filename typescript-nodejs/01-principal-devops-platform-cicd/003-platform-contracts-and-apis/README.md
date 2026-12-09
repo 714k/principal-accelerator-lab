@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 003` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** OpenAPI and contract tests; API gateway.
 - **Applied:** node:http and contract tests.
 
 ## Tools
 
+- **Additional platform tools:** OpenAPI and contract tests; API gateway.
 - **Hands-on tools:** node:http and contract tests.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 003`, `npm test -- 003`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,17 @@ The demonstration prints these modeled results; `npm test -- 003` should finish 
 - **Build:** Expose the provider through a local `node:http` server with `/v1/queues` and `/v2/queues`. Use an ephemeral port in tests and always close the server.
 - **Practice with:** node:http and contract tests. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Basic → intermediate.
+- **Tools to operate:** OpenAPI and contract tests; API gateway.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Write an OpenAPI document for `/v1/queues` and `/v2/queues`, including request, response and error schemas. Serve it alongside the local `node:http` adapter.
+2. Validate the document and execute both consumer fixtures against the running API with a contract test runner such as Pact or Schemathesis. Include an unknown field and a v2-only consumer requirement as failures.
+3. Show the safe release sequence and the provider rollback gate; record the exact schema diff and test result that blocks an unsafe rollback.
+4. Put the two HTTP versions behind a local API gateway, reject an unauthenticated request and verify the gateway preserves the provider contract after recovery.
 
 ## Files and prerequisites
 

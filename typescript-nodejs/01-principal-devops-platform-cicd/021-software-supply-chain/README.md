@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 021` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** Syft, Cosign and a container registry; Sigstore verification; software composition analysis (SCA).
 - **Applied:** Syft SBOM and Cosign signatures.
 
 ## Tools
 
+- **Additional tools:** Syft, Cosign and a container registry; Sigstore verification; software composition analysis (SCA).
 - **Hands-on tools:** Syft SBOM and Cosign signatures.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 021`, `npm test -- 021`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,17 @@ The demonstration prints these modeled results; `npm test -- 021` should finish 
 - **Build:** Bind the SBOM and provenance digests into the signed manifest and verify all references.
 - **Practice with:** Syft SBOM and Cosign signatures. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** Syft, Cosign and a container registry; Sigstore verification; software composition analysis (SCA).
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Generate an SBOM, sign an image digest, reject a tampered image and verify the accepted artifact by digest before deployment.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
+3. Verify the Cosign signature against Sigstore identity evidence, tamper with the image digest and show admission rejects the altered artifact.
+4. Run an SCA scan against the built dependency graph, inject a known vulnerable package and block the image even when its signature is valid.
 
 ## Files and setup
 

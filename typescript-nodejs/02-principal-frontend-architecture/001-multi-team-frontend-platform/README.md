@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 001` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** Vite and npm workspaces; VS Code debugger and ESLint.
 - **Applied:** Node.js ESM modules and manifests.
 
 ## Tools
 
+- **Additional tools:** Vite and npm workspaces; VS Code debugger and ESLint.
 - **Hands-on tools:** Node.js ESM modules and manifests.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 001`, `npm test -- 001`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,16 @@ The demonstration prints these modeled results; `npm test -- 001` should finish 
 - **Build:** Generate real manifest files and validate runtime entry exports from two small Node-built modules.
 - **Practice with:** Node.js ESM modules and manifests. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Basic.
+- **Tools to operate:** Vite and npm workspaces; VS Code debugger and ESLint.
+- **Completion rule:** This is required in addition to the supplied TypeScript exercises. Record tool versions, commands, success, an injected failure and recovery under `evidence/`; link the observations and one design trade-off in [SPEC.md](SPEC.md). Keep any external account or provider use in an isolated sandbox.
+
+1. Build Checkout and Billing from separate workspace packages with Vite. Emit and validate the shared versioned manifest; reject an unknown contract before replacing the last healthy build.
+2. Record the actual outputs, a failing boundary and a recovery run. Add an automated assertion for the boundary and compare the result with the predeclared correctness, latency and cost budgets where applicable.
+3. Set a breakpoint at manifest validation in VS Code, inspect a rejected contract without changing state, and use ESLint to fail and correct an unsafe rule violation.
 
 ## Files and setup
 

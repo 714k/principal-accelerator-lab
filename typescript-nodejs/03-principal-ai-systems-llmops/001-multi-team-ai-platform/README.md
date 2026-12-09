@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 001` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** AI product contracts, retrieval, evaluation and tool boundaries.
+- **Tool practicum:** PostgreSQL and Docker Compose.
 - **Applied:** PostgreSQL token reservations.
 
 ## Tools
 
+- **Additional tools:** PostgreSQL and Docker Compose.
 - **Hands-on tools:** PostgreSQL token reservations.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 001`, `npm test -- 001`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -47,6 +49,15 @@ The demonstration prints these modeled results; `npm test -- 001` should finish 
 - **Build:** Add atomic token reservations with settlement/refund after provider completion or cancellation.
 - **Practice with:** PostgreSQL token reservations. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Basic.
+- **Tools to operate:** PostgreSQL and Docker Compose.
+- **Completion rule:** This is required in addition to the supplied TypeScript exercises. Record tool versions, commands, success, an injected failure and recovery under `evidence/`; link the observations and one design trade-off in [SPEC.md](SPEC.md). Keep any external account or provider use in an isolated sandbox.
+
+1. Run PostgreSQL locally with Docker Compose. Implement atomic per-team token reservation, settlement and refund in a transaction; test concurrent Support and Sales requests and a cancelled provider call.
+2. Record the actual outputs, a failing boundary and a recovery run. Add an automated assertion for the boundary and compare the result with the predeclared correctness, latency and cost budgets where applicable.
 
 ## Files and setup
 

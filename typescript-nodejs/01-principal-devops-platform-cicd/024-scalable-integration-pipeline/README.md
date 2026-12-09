@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 024` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** GitHub Actions and Docker Compose; GitLab CI.
 - **Applied:** GitHub Actions and child-process tests.
 
 ## Tools
 
+- **Additional tools:** GitHub Actions and Docker Compose; GitLab CI.
 - **Hands-on tools:** GitHub Actions and child-process tests.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 024`, `npm test -- 024`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,16 @@ The demonstration prints these modeled results; `npm test -- 024` should finish 
 - **Build:** Execute real package test commands for selected dependents and propagate a failed child exit code.
 - **Practice with:** GitHub Actions and child-process tests. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** GitHub Actions and Docker Compose; GitLab CI.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Run the integration pipeline with disposable dependencies, fail one service and prove cleanup plus a later green rerun.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
+3. Run the equivalent integration gate in GitLab CI or a local runner; inject the same dependency failure and compare cleanup with GitHub Actions.
 
 ## Files and setup
 

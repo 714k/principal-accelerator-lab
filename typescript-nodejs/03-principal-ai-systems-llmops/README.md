@@ -27,6 +27,25 @@ The runner resolves paths relative to its script, does not rely on shell glob ex
 
 ## Exercises
 
+### Tooling path: first ten exercises
+
+The supplied TypeScript/Node.js models remain the starting point. Each **tool practicum** below is additional required work for its exercise. Use local or disposable environments, record real commands and outputs under `evidence/`, and keep the acceptance row open until success, failure and recovery are demonstrated.
+
+| Stage | Exercise | Tools |
+| --- | --- | --- |
+| Basic | 001 | PostgreSQL and Docker Compose. |
+| Basic | 002 | OpenAI SDK, Anthropic SDK and recorded HTTP fixtures. |
+| Basic to intermediate | 003 | promptfoo and versioned evaluation datasets. |
+| Intermediate | 004 | Git, promptfoo and prompt artifact versions. |
+| Intermediate | 005 | promptfoo and SHA-256 dataset manifests. |
+| Intermediate | 006 | PostgreSQL and OpenFeature. |
+| Intermediate to advanced | 007 | promptfoo red-team tests and OWASP LLM Top 10. |
+| Advanced | 008 | Vega-Lite and versioned calibration data. |
+| Advanced | 009 | React and Playwright. |
+| Advanced | 010 | LangGraph.js and durable checkpoints. |
+
+Later exercises cover the remaining tools that fit their scenarios. A passing local fixture alone does not establish proficiency with a browser, live provider or external service.
+
 | Number | Exercise |
 | --- | --- |
 | 001 | [Multi-team AI platform](001-multi-team-ai-platform/README.md) |
@@ -79,6 +98,53 @@ The runner resolves paths relative to its script, does not rely on shell glob ex
 | 048 | [Progressive model rollout](048-progressive-model-rollout/README.md) |
 | 049 | [AI incident response](049-ai-incident-response/README.md) |
 | 050 | [LLMOps governance and evolution](050-llmops-governance-and-evolution/README.md) |
+
+## Tooling path: exercises 011–050
+
+Each course adds a required practicum tied to its scenario. The TypeScript/Node.js baseline remains runnable without external services; completion requires real tool output and a failure/recovery record. The full steps and acceptance criterion are in each exercise.
+
+| Stage | Exercise | Tools |
+| --- | --- | --- |
+| Intermediate to advanced | 011 | LangGraph.js and OpenTelemetry. |
+| Intermediate to advanced | 012 | LangGraph.js and PostgreSQL. |
+| Intermediate to advanced | 013 | Redis and PostgreSQL. |
+| Intermediate to advanced | 014 | PostgreSQL and LangGraph.js checkpoints. |
+| Intermediate to advanced | 015 | PostgreSQL unique constraints and Redis. |
+| Intermediate to advanced | 016 | OPA/Rego and authenticated tool dispatcher. |
+| Intermediate to advanced | 017 | signed approval records and PostgreSQL. |
+| Intermediate to advanced | 018 | MCP TypeScript SDK and JSON-RPC. |
+| Intermediate to advanced | 019 | MCP TypeScript SDK and schema cache. |
+| Intermediate to advanced | 020 | MCP TypeScript SDK and OWASP LLM tests. |
+| Advanced | 021 | OIDC and MCP TypeScript SDK. |
+| Advanced | 022 | OpenTelemetry Collector and Jaeger. |
+| Advanced | 023 | MCP resources and HTTP cache validators. |
+| Advanced | 024 | PostgreSQL and object storage; LangChain and LlamaIndex. |
+| Advanced | 025 | PostgreSQL and chunk metadata validator. |
+| Advanced | 026 | pgvector and embedding version manifests. |
+| Advanced | 027 | PostgreSQL full-text search and pgvector. |
+| Advanced | 028 | reranker adapter and OpenTelemetry. |
+| Advanced | 029 | PostgreSQL row-level security and pgvector. |
+| Advanced | 030 | object storage events and PostgreSQL tombstones. |
+| Advanced | 031 | citation validator and Playwright. |
+| Advanced | 032 | promptfoo and frozen relevance judgments. |
+| Advanced | 033 | promptfoo and human-reviewed grounding set. |
+| Advanced | 034 | promptfoo red-team tests and OWASP LLM Top 10. |
+| Advanced | 035 | PII redaction and allowlisted telemetry. |
+| Advanced | 036 | PostgreSQL lineage tables and object storage. |
+| Advanced | 037 | Redis and ACL revision keys. |
+| Advanced | 038 | PostgreSQL token ledger and OpenTelemetry. |
+| Advanced | 039 | OpenTelemetry and Grafana. |
+| Advanced | 040 | HTTP streaming and AbortController. |
+| Advanced | 041 | JSON Schema and structured-output adapter. |
+| Advanced | 042 | React and Playwright. |
+| Advanced | 043 | moderation adapter and policy fixtures. |
+| Advanced | 044 | OpenAI and Gemini SDK adapters with circuit breakers. |
+| Advanced | 045 | Docker restricted containers and Trivy. |
+| Advanced | 046 | OpenTelemetry Collector and Jaeger. |
+| Advanced | 047 | Grafana and frozen cohort evaluation. |
+| Advanced | 048 | OpenFeature and promptfoo. |
+| Advanced | 049 | Alertmanager, Jaeger and incident ledger. |
+| Advanced | 050 | NIST AI RMF, versioned model registry and ADR. |
 
 ## Workflow and evidence
 

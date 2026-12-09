@@ -17,10 +17,16 @@ Assign platform and consumer owners, identify trusted inputs and describe the fa
 
 Document contract compatibility, drift detection and a guarded migration or policy change. Record any exception with owner, approver, reason and expiry; no model response, request payload or unavailable policy service may silently grant an exception.
 
-## 3. Verification and acceptance
+## 3. Platform tool practicum
+
+**Progression:** Advanced. **Tools:** Argo CD and Kustomize; Flux. Complete the [README practicum](README.md) with actual tool versions, commands, successful output, injected failure, recovery and one design trade-off. This requirement stays open until the integration is exercised.
+
+## 4. Verification and acceptance
 
 | Criterion | Command / implementation | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Additional tool coverage: Reconcile the same versioned manifest with Flux in a disposable cluster, inject drift and compare recovery with Argo CD. Record command, failure and recovery evidence. | pending | pending | open |
+| Platform tool practicum: Reconcile a versioned manifest, detect manual drift, reject an invalid generation and restore the intended state after controller recovery. Record success, failure and recovery with commands and tool versions. | pending | pending | open |
 | Every named fixture in `fixtures.ts` produces its documented output or rejection; input objects remain unchanged. | `npm test -- 031` | pending | open |
 | Persist a last-known-good revision and reject source rollback without an explicit authorized rollback record. | pending | pending | open |
 | Reconcile a real local service adapter after source recovery and measure convergence without deleting healthy resources. | pending | pending | open |
@@ -28,13 +34,13 @@ Document contract compatibility, drift detection and a guarded migration or poli
 | Version compatibility, trust boundaries, drift/exception handling and rollback triggers are documented with tests where executable. | pending | pending | open |
 | Type checking and all exercise tests pass; remaining production concerns are identified without claiming them solved. | `npm run check` | pending | open |
 
-## 4. Limits and trade-offs
+## 5. Limits and trade-offs
 
 This is a local decision or state model. It does not provision infrastructure, enforce a kernel boundary or establish production availability.
 
 Compare at least two implementable designs for this scenario using your observations. Explain correctness versus latency, isolation versus reuse and operating cost. A local model result is not evidence of a browser, distributed transaction, cloud deployment or model quality unless that system was actually exercised.
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Date, participants, owners and versions:** pending.
 - **Contracts, trust boundaries and assumptions:** pending.

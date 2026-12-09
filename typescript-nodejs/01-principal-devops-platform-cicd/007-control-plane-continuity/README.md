@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 007` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** Kubernetes, Kustomize and Argo CD.
 - **Applied:** file-backed checkpoints.
 
 ## Tools
 
+- **Additional platform tools:** Kubernetes, Kustomize and Argo CD.
 - **Hands-on tools:** file-backed checkpoints.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 007`, `npm test -- 007`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,16 @@ The demonstration prints these modeled results; `npm test -- 007` should finish 
 - **Build:** Persist live and desired state separately. Restart a new controller instance after a crash and prove it resumes from persisted progress.
 - **Practice with:** file-backed checkpoints. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate → advanced.
+- **Tools to operate:** Kubernetes, Kustomize and Argo CD.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Represent desired configuration as Kustomize bases and environment overlays, then let Argo CD reconcile a disposable cluster. Keep live service traffic separate from the controller.
+2. Suspend reconciliation or make the controller unavailable, change the desired generation and prove the last valid service configuration still responds to both consumers.
+3. Restore the controller, reject a stale generation, reconcile only the affected service and roll back using a newer desired-state generation. Save sync and drift evidence.
 
 ## Files and prerequisites
 

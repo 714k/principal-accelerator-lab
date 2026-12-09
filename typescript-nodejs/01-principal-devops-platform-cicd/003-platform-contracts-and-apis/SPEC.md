@@ -32,12 +32,18 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The starter supports flat primitive fields only. It does not implement HTTP, JSON Schema, nested compatibility, authentication or a registry. An old contract is safe to restore only while consumers still accept it.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Basic → intermediate. **Tools:** OpenAPI and contract tests; API gateway. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Additional tool coverage: Put the two HTTP versions behind a local API gateway, reject an unauthenticated request and verify the gateway preserves the provider contract after recovery. Record command, failure and recovery evidence. | pending | pending | open |
+| Platform tool practicum: Both versions pass consumer contracts; malformed input fails and a v2-only dependency blocks unsafe provider rollback. | pending | pending | open |
 | Accept additive fields; reject removal, type changes and required-to-optional changes for fields used by either consumer. | pending | pending | open |
 | Reject malformed real HTTP responses, nulls and missing required fields without treating TypeScript annotations as runtime validation. | pending | pending | open |
 | The gate reports affected consumer and field and uses documented exit statuses; tests assert the process exit status. | pending | pending | open |
@@ -45,7 +51,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 003` succeed. | pending | pending | open |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | pending | pending | open |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** pending.
 - **Date, participants and owners:** pending.

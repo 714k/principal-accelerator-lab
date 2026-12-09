@@ -31,10 +31,12 @@ The demonstration prints these modeled results; `npm test -- 047` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** HTML, CSS, DOM and browser application architecture.
+- **Tool practicum:** npm lockfiles, Changesets and OSV-Scanner.
 - **Applied:** npm package metadata and lockfiles.
 
 ## Tools
 
+- **Additional tools:** npm lockfiles, Changesets and OSV-Scanner.
 - **Hands-on tools:** npm package metadata and lockfiles.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 047`, `npm test -- 047`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -46,6 +48,15 @@ The demonstration prints these modeled results; `npm test -- 047` should finish 
 - **Build:** Validate actual package.json/lockfile metadata, scoped registry configuration and provenance before producing a release plan.
 - **Practice with:** npm package metadata and lockfiles. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Tool practicum
+
+- **Progression:** Advanced.
+- **Tools to operate:** npm lockfiles, Changesets and OSV-Scanner.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Review a package update, reject a vulnerable or breaking release and demonstrate a compatible version pin for both consumers.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
 
 ## Files and setup
 

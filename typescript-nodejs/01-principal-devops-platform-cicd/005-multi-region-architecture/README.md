@@ -26,10 +26,12 @@ The demonstration prints these modeled results; `npm test -- 005` should finish 
 
 - **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
 - **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Platform practicum:** Terraform or OpenTofu; load balancer and cloud network routing.
 - **Applied:** file-backed acknowledgement ledger.
 
 ## Tools
 
+- **Additional platform tools:** Terraform or OpenTofu; load balancer and cloud network routing.
 - **Hands-on tools:** file-backed acknowledgement ledger.
 - **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 005`, `npm test -- 005`, and `npm run check` (from the category directory).
 - **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
@@ -40,6 +42,17 @@ The demonstration prints these modeled results; `npm test -- 005` should finish 
 - **Build:** Add region availability and a durable acknowledgement ledger separate from the failed primary. Compute missing acknowledged IDs when the former region cannot be read.
 - **Practice with:** file-backed acknowledgement ledger. Install any additional dependency needed for this checkpoint.
 - **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate.
+- **Tools to operate:** Terraform or OpenTofu; load balancer and cloud network routing.
+- **Completion rule:** This is an additional required extension. The supplied TypeScript baseline and its passing tests do not prove proficiency with these tools. Use a disposable environment, record tool versions, commands, successful output, injected failure and recovery under `evidence/`, and link them in [SPEC.md](SPEC.md).
+
+1. Define a two-region topology in a disposable cloud sandbox: primary and standby service placement, independent durable acknowledgement storage, routing and an explicit failover input. Keep provider configuration and state out of the repository.
+2. Run `fmt`, `validate` and a saved plan. Review resource additions, replacements and region boundaries before apply. If a sandbox is unavailable, keep the plan as design evidence and leave this practicum open.
+3. In the sandbox, fail the primary, fence stale writes, promote the standby and compare acknowledged IDs with recovered IDs. Record actual RTO/RPO and the reversal plan; destroy only resources created for this lab.
+4. Route test traffic between primary and standby through a disposable load balancer, fail the primary and verify the stale writer stays fenced.
 
 ## Files and prerequisites
 

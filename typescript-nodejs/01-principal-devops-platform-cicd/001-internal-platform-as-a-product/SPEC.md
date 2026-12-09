@@ -4,7 +4,7 @@
 
 **ID:** `typescript-nodejs/01-principal-devops-platform-cicd/001`
 
-**Status:** done (local lab)
+**Status:** in_progress (local lab done; platform tool practicum open)
 
 **Consumers:** Checkout and Billing
 
@@ -32,12 +32,17 @@ Record exact input, commands, tool versions and observation windows. Capture bas
 
 **Limits:** The supplied inventory exists in memory. It does not create queues, authenticate callers, serialize concurrent file writers or measure time to production.
 
-## 4. Verification and acceptance matrix
+## 4. Platform tool practicum
+
+**Progression:** Basic. **Tools:** Git and Backstage. Complete the three steps in [README.md](README.md) in a disposable environment. Record exact tool versions, commands, successful output, rejected or failed operation, recovery and one design trade-off in `evidence/`. Keep this practicum open until actual evidence exists.
+
+## 5. Verification and acceptance matrix
 
 Complete every row with an implementation path, command, observed result and evidence path. Keep unimplemented rows open.
 
 | Criterion | Implementation / command | Observed result / evidence | Status |
 | --- | --- | --- | --- |
+| Platform tool practicum: Both services appear with distinct owners and contract versions; a missing owner or invalid reference fails validation and the corrected record succeeds. | pending | pending | open |
 | Onboard both consumers and repeat each request ten times: exactly two records, no duplicate names and zero rejected valid requests. | `lab.test.ts`, `npm test -- 001` | 20 repeats returned `unchanged`; two unique records. [tests](evidence/tests.txt) | done |
 | Reject v3, wrong ownership, quota overflow and malformed input; persistent inventory bytes must remain unchanged after each rejection. | `adapter.ts`, `lab.test.ts`, `npm test -- 001` | Six rejected inputs preserved byte identity; valid update recovered. [tests](evidence/tests.txt) | done |
 | Accept the approved exception one millisecond before expiry and reject it at expiry; record approver, reason and the decision. | `lab.ts`, `lab.test.ts`, `npm test -- 001` | Quota 11 accepted at 11:59:59.999Z, rejected at 12:00:00.000Z; wrong owner denied. [tests](evidence/tests.txt) | done |
@@ -45,7 +50,7 @@ Complete every row with an implementation path, command, observed result and evi
 | All three required extensions have failure, boundary and recovery tests; `npm run check` and `npm test -- 001` succeed. | `npm run check`, `npm test -- 001`, `npm run lab -- 001` | Type check and seven tests passed; demo shows recovery. [check](evidence/check.txt), [tests](evidence/tests.txt), [demo](evidence/demo.txt) | done |
 | Owners, trust boundaries, numeric budgets, alternatives, rollback trigger and residual risks are documented. | ADR below; `node 001-internal-platform-as-a-product/benchmark.ts` | 100 requests, p95 0.268 ms against 25 ms budget. [benchmark](evidence/benchmark.json) | done |
 
-## 5. Execution and decision log (ADR)
+## 6. Execution and decision log (ADR)
 
 - **Environment and versions:** local Node.js v22.22.0, npm 10.9.4, TypeScript 7.0.2; commands run from the track root. No cloud resources were created.
 - **Date, participants and owners:** 2026-12-07 (America/Mexico_City); implementation by the exercise agent. Platform Engineering owns the adapter, policy and monitoring; team-a owns Checkout's desired contract; team-b owns Billing's. Escalation is consumer on-call → platform on-call → platform lead.

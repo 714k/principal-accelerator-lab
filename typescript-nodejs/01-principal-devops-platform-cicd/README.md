@@ -27,6 +27,25 @@ The runner resolves paths relative to its script, does not rely on shell glob ex
 
 ## Exercises
 
+### Platform tooling path: first ten exercises
+
+The supplied TypeScript/Node.js models remain the starting point. The **platform tool practicum** in each exercise is additional hands-on work required to finish that exercise. Run it in an isolated local environment or a disposable cloud sandbox, record actual commands and outputs in its `evidence/` directory, and leave the tracker open until its new acceptance row is satisfied. This sequence grows from a service catalog and reproducible packaging to API contracts, isolation, infrastructure, recovery, reconciliation, observability and resilience.
+
+| Stage | Exercise | Platform tools and outcome |
+| --- | --- | --- |
+| Basic | 001 | Git and Backstage: catalog ownership and a reviewable service record. |
+| Basic | 002 | Docker Compose and Backstage Scaffolder: reproducible, versioned service templates. |
+| Basic → intermediate | 003 | OpenAPI and contract tests: versioned provisioning API and consumer compatibility; API gateway. |
+| Intermediate | 004 | Kubernetes, `kubectl` and RBAC: tenant boundaries and quota enforcement. |
+| Intermediate | 005 | Terraform or OpenTofu: a reviewable two-region topology and failover plan; load balancer and cloud network routing. |
+| Intermediate | 006 | PostgreSQL, `pg_dump`/`pg_restore` and Docker Compose: independent restore. |
+| Intermediate → advanced | 007 | Kubernetes, Kustomize and Argo CD: desired-state reconciliation and controller outage. |
+| Advanced | 008 | Prometheus and Grafana: saturation signals and capacity decisions. |
+| Advanced | 009 | k6 and Toxiproxy: bounded fault injection and measured recovery. |
+| Advanced | 010 | OpenTelemetry Collector and Jaeger: traceable retries, bulkheads and circuit breaks. |
+
+GraphQL, service mesh, supply-chain tools and AI product tooling belong to later exercises whose scenarios call for them. The table names the primary tools for this first batch; each practicum includes success, failure and recovery evidence.
+
 | Number | Exercise |
 | --- | --- |
 | 001 | [Internal platform as a product](001-internal-platform-as-a-product/README.md) |
@@ -79,6 +98,53 @@ The runner resolves paths relative to its script, does not rely on shell glob ex
 | 048 | [Multi-team incident response](048-multi-team-incident-response/README.md) |
 | 049 | [Platform war game](049-platform-war-game/README.md) |
 | 050 | [Platform evolution strategy](050-platform-evolution-strategy/README.md) |
+
+## Tooling path: exercises 011–050
+
+Each course adds a required practicum tied to its scenario. The TypeScript/Node.js baseline remains runnable without external services; completion requires real tool output and a failure/recovery record. The full steps and acceptance criterion are in each exercise.
+
+| Stage | Exercise | Tools |
+| --- | --- | --- |
+| Intermediate | 011 | OpenTelemetry, Prometheus and Grafana. |
+| Intermediate | 012 | Prometheus and Grafana. |
+| Intermediate | 013 | OpenTelemetry Collector, Jaeger and Loki; Elasticsearch and Kibana (ELK); Grafana Tempo. |
+| Intermediate | 014 | Alertmanager and Prometheus. |
+| Intermediate | 015 | Prometheus and Grafana. |
+| Intermediate | 016 | Terraform or OpenTofu and Checkov; Crossplane. |
+| Intermediate | 017 | Terraform or OpenTofu remote state. |
+| Intermediate | 018 | OPA/Rego and Conftest. |
+| Intermediate | 019 | OIDC, SPIFFE/SPIRE and Kubernetes ServiceAccounts; cloud IAM. |
+| Intermediate | 020 | Vault or a cloud secrets manager. |
+| Intermediate to advanced | 021 | Syft, Cosign and a container registry; Sigstore verification; software composition analysis (SCA). |
+| Intermediate to advanced | 022 | Docker BuildKit and npm lockfiles. |
+| Intermediate to advanced | 023 | Docker and GitHub Actions runners. |
+| Intermediate to advanced | 024 | GitHub Actions and Docker Compose; GitLab CI. |
+| Intermediate to advanced | 025 | Pact or Schemathesis and OpenAPI; gRPC and Protocol Buffers. |
+| Intermediate to advanced | 026 | Cosign and Argo CD. |
+| Intermediate to advanced | 027 | Argo Rollouts, Prometheus and Grafana. |
+| Intermediate to advanced | 028 | Kubernetes and Argo Rollouts. |
+| Intermediate to advanced | 029 | PostgreSQL and a migration runner; MySQL. |
+| Intermediate to advanced | 030 | OpenFeature and flagd. |
+| Advanced | 031 | Argo CD and Kustomize; Flux. |
+| Advanced | 032 | Kustomize and JSON Schema. |
+| Advanced | 033 | Docker BuildKit and Trivy. |
+| Advanced | 034 | Docker, Trivy and Falco. |
+| Advanced | 035 | kind, kubectl and Helm; Kubernetes Gateway API. |
+| Advanced | 036 | Kyverno or OPA Gatekeeper. |
+| Advanced | 037 | Kubernetes HPA, KEDA and Prometheus. |
+| Advanced | 038 | kubectl and PodDisruptionBudget. |
+| Advanced | 039 | Cilium or Calico NetworkPolicy; eBPF observability. |
+| Advanced | 040 | Istio or Linkerd and Envoy metrics. |
+| Advanced | 041 | dig, CoreDNS and kubectl. |
+| Advanced | 042 | OpenSSL and cert-manager. |
+| Advanced | 043 | OpenCost and Grafana. |
+| Advanced | 044 | Kubernetes CSI volumes and object storage. |
+| Advanced | 045 | PostgreSQL, pgBackRest and object storage. |
+| Advanced | 046 | PostgreSQL and Kafka or RabbitMQ; AsyncAPI. |
+| Advanced | 047 | GitHub Actions and ADR records; C4 diagrams. |
+| Advanced | 048 | Prometheus, Alertmanager and incident timeline. |
+| Advanced | 049 | k6, Toxiproxy and Grafana. |
+| Advanced | 050 | Backstage, OpenCost and developer survey. |
 
 ## Workflow and evidence
 
