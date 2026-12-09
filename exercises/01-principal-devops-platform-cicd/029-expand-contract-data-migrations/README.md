@@ -1,0 +1,127 @@
+# 029. Expand-contract data migrations — TypeScript / Node.js
+
+- **Category:** 01-principal-devops-platform-cicd
+- **Level:** Principal Engineer
+- **Status:** pending
+- **Runtime:** Node.js 22.18+, TypeScript with native type stripping and ESM
+
+## Objective and local scenario
+
+Design a schema migration protocol with coexisting versions as a reusable capability for at least two teams or services. Define ownership, contracts, guardrails, and a strategy for adoption and zero-downtime migration.
+
+Backfill a new field in bounded idempotent chunks and block contraction while rows or legacy readers remain.
+
+## Purpose and rationale
+
+- **Purpose:** Backfill a new field in bounded idempotent chunks and block contraction while rows or legacy readers remain.
+- **Why it matters:** Contracting a schema before backfill or legacy-reader migration can break readers or discard data.
+
+## Expected output
+
+| Scenario | Expected result |
+| --- | --- |
+| baseline first batch | `{"rows":[{"id":1,"name":"A","display":"A"},{"id":2,"name":"B","display":null}],"pending":1,"contracted":false}` |
+| premature contraction | `{"reject":"Unsafe"}` |
+| recovery complete | `{"rows":[{"id":1,"name":"A","display":"A"},{"id":2,"name":"B","display":"B"}],"pending":0,"contracted":true}` |
+| invalid chunk size | `{"reject":"batch"}` |
+
+The demonstration prints these modeled results; `npm test -- 029` should finish with no failed tests. When a scenario expects rejection, that rejection is not a test failure.
+
+## Stack
+
+- **Baseline:** TypeScript (ESM) on Node.js 22.18+, npm and Node built-ins.
+- **Domain:** Linux, service contracts, CI/CD and platform infrastructure.
+- **Tool practicum:** PostgreSQL and a migration runner; MySQL.
+- **Applied:** PostgreSQL migrations.
+
+## Tools
+
+- **Additional tools:** PostgreSQL and a migration runner; MySQL.
+- **Hands-on tools:** PostgreSQL migrations.
+- **Runtime and commands:** Node.js 22.18+ with native TypeScript type stripping, npm, `npm run lab -- 029`, `npm test -- 029`, and `npm run check` (from the category directory).
+- **Exercise files:** [lab.ts](lab.ts), [demo.ts](demo.ts), [lab.test.ts](lab.test.ts), [fixtures.ts](fixtures.ts) and [SPEC.md](SPEC.md) for acceptance evidence.
+- **Execution model:** local TypeScript and Node.js; no cloud account or external service is required for the supplied scenarios.
+- **Shared helpers:** `shared/scenarios.ts`, `shared/validation.ts`.
+
+## Stack mastery checkpoint
+
+- **Build:** Implement expansion, synchronized dual writes and resumable backfill in a real database.
+- **Practice with:** PostgreSQL migrations. Install any additional dependency needed for this checkpoint.
+- **Prove it:** Save the tool version and a reproducible command in `evidence/`; capture a successful run, an injected failure and recovery. Add an automated assertion for the failure boundary and link the evidence and one design trade-off in [SPEC.md](SPEC.md). Fixture output alone does not satisfy this checkpoint.
+
+## Platform tool practicum
+
+- **Progression:** Intermediate to advanced.
+- **Tools to operate:** PostgreSQL and a migration runner; MySQL.
+- **Completion rule:** This is required in addition to the local TypeScript baseline. Use a local or disposable environment, keep credentials and private data out of the repository, and record tool versions, commands, success, failure and recovery under `evidence/`. Link the evidence and one design trade-off in [SPEC.md](SPEC.md).
+
+1. Apply expand, migrate and contract phases against two client versions, reject the contract step while the old client remains and roll back safely.
+2. Add an automated assertion for the failure boundary where practical. Compare the run with correctness, latency, reliability and cost budgets declared before execution; explain any missed budget.
+3. Run the expand/contract migration against a MySQL test database as well as PostgreSQL, and record any different rollback or locking behavior.
+
+## Files and setup
+
+Read [lab.ts](lab.ts) for the typed implementation and [fixtures.ts](fixtures.ts) for exact inputs and independent expected outputs. [demo.ts](demo.ts) executes every scenario; [lab.test.ts](lab.test.ts) asserts outputs, expected rejections and preservation of caller-owned input. The supplied baseline uses Node built-ins and needs no Python, external account or API key; the stack mastery checkpoint may require an additional local tool.
+
+Run once from the **repository root**:
+
+```bash
+cd exercises/01-principal-devops-platform-cicd
+node --version
+npm ci
+npm run check
+```
+
+Keep the terminal in that category directory for the remaining commands. Type stripping executes the code; `npm run check` separately validates types.
+
+## Guided lab
+
+### 1. Predict and trace
+
+Inspect `Input`, `run()` and each fixture before executing anything. Identify the platform-owned policy, consumer-owned state and rejection boundary. Explain which input causes the failure and what changes for recovery.
+
+### 2. Run baseline, failure, recovery and boundary cases
+
+```bash
+npm run lab -- 029
+npm test -- 029
+```
+
+Compare the demonstration with the Expected output table above.
+
+Expected rejections are caught only by the demonstration harness; unexpected errors stop the process. Tests must fail if a forbidden input succeeds. Modify a fixture to predict a different outcome, then add its expected result rather than changing an assertion to accept a failure.
+
+### 3. Implement the required extensions
+
+1. Implement expansion, synchronized dual writes and resumable backfill in a real database.
+2. Interrupt between chunks and test a legacy write during migration before retiring the old column.
+
+Add tests to `lab.test.ts` or additional cases to `fixtures.ts`. Keep clocks and provider responses injectable. Document at least two alternatives, a migration/coexistence sequence and an explicit rollback or recovery trigger for both consumers.
+
+### 4. Collect evidence
+
+Before running the extended experiment, declare numeric correctness, latency, error and cost budgets with units and observation windows. Capture a baseline, failure and recovery using the same workload; explain any missed budget. Label synthetic time/cost separately from measured execution time.
+
+For Bash / WSL, from the category directory:
+
+```bash
+set -o pipefail
+mkdir -p 029-expand-contract-data-migrations/evidence
+npm run lab -- 029 2>&1 | tee 029-expand-contract-data-migrations/evidence/scenarios.txt
+npm test -- 029 2>&1 | tee 029-expand-contract-data-migrations/evidence/tests.txt
+npm run check
+```
+
+Preserve earlier evidence before overwriting files. The baseline starts with fresh local inputs on each run. Keep new adapters and state inside this exercise and use temporary directories in tests.
+
+### 5. Complete the decision record
+
+Fill [SPEC.md](SPEC.md) with observed results and evidence. Set the row in [TRACKER.csv](../TRACKER.csv) to `in_progress` while working and `done` only after all required extensions and acceptance criteria pass. The supplied implementation and passing baseline tests do not complete the exercise.
+
+## Scope and limitations
+
+This is a local decision or state model. It does not provision infrastructure, enforce a kernel boundary or establish production availability.
+
+If `.ts` execution fails, check Node is 22.18+. If typing dependencies are missing, run `npm ci` inside the category directory. Use a three-digit exercise number; unknown numbers exit 2.
+
+[Category index](../README.md)

@@ -6,17 +6,17 @@
     "node": ">=22.18.0"
   },
   "workspaces": [
-    "typescript-nodejs/01-principal-devops-platform-cicd",
-    "typescript-nodejs/02-principal-frontend-architecture",
-    "typescript-nodejs/03-principal-ai-systems-llmops"
+    "exercises/01-principal-devops-platform-cicd",
+    "exercises/02-principal-frontend-architecture",
+    "exercises/03-principal-ai-systems-llmops"
   ],
   "scripts": {
-    "validate": "npm --prefix typescript-nodejs run validate",
-    "check": "npm --prefix typescript-nodejs run check",
-    "test": "npm --prefix typescript-nodejs test",
-    "lab": "npm --prefix typescript-nodejs run lab",
-    "test:devops": "npm --prefix typescript-nodejs/01-principal-devops-platform-cicd test",
-    "lab:devops": "npm --prefix typescript-nodejs/01-principal-devops-platform-cicd run lab",
-    "benchmark:001": "node typescript-nodejs/01-principal-devops-platform-cicd/001-internal-platform-as-a-product/benchmark.ts"
+    "validate": "npm --prefix exercises run validate",
+    "check": "npm --prefix exercises run check",
+    "test": "npm --prefix exercises test",
+    "lab": "npm --prefix exercises run lab",
+    "test:devops": "npm --prefix exercises/01-principal-devops-platform-cicd test",
+    "lab:devops": "npm --prefix exercises/01-principal-devops-platform-cicd run lab",
+    "benchmark:001": "node exercises/01-principal-devops-platform-cicd/001-internal-platform-as-a-product/benchmark.ts"
   }
 }
